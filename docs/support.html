@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Bantuan &amp; Dukungan — JagaSaku (LabRaRhys)</title>
+    <style>
+        :root { --bg: #F4F7FC; --card: #FFFFFF; --navy: #072061; --blue: #2563EB; --text: #0F172A; --muted: #475569; --border: #E2E8F0; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+        .wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 48px; }
+        .hero { background: linear-gradient(135deg, #050B18 0%, #072061 100%); color: #FFFFFF; padding: 26px 24px; border-radius: 20px; margin-bottom: 18px; }
+        .hero h1 { margin: 0 0 6px; font-size: 1.45rem; }
+        .hero p { margin: 0; font-size: 0.9rem; opacity: 0.88; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .nav-links a { color: #FFFFFF; background: rgba(255,255,255,0.14); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+        .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--navy); }
+        .card p { font-size: 0.92rem; color: var(--muted); margin: 0 0 10px; }
+        .btn { display: inline-block; background: var(--blue); color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 10px 18px; border-radius: 12px; }
+        footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="hero">
+            <h1>Pusat Bantuan &amp; Dukungan JagaSaku</h1>
+            <p>Pengembang: LabRaRhys · Email Dukungan: labrarhys@gmail.com · Target Balasan: Maks. 2 Hari Kerja</p>
+            <nav class="nav-links" aria-label="Dokumen Terkait">
+                <a href="index.html">Beranda</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Ketentuan Pengguna (EULA)</a>
+                <a href="support.html">Pusat Bantuan &amp; Dukungan</a>
+                <a href="https://github.com/labrarhys/jagasaku" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+        </header>
+
+        <section class="card">
+            <h2>Hubungi Tim Dukungan LabRaRhys</h2>
+            <p>Jika Anda mengalami kendala aplikasi, masalah pemulihan Backup JSON, saran fitur, atau pertanyaan privasi data (UU PDP No. 27/2022), kirimkan laporan ke email resmi berikut:</p>
+            <p><strong>Email:</strong> <a href="mailto:labrarhys@gmail.com">labrarhys@gmail.com</a><br>
+               <strong>Target Waktu Respons:</strong> Maksimal 2 hari kerja (Senin–Jumat).</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+                <a class="btn" href="mailto:labrarhys@gmail.com?subject=%5BLaporan%20JagaSaku%5D%20Bantuan%20%26%20Kendala">Kirim Email Bantuan Sekarang</a>
+                <a class="btn" style="background:#072061;" href="https://github.com/labrarhys/jagasaku/issues" target="_blank" rel="noopener">Lapor Bug di GitHub Issues</a>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+            <p><strong>1. Mengapa Transfer Antar Dompet tidak dihitung sebagai Pemasukan?</strong><br>
+            Karena perpindahan saldo antar dompet sendiri bukanlah penghasilan atau belanja baru. Saldo dompet tetap terperbarui akurat tanpa menggelembungkan arus kas Activity.</p>
+            <p><strong>2. Bagaimana cara memindahkan data ke HP baru?</strong><br>
+            Buka <em>Pengaturan → Backup &amp; Restore JSON</em>, simpan berkas JSON Anda, lalu pilih <em>Pulihkan Backup JSON</em> di perangkat baru secara offline.</p>
+            <p><strong>3. Apakah JagaSaku aman untuk data keuangan?</strong><br>
+            Ya. Seluruh catatan disimpan 100% di memori lokal perangkat Anda tanpa server pusat maupun koneksi rekening bank.</p>
+        </section>
+
+        <footer>&copy; 2026 LabRaRhys · JagaSaku (com.cashflow.smartfinance)</footer>
+    </div>
+</body>
+</html>
