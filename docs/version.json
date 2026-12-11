@@ -1,17 +1,17 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "releaseDate": "2026-12-10",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "releaseDate": "2026-12-11",
   "minAndroidSdk": 24,
   "packageName": "com.cashflow.smartfinance.direct",
-  "apkUrl": "https://github.com/labrarhys/jagasaku/releases/download/v1.0.0/JagaSaku-v1.0.0-direct-release.apk",
-  "apkSizeBytes": 24414040,
-  "sha256": "7b23a0d7f607a94b60b14e11153a59e4cc4c4f7ef266500c3fcc956090a4b097",
+  "apkUrl": "https://github.com/labrarhys/jagasaku/releases/download/v1.0.1/JagaSaku-v1.0.1-direct-release.apk",
+  "apkSizeBytes": 24414596,
+  "sha256": "6ff2f6ec59133ce4c20c8fa267d17a2f383d033997d6a3cc260f81e59c0df1be",
   "signingCertSha256": "8c08a10e229a6da574c3fe591d7eb19773698548118ff664adca06fdba364873",
   "changelog": [
-    "Rilis perdana Signed Release APK (Direct) dengan verifikasi SHA-256 & In-App Self-Updater aman.",
+    "Peningkatan keamanan Google Play Protect: HTTPS-only networkSecurityConfig, allowMixedContent nonaktif, allowBackup false, dan instalasi PackageInstaller.Session resmi Android.",
     "Pemisahan bersih flavor Direct dan Google Play Store.",
-    "100% offline-first dengan penyimpanan lokal JagaSakuDB & backup JSON."
+    "100% offline-first dengan penyimpanan lokal JagaSakuDB."
   ],
   "mandatory": false
 }
