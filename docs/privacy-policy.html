@@ -30,9 +30,10 @@
     <div class="wrap">
         <header class="hero">
             <h1>Kebijakan Privasi (Privacy Policy) — JagaSaku</h1>
-            <p>Pengembang: LabRaRhys · ID Paket: com.cashflow.smartfinance · Berlaku efektif: 8 Desember 2026</p>
+            <p>Pengembang: LabRaRhys · ID Paket: com.cashflow.smartfinance · <strong>Tanggal Berlaku Efektif: 12 Desember 2026</strong></p>
             <nav class="nav-links" aria-label="Dokumen Terkait">
                 <a href="index.html">Beranda</a>
+                <a href="download.html">Unduh APK</a>
                 <a href="privacy-policy.html">Privacy Policy</a>
                 <a href="terms.html">Ketentuan Pengguna (EULA)</a>
                 <a href="support.html">Pusat Bantuan &amp; Dukungan</a>
@@ -41,11 +42,11 @@
         </header>
 
         <div class="banner-ok">
-            <strong>Ringkasan Jujur:</strong> JagaSaku berjalan <strong>100% secara offline di perangkat Anda</strong>. Seluruh data keuangan disimpan lokal pada perangkat menggunakan WebView <code>localStorage</code> dan <code>IndexedDB (JagaSakuDB)</code>. Tidak ada pengumpulan data ke server pengembang maupun SDK analitik/iklan pihak ketiga.
+            <strong>Ringkasan Jujur &amp; Tanggal Berlaku (12 Desember 2026):</strong> JagaSaku adalah aplikasi pencatatan keuangan pribadi yang berjalan <strong>100% secara offline di perangkat Anda</strong> (<code>localStorage</code> &amp; <code>IndexedDB JagaSakuDB</code>, tanpa akun/login, tanpa iklan, tanpa SDK analitik/crash, dan <code>allowBackup=false</code>). Seluruh komunikasi jaringan opsional berlangsung via <strong>HTTPS terenkripsi</strong> (lalu lintas HTTP tidak aman dinonaktifkan di manifest).
         </div>
 
         <div class="banner-warn">
-            <strong>Disclaimer Penting (Non-Bank &amp; Non-OJK):</strong> JagaSaku semata-mata adalah aplikasi alat pencatatan keuangan pribadi. JagaSaku <strong>bukan bank</strong>, <strong>bukan dompet elektronik (e-wallet)</strong>, tidak terhubung ke rekening bank/kartu pengguna manapun, dan <strong>bukan penasihat keuangan berizin OJK</strong>.
+            <strong>Disclaimer Fitur Keuangan (Non-Bank &amp; Non-OJK):</strong> JagaSaku semata-mata adalah alat bantu pencatatan dan penganggaran keuangan pribadi di perangkat (<em>Support services &rarr; Other</em>; skor kesehatan &amp; simulasi hanya bersifat edukatif). JagaSaku <strong>bukan bank</strong>, <strong>bukan layanan pembayaran/transfer</strong>, <strong>bukan pinjaman/kredit</strong>, <strong>bukan layanan trading/kripto atau asuransi</strong>, tidak terhubung ke rekening/lembaga keuangan mana pun, dan <strong>bukan penasihat keuangan personal berizin OJK</strong>.
         </div>
 
         <section class="card">
@@ -80,20 +81,36 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Data dikumpulkan ke server pengembang</td>
-                        <td><strong>Tidak Ada</strong> (0 server cloud pengguna)</td>
+                        <td>Iklan &amp; Akses Akun</td>
+                        <td><strong>Tanpa Iklan (0 Ad SDK)</strong> · Seluruh fungsi tersedia langsung <strong>tanpa login / tanpa akun khusus</strong>.</td>
                     </tr>
                     <tr>
-                        <td>Data dibagikan ke pihak ketiga / broker iklan</td>
-                        <td><strong>Tidak Ada</strong> (0 SDK iklan, 0 Firebase Analytics/Crashlytics)</td>
+                        <td>Data keuangan &amp; profil ke server pengembang</td>
+                        <td><strong>Tidak Ada</strong> (0 server cloud pengguna, <code>allowBackup=false</code> mencegah ekstraksi ADB/Auto Backup tak terenkripsi).</td>
                     </tr>
                     <tr>
-                        <td>Akses jaringan eksternal opsional</td>
-                        <td>Hanya mengambil tabel kurs valas publik ketika pengguna membuka Konverter dalam keadaan online (tanpa mengirim transaksi atau identitas).</td>
+                        <td>Data dibagikan ke pihak ketiga / analitik</td>
+                        <td><strong>Tidak Ada</strong> (0 Firebase Analytics/Crashlytics, 0 pelacak/broker data).</td>
                     </tr>
                     <tr>
-                        <td>Pemrosesan Kamera, PDF &amp; Mikrofon</td>
-                        <td>Dijalankan secara lokal oleh Web Worker OCR Tesseract &amp; Android PdfRenderer tanpa mengunggah berkas ke cloud.</td>
+                        <td>Konverter Kurs Valas (Opsional saat Online)</td>
+                        <td>Mengambil tabel kurs publik via HTTPS dari <code>open.er-api.com</code> &amp; <code>api.exchangerate-api.com</code> serta ikon bendera dari <code>flagcdn.com</code>. Tidak mengirim data transaksi atau identitas (alamat IP terlihat oleh penyedia sebagai koneksi HTTPS standar sesaat/<em>ephemeral</em>).</td>
+                    </tr>
+                    <tr>
+                        <td>Kamera OCR &amp; Pembaca PDF</td>
+                        <td>Diproses <strong>100% lokal di perangkat</strong> oleh Web Worker Tesseract vendor offline &amp; Android <code>PdfRenderer</code> tanpa mengunggah dokumen ke cloud.</td>
+                    </tr>
+                    <tr>
+                        <td>Mikrofon / Catat Suara (<code>SpeechRecognizer</code>)</td>
+                        <td>Hanya aktif saat pengguna menekan <em>Catat Suara</em>. Menggunakan layanan pengenalan ucapan sistem Android/browser (Android <code>SpeechRecognizer</code> / Web Speech API, mis. Google Speech Services bila diproses daring) secara sesaat (<em>ephemeral</em>) untuk mengubah suara menjadi teks transaksi. JagaSaku tidak menyimpan berkas audio maupun mengirimnya ke server LabRaRhys; opsi <strong>Ketik Teks Manual</strong> selalu tersedia secara offline penuh.</td>
+                    </tr>
+                    <tr>
+                        <td>Notifikasi &amp; Pengingat Lokal</td>
+                        <td>Pengingat tagihan/belanja/jadwal memakai notifikasi lokal non-eksak (<code>allowWhileIdle</code>) tanpa izin alarm eksak (<code>SCHEDULE_EXACT_ALARM</code> tidak digunakan).</td>
+                    </tr>
+                    <tr>
+                        <td>Enkripsi saat transit &amp; Penghapusan Data</td>
+                        <td>Seluruh koneksi keluar wajib HTTPS (<code>usesCleartextTraffic=false</code>). Hapus data permanen kapan saja lewat <strong>Reset Data Pabrik</strong> atau <em>uninstall</em> aplikasi.</td>
                     </tr>
                 </tbody>
             </table>
