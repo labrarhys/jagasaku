@@ -42,7 +42,7 @@
         </header>
 
         <div class="banner-ok">
-            <strong>Ringkasan Jujur &amp; Tanggal Berlaku (12 Desember 2026):</strong> JagaSaku adalah aplikasi pencatatan keuangan pribadi yang berjalan <strong>100% secara offline di perangkat Anda</strong> (<code>localStorage</code> &amp; <code>IndexedDB JagaSakuDB</code>, tanpa akun/login, tanpa iklan, tanpa SDK analitik/crash, dan <code>allowBackup=false</code>). Seluruh komunikasi jaringan opsional berlangsung via <strong>HTTPS terenkripsi</strong> (lalu lintas HTTP tidak aman dinonaktifkan di manifest).
+            <strong>Ringkasan Jujur &amp; Tanggal Berlaku (12 Desember 2026):</strong> JagaSaku adalah aplikasi pencatatan keuangan pribadi yang berjalan <strong>secara lokal di perangkat Anda</strong> (<code>localStorage</code> &amp; <code>IndexedDB JagaSakuDB</code>, tanpa akun/login, tanpa iklan, tanpa SDK analitik/crash, dan <code>allowBackup=false</code>). Seluruh komunikasi jaringan opsional berlangsung via <strong>HTTPS terenkripsi</strong> (lalu lintas HTTP tidak aman dinonaktifkan di manifest).
         </div>
 
         <div class="banner-warn">
@@ -90,7 +90,7 @@
                     </tr>
                     <tr>
                         <td>Data dibagikan ke pihak ketiga / analitik</td>
-                        <td><strong>Tidak Ada</strong> (0 Firebase Analytics/Crashlytics, 0 pelacak/broker data).</td>
+                        <td><strong>Tidak ada untuk analitik/iklan</strong> (0 Firebase Analytics/Crashlytics, 0 pelacak/broker data). Satu-satunya pengecualian adalah audio Catat Suara yang diproses layanan pengenalan ucapan sistem, seperti dijelaskan pada baris Mikrofon di bawah.</td>
                     </tr>
                     <tr>
                         <td>Konverter Kurs Valas (Opsional saat Online)</td>
@@ -131,3 +131,4 @@
     </div>
 </body>
 </html>
+
