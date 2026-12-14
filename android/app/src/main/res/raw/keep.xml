@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_icon,@drawable/splash,@drawable/widget_bg_fintech,@drawable/widget_metric_card_bg,@drawable/widget_pill_btn_bg,@drawable/ic_shortcut_expense,@drawable/ic_shortcut_income,@drawable/ic_shortcut_scan,@layout/widget_jagasaku_quick,@xml/network_security_config,@xml/file_paths,@xml/widget_quick_info,@xml/shortcuts,@mipmap/*" />
