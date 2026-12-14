@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">JagaSaku</string>
+    <string name="title_activity_main">JagaSaku</string>
+    <string name="package_name">com.cashflow.smartfinance</string>
+    <string name="custom_url_scheme">com.cashflow.smartfinance</string>
+    <string name="widget_description">Pantau total saldo dan sisa anggaran bulan ini serta catat pengeluaran dengan cepat.</string>
+    <string name="widget_btn_quick_expense">+ Catat</string>
+    <string name="widget_label_balance">TOTAL SALDO</string>
+    <string name="widget_label_budget">SISA ANGGARAN</string>
+    <string name="widget_budget_unset">Belum diatur</string>
+    <string name="widget_budget_sub_default">Bulan ini</string>
+    <string name="widget_footer_local">Data lokal</string>
+    <string name="widget_footer_cta">Catat Pengeluaran →</string>
+    <string name="shortcut_expense_short">Catat pengeluaran</string>
+    <string name="shortcut_expense_long">Catat pengeluaran cepat</string>
+    <string name="shortcut_income_short">Catat pemasukan</string>
+    <string name="shortcut_income_long">Catat pemasukan baru</string>
+    <string name="shortcut_scan_short">Scan struk</string>
+    <string name="shortcut_scan_long">Scan struk belanja</string>
+</resources>
