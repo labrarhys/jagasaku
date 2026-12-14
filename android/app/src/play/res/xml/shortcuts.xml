@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="quick_expense"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_expense"
+        android:shortcutShortLabel="@string/shortcut_expense_short"
+        android:shortcutLongLabel="@string/shortcut_expense_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="jagasaku://action/add-expense?source=shortcut"
+            android:targetPackage="com.cashflow.smartfinance"
+            android:targetClass="com.cashflow.smartfinance.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="quick_income"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_income"
+        android:shortcutShortLabel="@string/shortcut_income_short"
+        android:shortcutLongLabel="@string/shortcut_income_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="jagasaku://action/add-income?source=shortcut"
+            android:targetPackage="com.cashflow.smartfinance"
+            android:targetClass="com.cashflow.smartfinance.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="quick_scan"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutShortLabel="@string/shortcut_scan_short"
+        android:shortcutLongLabel="@string/shortcut_scan_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="jagasaku://action/scan-struk?source=shortcut"
+            android:targetPackage="com.cashflow.smartfinance"
+            android:targetClass="com.cashflow.smartfinance.MainActivity" />
+    </shortcut>
+</shortcuts>
