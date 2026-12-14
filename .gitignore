@@ -1,0 +1,17 @@
+# Release signing secrets (NEVER commit to Git!)
+*.jks
+*.keystore
+android/keystore.properties
+android/local.properties
+
+# Build outputs & dependencies
+node_modules/
+android/app/build/
+android/.gradle/
+android/build/
+*.apk
+*.aab
+
+# Scratch runtime artifacts
+scratch/*.log
+scratch/chrome-profile*
