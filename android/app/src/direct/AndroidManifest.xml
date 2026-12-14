@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only declared for the direct web-distribution flavor; excluded from Play Store flavor -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application>
+        <receiver
+            android:name="com.cashflow.smartfinance.SelfUpdateInstallReceiver"
+            android:exported="false" />
+    </application>
+</manifest>
