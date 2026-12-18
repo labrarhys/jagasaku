@@ -41,6 +41,16 @@
 
         </activity>
 
+        <activity
+            android:name="com.cashflow.smartfinance.QuickWidgetActionActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.JagaSaku.QuickOverlay"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+
         <receiver
             android:name="com.cashflow.smartfinance.JagaSakuWidgetProvider"
             android:exported="true"
@@ -75,5 +85,5 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 </manifest>
