@@ -1,17 +1,19 @@
 {
   "versionCode": 4,
   "versionName": "1.0.3",
-  "releaseDate": "2026-12-14",
+  "releaseDate": "2026-12-19",
   "minAndroidSdk": 24,
   "packageName": "com.cashflow.smartfinance.direct",
   "apkUrl": "https://github.com/labrarhys/jagasaku/releases/download/v1.0.3/JagaSaku-v1.0.3-direct-release.apk",
-  "apkSizeBytes": 20534399,
-  "sha256": "e9f4922130570a4fb003fb274bc9d9662c83029db155d6b4dd21d47c5d4b5a34",
+  "apkSizeBytes": 20575515,
+  "sha256": "2a6feaf99bc994c58ad4204ef4bfd88caa13433877a1e12644621aad0493bffd",
   "signingCertSha256": "8c08a10e229a6da574c3fe591d7eb19773698548118ff664adca06fdba364873",
   "changelog": [
-    "Widget layar utama Android (Total Saldo & Sisa Anggaran Bulan Ini) dengan ketuk langsung ke form pengeluaran.",
-    "App Shortcuts cepat: Catat pengeluaran, Catat pemasukan, dan Scan struk (flavor Direct & Play).",
-    "Wawasan Anggaran berbahasa manusia (maks. 3 kalimat actionable di Beranda, ID & EN) serta pengamanan R8 & XSS."
+    "Daftar Belanja Pro dengan prioritas, harga aktual, status pembelian, & perbandingan harga antar toko/varian.",
+    "Fitur baru Komparasi Harga (Smart Price Comparison) di sidebar dengan konversi otomatis satuan & multi-pack.",
+    "Onboarding 3 langkah ringkas zero-scroll (muat 360x800) dengan tips fokus di drawer terpisah.",
+    "Widget Android 4-aksi langsung (Keluar, Masuk, Kebiasaan, Scan OCR) + skor kesehatan keuangan & perbaikan izin Alarm/Pengingat.",
+    "Wawasan anggaran berbahasa manusia di Beranda (ID & EN), pemolesan mode malam, serta eliminasi tombol oval menjadi squircle."
   ],
   "mandatory": false
 }
