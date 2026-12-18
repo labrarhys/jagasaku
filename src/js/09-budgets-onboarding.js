@@ -854,6 +854,106 @@ let selectedOnboardingGoal = 'control_spending';
 let selectedOnboardingSavingsPct = 20;
 let selectedOnboardingWalletType = 'cash';
 let hasCustomOnboardingWalletName = false;
+let hasCustomOnboardingBudget = false;
+let isOnboardingMandatory = false;
+
+window.isOnboardingMandatoryActive = function () {
+    return !!isOnboardingMandatory;
+};
+
+window.toggleOnboardingPlaybookSheet = function (forceOpen) {
+    const ov = document.getElementById('onb-playbook-overlay');
+    if (!ov) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !ov.classList.contains('active');
+    ov.classList.toggle('active', willOpen);
+    ov.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+};
+
+function clearOnboardingValidation() {
+    const alertEl = document.getElementById('onb-validation-alert');
+    if (alertEl) {
+        alertEl.style.display = 'none';
+        alertEl.textContent = '';
+    }
+    ['onb-name', 'onb-monthly-income', 'onb-wallet-name', 'onb-initial-balance'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.classList.remove('onb-field-invalid');
+            if (el.parentElement && el.parentElement.classList && el.parentElement.classList.contains('input-with-prefix')) {
+                el.parentElement.classList.remove('onb-field-invalid');
+            }
+        }
+    });
+}
+window.clearOnboardingValidation = clearOnboardingValidation;
+
+function showOnboardingValidation(message, focusId = null) {
+    const alertEl = document.getElementById('onb-validation-alert');
+    if (alertEl) {
+        alertEl.textContent = `⚠️ ${message}`;
+        alertEl.style.display = 'block';
+    }
+    if (focusId) {
+        const el = document.getElementById(focusId);
+        if (el) {
+            const box = (el.parentElement && el.parentElement.classList && el.parentElement.classList.contains('input-with-prefix'))
+                ? el.parentElement
+                : el;
+            box.classList.add('onb-field-invalid');
+            if (typeof el.focus === 'function') {
+                try { el.focus(); } catch (e) { }
+            }
+        }
+    }
+    if (typeof NativeHaptics !== 'undefined' && typeof NativeHaptics.warning === 'function') {
+        NativeHaptics.warning();
+    }
+}
+
+function computeOnboardingFinancialBlueprint(monthlyIncome, savingsPct) {
+    const inc = Math.max(0, Number(monthlyIncome) || 0);
+    const savePct = Math.max(10, Math.min(40, Number(savingsPct) || 20));
+    const needsPct = 50;
+    const wantsPct = Math.max(10, 100 - needsPct - savePct);
+    const needsAmt = Math.round((inc * needsPct) / 100);
+    const wantsAmt = Math.round((inc * wantsPct) / 100);
+    const savingsAmt = Math.max(0, inc - needsAmt - wantsAmt);
+    const spendableAmt = needsAmt + wantsAmt;
+    const emergencyTarget6m = needsAmt * 6;
+    const dailySafeLimit = Math.round(spendableAmt / 30);
+    return {
+        monthlyIncome: inc,
+        needsPct,
+        wantsPct,
+        savingsPct: savePct,
+        needsAmt,
+        wantsAmt,
+        savingsAmt,
+        spendableAmt,
+        emergencyTarget6m,
+        dailySafeLimit
+    };
+}
+window.computeOnboardingFinancialBlueprint = computeOnboardingFinancialBlueprint;
+
+window.setOnboardingQuickIncome = function (amount) {
+    const val = Math.max(0, Number(amount) || 0);
+    const input = document.getElementById('onb-monthly-income');
+    if (input) {
+        input.value = val > 0 ? (typeof formatNumberWithDots === 'function' ? formatNumberWithDots(val) : String(val)) : '';
+    }
+    document.querySelectorAll('#onb-income-pills .onb-inc-pill').forEach(btn => {
+        const raw = btn.getAttribute('onclick') || '';
+        btn.classList.toggle('active', raw.includes(`(${val})`));
+    });
+    clearOnboardingValidation();
+    updateOnboardingLivePreviews();
+    if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
+};
+
+window.onOnboardingBudgetEdited = function () {
+    hasCustomOnboardingBudget = true;
+};
 
 function shouldShowOnboarding() {
     if (localStorage.getItem(ONBOARDING_KEY) === '1') return false;
@@ -970,6 +1070,7 @@ window.toggleOnboardingBudgetSetup = function () {
 };
 
 window.setOnboardingBudgetPreset = function (amount) {
+    hasCustomOnboardingBudget = true;
     const val = Math.max(0, Number(amount) || 0);
     const input = document.getElementById('onb-budget-total-input');
     if (input) {
@@ -990,15 +1091,20 @@ function updateOnboardingLivePreviews() {
         ? getWalletTypeMeta(selectedOnboardingWalletType).suggestedName
         : 'Tunai';
     const walletName = (document.getElementById('onb-wallet-name')?.value || '').trim() || fallbackWalletName;
+    const rawIncomeVal = document.getElementById('onb-monthly-income')?.value || '0';
+    const monthlyIncome = typeof parseFormattedInput === 'function'
+        ? parseFormattedInput(rawIncomeVal)
+        : (parseInt(String(rawIncomeVal).replace(/\D/g, ''), 10) || 0);
+    const rawBalVal = document.getElementById('onb-initial-balance')?.value || '';
     const balNum = typeof parseFormattedInput === 'function'
-        ? parseFormattedInput(document.getElementById('onb-initial-balance')?.value || '0')
-        : (parseInt(String(document.getElementById('onb-initial-balance')?.value || '0').replace(/\D/g, ''), 10) || 0);
+        ? parseFormattedInput(rawBalVal || '0')
+        : (parseInt(String(rawBalVal || '0').replace(/\D/g, ''), 10) || 0);
 
     const greetingEl = document.getElementById('onb-live-greeting-text');
     if (greetingEl) {
         greetingEl.textContent = rawName
             ? `Halo, ${rawName}! ✨ Keuanganmu (${currCode}) siap diatur rapi.`
-            : `Halo! Yuk atur JagaSaku (${currCode}) dalam 30 detik.`;
+            : `Halo! Yuk bangun peta keuanganmu (${currCode}) dalam 3 langkah.`;
     }
 
     const cardEl = document.getElementById('onb-live-card-preview');
@@ -1016,16 +1122,86 @@ function updateOnboardingLivePreviews() {
         ? SUPPORTED_CURRENCIES[currCode].symbol
         : 'Rp';
 
-    const cardBalEl = document.getElementById('onb-card-bal-preview');
-    if (cardBalEl) {
-        const formatted = (typeof formatNumberWithDots === 'function' && balNum > 0)
-            ? formatNumberWithDots(balNum)
+    const fmtMoney = (n) => {
+        const safe = Math.max(0, Math.round(Number(n) || 0));
+        const formatted = (typeof formatNumberWithDots === 'function' && safe > 0)
+            ? formatNumberWithDots(safe)
             : '0';
-        cardBalEl.textContent = `${sym} ${formatted}`;
-    }
+        return `${sym} ${formatted}`;
+    };
+
+    const cardBalEl = document.getElementById('onb-card-bal-preview');
+    if (cardBalEl) cardBalEl.textContent = fmtMoney(balNum);
+
+    const incomePrefixEl = document.getElementById('onb-income-prefix');
+    if (incomePrefixEl) incomePrefixEl.textContent = sym;
 
     const budgetPrefixEl = document.getElementById('onb-budget-prefix');
     if (budgetPrefixEl) budgetPrefixEl.textContent = sym;
+
+    // 1. Live 50/30/20 Financial Literacy Blueprint (Step 1)
+    const bp = computeOnboardingFinancialBlueprint(monthlyIncome, selectedOnboardingSavingsPct);
+    const ratioEl = document.getElementById('onb-blueprint-ratio');
+    if (ratioEl) ratioEl.textContent = `${bp.needsPct} / ${bp.wantsPct} / ${bp.savingsPct}`;
+    const barNeeds = document.getElementById('onb-bar-needs');
+    const barWants = document.getElementById('onb-bar-wants');
+    const barSavings = document.getElementById('onb-bar-savings');
+    if (barNeeds) barNeeds.style.width = `${bp.needsPct}%`;
+    if (barWants) barWants.style.width = `${bp.wantsPct}%`;
+    if (barSavings) barSavings.style.width = `${bp.savingsPct}%`;
+
+    const needsValEl = document.getElementById('onb-alloc-needs-val');
+    const wantsValEl = document.getElementById('onb-alloc-wants-val');
+    const saveValEl = document.getElementById('onb-alloc-savings-val');
+    if (needsValEl) needsValEl.textContent = fmtMoney(bp.needsAmt);
+    if (wantsValEl) wantsValEl.textContent = fmtMoney(bp.wantsAmt);
+    if (saveValEl) saveValEl.textContent = fmtMoney(bp.savingsAmt);
+
+    const emergHintEl = document.getElementById('onb-emergency-target-hint');
+    if (emergHintEl) {
+        if (monthlyIncome > 0) {
+            emergHintEl.textContent = `🛡️ Target Dana Darurat ideal (6× kebutuhan pokok): ${fmtMoney(bp.emergencyTarget6m)} · Sisihkan ${fmtMoney(bp.savingsAmt)}/bln di awal gajian.`;
+        } else {
+            emergHintEl.textContent = '🛡️ Isi penghasilan bulanan di atas untuk melihat target dana darurat & alokasi idealmu.';
+        }
+    }
+
+    // Auto-suggest Step 3 budget total from Step 1 spendable (Needs + Wants) unless user manually edited it
+    const budgetInputEl = document.getElementById('onb-budget-total-input');
+    if (budgetInputEl && !hasCustomOnboardingBudget && bp.spendableAmt > 0) {
+        const unit = currCode === 'IDR' ? 50000 : 10;
+        const suggested = Math.max(unit, Math.round(bp.spendableAmt / unit) * unit);
+        budgetInputEl.value = typeof formatNumberWithDots === 'function' ? formatNumberWithDots(suggested) : String(suggested);
+    }
+
+    // 2. Live Cash Runway Tip (Step 2)
+    const runwayEl = document.getElementById('onb-cash-runway-tip');
+    if (runwayEl) {
+        if (balNum > 0 && bp.needsAmt > 0) {
+            const dailyNeed = Math.max(1, bp.needsAmt / 30);
+            const daysCovered = Math.round(balNum / dailyNeed);
+            if (daysCovered >= 90) {
+                const months = (daysCovered / 30).toFixed(1).replace('.0', '');
+                runwayEl.textContent = `🌟 Keren! Saldo awalmu mampu menopang sekitar ${months} bulan kebutuhan pokok.`;
+            } else {
+                runwayEl.textContent = `💡 Saldo awalmu cukup menopang ±${daysCovered} hari kebutuhan pokok. Pertahankan kebiasaan menabung ${bp.savingsPct}%/bulan!`;
+            }
+        } else if (rawBalVal.trim() === '0') {
+            runwayEl.textContent = '🌱 Memulai dari Rp 0 bukan masalah — catat pemasukan pertamamu nanti agar arus kas langsung terbaca rapi.';
+        } else {
+            runwayEl.textContent = '💡 Mencatat saldo nyata hari ini membantumu mengetahui posisi kas dengan jujur sejak awal.';
+        }
+    }
+
+    // 3. Live Daily Safe Spending Limit (Step 3)
+    const bdgTotalNum = budgetInputEl
+        ? (typeof parseFormattedInput === 'function' ? parseFormattedInput(budgetInputEl.value || '0') : (parseInt(String(budgetInputEl.value || '0').replace(/\D/g, ''), 10) || 0))
+        : 0;
+    const dailyLimitEl = document.getElementById('onb-daily-safe-limit');
+    if (dailyLimitEl) {
+        const daily = Math.round(bdgTotalNum / 30);
+        dailyLimitEl.innerHTML = `🎯 Batas belanja aman harian: <strong>${escapeHTML(fmtMoney(daily))} / hari</strong>`;
+    }
 
     const onbPlaybookEl = document.getElementById('onb-goal-playbook');
     if (onbPlaybookEl && typeof renderPrimaryGoalPlaybookHTML === 'function') {
@@ -1037,8 +1213,8 @@ function updateOnboardingLivePreviews() {
         const namePart = rawName ? `${rawName} · ` : '';
         const bdgActive = !!document.getElementById('onb-budget-check')?.checked;
         const remActive = document.getElementById('onb-reminder-check')?.checked !== false;
-        const extras = [`Target tabung ${selectedOnboardingSavingsPct}%`];
-        if (bdgActive) extras.push('Anggaran aktif');
+        const extras = [`Tabung ${bp.savingsPct}% (${fmtMoney(bp.savingsAmt)}/bln)`];
+        if (bdgActive && bdgTotalNum > 0) extras.push(`Batas ${fmtMoney(Math.round(bdgTotalNum / 30))}/hari`);
         if (remActive) extras.push('Pengingat 20:00');
         sumTextEl.textContent = `✨ ${namePart}${walletName} (${currCode}) · ${selectedOnboardingCats.length} kategori · ${extras.join(' · ')}`;
     }
@@ -1049,16 +1225,59 @@ window.setOnboardingQuickBalance = function (amount) {
     const val = Math.max(0, Number(amount) || 0);
     const input = document.getElementById('onb-initial-balance');
     if (input) {
-        input.value = val > 0 ? (typeof formatNumberWithDots === 'function' ? formatNumberWithDots(val) : String(val)) : '';
+        input.value = val > 0 ? (typeof formatNumberWithDots === 'function' ? formatNumberWithDots(val) : String(val)) : '0';
     }
-    document.querySelectorAll('.onb-bal-pill').forEach(btn => {
+    document.querySelectorAll('#onb-step-2 .onb-bal-pill').forEach(btn => {
         const raw = btn.getAttribute('onclick') || '';
         const active = raw.includes(`(${val})`);
         btn.classList.toggle('active', active);
     });
+    clearOnboardingValidation();
     updateOnboardingLivePreviews();
     if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
 };
+
+function validateOnboardingStep(stepNum) {
+    clearOnboardingValidation();
+    if (stepNum === 1) {
+        const nameVal = (document.getElementById('onb-name')?.value || '').trim();
+        if (nameVal.length < 2) {
+            showOnboardingValidation('Masukkan nama panggilanmu (minimal 2 karakter) agar JagaSaku bisa menyapamu secara personal.', 'onb-name');
+            return false;
+        }
+        const rawInc = (document.getElementById('onb-monthly-income')?.value || '').trim();
+        const incNum = typeof parseFormattedInput === 'function'
+            ? parseFormattedInput(rawInc || '0')
+            : (parseInt(rawInc.replace(/\D/g, ''), 10) || 0);
+        if (!rawInc || incNum <= 0) {
+            showOnboardingValidation('Isi estimasi penghasilan / uang saku bulananmu (atau pilih preset cepat) agar peta alokasi 50/30/20 bisa dihitung.', 'onb-monthly-income');
+            return false;
+        }
+        return true;
+    }
+    if (stepNum === 2) {
+        const wName = (document.getElementById('onb-wallet-name')?.value || '').trim();
+        if (!wName) {
+            showOnboardingValidation('Isi nama dompet utamamu terlebih dahulu.', 'onb-wallet-name');
+            return false;
+        }
+        const rawBal = (document.getElementById('onb-initial-balance')?.value || '').trim();
+        if (rawBal === '') {
+            showOnboardingValidation('Konfirmasi saldo awal dompetmu saat ini (ketuk tombol "0" jika memulai dari nol).', 'onb-initial-balance');
+            return false;
+        }
+        return true;
+    }
+    if (stepNum === 3) {
+        if (!Array.isArray(selectedOnboardingCats) || selectedOnboardingCats.length < 2) {
+            showOnboardingValidation('Pilih minimal 2 kategori pengeluaran favoritmu agar pencatatan harian lebih cepat.');
+            return false;
+        }
+        return true;
+    }
+    return true;
+}
+window.validateOnboardingStep = validateOnboardingStep;
 
 window.previewOnboardingLanguage = function (langCode) {
     if (langCode && typeof applyLanguage === 'function') {
@@ -1069,11 +1288,40 @@ window.previewOnboardingLanguage = function (langCode) {
 
 window.jumpOnboardingStep = function (stepNum) {
     const target = Math.max(1, Math.min(3, Number(stepNum) || 1));
+    if (target > currentOnboardingStep) {
+        for (let s = currentOnboardingStep; s < target; s++) {
+            if (!validateOnboardingStep(s)) {
+                currentOnboardingStep = s;
+                updateOnboardingStepUI();
+                return;
+            }
+        }
+    } else {
+        clearOnboardingValidation();
+    }
     currentOnboardingStep = target;
     updateOnboardingStepUI();
 };
 
+window.handleOnboardingBackPress = function () {
+    if (currentOnboardingStep > 1) {
+        window.prevOnboardingStep();
+        return;
+    }
+    if (isOnboardingMandatory) {
+        showOnboardingValidation('Selesaikan 3 langkah singkat ini terlebih dahulu agar peta keuanganmu siap digunakan.');
+        if (typeof showToast === 'function') {
+            showToast('Selesaikan 3 langkah onboarding untuk mulai menggunakan JagaSaku.', 'info');
+        }
+    } else {
+        closeModal('onboarding-modal');
+    }
+};
+
 function updateOnboardingStepUI() {
+    if (typeof window.toggleOnboardingPlaybookSheet === 'function') {
+        window.toggleOnboardingPlaybookSheet(false);
+    }
     const stepText = document.getElementById('onb-step-label');
     if (stepText) stepText.textContent = `${t('onb_step_word')} ${currentOnboardingStep} ${t('onb_of_word')} 3`;
 
@@ -1121,10 +1369,30 @@ function updateOnboardingStepUI() {
 
 window.openOnboardingModal = function (step = 1, force = false) {
     if (!force && !shouldShowOnboarding()) return false;
+    isOnboardingMandatory = !force && shouldShowOnboarding();
+    hasCustomOnboardingBudget = false;
     currentOnboardingStep = Math.max(1, Math.min(3, Number(step) || 1));
+    clearOnboardingValidation();
+
+    const skipBtn = document.getElementById('onb-btn-skip');
+    if (skipBtn) {
+        if (isOnboardingMandatory) {
+            skipBtn.style.display = 'none';
+        } else {
+            skipBtn.style.display = 'inline-flex';
+            skipBtn.textContent = (state.settings && state.settings.language === 'en') ? 'Close' : 'Tutup';
+        }
+    }
 
     const nameEl = document.getElementById('onb-name');
     if (nameEl) nameEl.value = (state.profile && state.profile.name && state.profile.name !== 'Alex') ? state.profile.name : '';
+
+    const incEl = document.getElementById('onb-monthly-income');
+    if (incEl) {
+        const existingInc = Number(state.profile && state.profile.monthlyIncome) || 0;
+        incEl.value = existingInc > 0 ? (typeof formatNumberWithDots === 'function' ? formatNumberWithDots(existingInc) : String(existingInc)) : '';
+    }
+    document.querySelectorAll('#onb-income-pills .onb-inc-pill').forEach(btn => btn.classList.remove('active'));
 
     const langEl = document.getElementById('onb-language');
     if (langEl) langEl.value = (state.settings && state.settings.language) ? state.settings.language : 'id';
@@ -1164,9 +1432,9 @@ window.openOnboardingModal = function (step = 1, force = false) {
     });
 
     const budgetCheck = document.getElementById('onb-budget-check');
-    if (budgetCheck) budgetCheck.checked = false;
+    if (budgetCheck) budgetCheck.checked = true;
     const budgetCfg = document.getElementById('onb-budget-config');
-    if (budgetCfg) budgetCfg.style.display = 'none';
+    if (budgetCfg) budgetCfg.style.display = 'block';
 
     const remCheck = document.getElementById('onb-reminder-check');
     if (remCheck) remCheck.checked = true;
@@ -1189,6 +1457,9 @@ window.maybeShowOnboarding = function () {
 };
 
 window.nextOnboardingStep = function () {
+    if (!validateOnboardingStep(currentOnboardingStep)) {
+        return;
+    }
     if (currentOnboardingStep < 3) {
         currentOnboardingStep++;
         updateOnboardingStepUI();
@@ -1198,6 +1469,7 @@ window.nextOnboardingStep = function () {
 };
 
 window.prevOnboardingStep = function () {
+    clearOnboardingValidation();
     if (currentOnboardingStep > 1) {
         currentOnboardingStep--;
         updateOnboardingStepUI();
@@ -1212,18 +1484,24 @@ function persistOnboardingFlag() {
 }
 
 window.skipOnboarding = function () {
-    persistOnboardingFlag();
+    if (isOnboardingMandatory) {
+        showOnboardingValidation('Onboarding wajib diisi agar JagaSaku dapat menyusun peta keuangan dan batas belanjamu.');
+        return false;
+    }
     closeModal('onboarding-modal');
-    if (typeof window.runPostOnboardingDeepLink === 'function' && window.runPostOnboardingDeepLink()) {
-        // Pending quick-action shortcut/widget executes smoothly post-onboarding
-    }
-    if (typeof window.runPostBootPermissionsFlow === 'function' && window.__appBootCompleted) {
-        setTimeout(() => window.runPostBootPermissionsFlow(), 350);
-    }
+    return true;
 };
 
 window.finishOnboarding = function () {
+    for (let s = 1; s <= 3; s++) {
+        if (!validateOnboardingStep(s)) {
+            currentOnboardingStep = s;
+            updateOnboardingStepUI();
+            return false;
+        }
+    }
     const nameInput = (document.getElementById('onb-name')?.value || '').trim();
+    const monthlyIncome = parseFormattedInput(document.getElementById('onb-monthly-income')?.value || '0');
     const langVal = document.getElementById('onb-language')?.value || state.settings?.language || 'id';
     const currVal = document.getElementById('onb-currency')?.value || state.settings?.currency || 'IDR';
     const walletNameInput = (document.getElementById('onb-wallet-name')?.value || '').trim();
@@ -1236,6 +1514,7 @@ window.finishOnboarding = function () {
 
     if (!state.profile || typeof state.profile !== 'object') state.profile = {};
     if (nameInput) state.profile.name = nameInput;
+    if (monthlyIncome > 0) state.profile.monthlyIncome = monthlyIncome;
     state.profile.primaryGoal = selectedOnboardingGoal || 'control_spending';
     state.profile.savingsTargetPct = Math.max(10, Math.min(50, Number(selectedOnboardingSavingsPct) || 20));
     delete state.profile.occupation;
@@ -1310,6 +1589,7 @@ window.finishOnboarding = function () {
         try { localStorage.setItem('cashflow_auto_backup_enabled', autoBackupChecked ? 'true' : 'false'); } catch (e) {}
     }
 
+    isOnboardingMandatory = false;
     persistOnboardingFlag();
     closeModal('onboarding-modal');
 
@@ -1320,7 +1600,8 @@ window.finishOnboarding = function () {
         updateCategoryChips(typeEl && typeEl.checked ? 'income' : 'expense');
     }
     if (typeof updateAutoBackupStatusUI === 'function') updateAutoBackupStatusUI();
-    saveData(t('onb_welcome_toast'), 'success');
+    saveData(t('onb_welcome_toast'), 'success', true);
+    if (typeof syncAndroidWidget === 'function') syncAndroidWidget(true);
     if (typeof fireConfetti === 'function') fireConfetti();
     if (typeof window.runPostOnboardingDeepLink === 'function' && window.runPostOnboardingDeepLink()) {
         // Pending quick-action shortcut/widget executes smoothly post-onboarding
@@ -1356,20 +1637,121 @@ function buildDashboardBudgetInsights(nowOverride = null) {
     const now = nowOverride instanceof Date ? new Date(nowOverride.getTime()) : new Date();
     const langRaw = String(state?.settings?.language || 'id').toLowerCase();
     const isEn = langRaw !== 'id';
-    const insights = [];
+    const candidates = [];
 
     const currYear = now.getFullYear();
     const currMonthIdx = now.getMonth();
     const currentYm = `${currYear}-${String(currMonthIdx + 1).padStart(2, '0')}`;
+    const todayMidnight = new Date(currYear, currMonthIdx, now.getDate());
+    todayMidnight.setHours(0, 0, 0, 0);
+    const msPerDay = 86400000;
+    const daysInMonth = new Date(currYear, currMonthIdx + 1, 0).getDate();
+    const remainingDays = Math.max(1, daysInMonth - now.getDate() + 1);
 
-    // 1. Sisa anggaran per kategori dibagi sisa hari bulan ini
+    const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // Pre-scan pengeluaran minggu ini vs minggu lalu & aktivitas bulan berjalan
+    const txs = Array.isArray(state?.transactions) ? state.transactions : [];
+    let thisWeekSpend = 0;
+    let prevWeekSpend = 0;
+    let thisMonthExpenseCount = 0;
+
+    txs.forEach(tx => {
+        if (!tx || tx.type !== 'expense') return;
+        const isTrf = typeof isInternalTransferTx === 'function'
+            ? isInternalTransferTx(tx)
+            : Boolean(tx.isTransfer || tx.isInternalTransfer || (tx.source === 'transfer' && tx.transferPairId));
+        if (isTrf) return;
+        const amt = Number(tx.amount) || 0;
+        if (amt <= 0) return;
+
+        const d = typeof parseLocalDate === 'function' ? parseLocalDate(tx.date) : new Date(tx.date);
+        if (!d || isNaN(d.getTime())) return;
+        d.setHours(0, 0, 0, 0);
+        if (d.getFullYear() === currYear && d.getMonth() === currMonthIdx) {
+            thisMonthExpenseCount++;
+        }
+        const dayDiff = Math.round((todayMidnight.getTime() - d.getTime()) / msPerDay);
+        if (dayDiff >= 0 && dayDiff <= 6) {
+            thisWeekSpend += amt;
+        } else if (dayDiff >= 7 && dayDiff <= 13) {
+            prevWeekSpend += amt;
+        }
+    });
+
+    // 1. Tagihan belum lunas terdekat vs total saldo (Prioritas 1 bila <= 3 hari, fallback Prioritas 6 bila > 3 hari)
+    const unpaidBills = (Array.isArray(state?.bills) ? state.bills : [])
+        .filter(b => b && !b.paid && (Number(b.amount) || 0) > 0);
+    if (unpaidBills.length > 0) {
+        const evaluatedBills = unpaidBills.map(b => {
+            const dueDay = parseInt(b.dueDate, 10);
+            let daysLeft = 0;
+            let dueDateLabel = String(b.dueDate || '');
+            if (!isNaN(dueDay) && dueDay >= 1 && dueDay <= 31) {
+                const actualDue = Math.min(dueDay, daysInMonth);
+                const dueObj = new Date(currYear, currMonthIdx, actualDue);
+                dueObj.setHours(0, 0, 0, 0);
+                daysLeft = Math.round((dueObj.getTime() - todayMidnight.getTime()) / msPerDay);
+                const mName = isEn ? MONTHS_EN[currMonthIdx] : MONTHS_ID[currMonthIdx];
+                dueDateLabel = isEn ? `${mName} ${actualDue}` : `${actualDue} ${mName}`;
+            } else if (typeof getBillDueInfo === 'function') {
+                const info = getBillDueInfo(b);
+                daysLeft = Number(info?.daysLeft) || 0;
+            }
+            return { bill: b, daysLeft, dueDateLabel };
+        }).sort((a, b) => a.daysLeft - b.daysLeft);
+
+        const nearest = evaluatedBills[0];
+        if (nearest) {
+            const billName = String(nearest.bill.name || (isEn ? 'Bill' : 'Tagihan')).trim();
+            const billAmt = Number(nearest.bill.amount) || 0;
+            const daysLeft = nearest.daysLeft;
+            const totalBalance = typeof computeTotalBalanceAcrossWallets === 'function'
+                ? computeTotalBalanceAcrossWallets()
+                : 0;
+
+            let duePhrase = nearest.dueDateLabel;
+            if (daysLeft === 0) {
+                duePhrase = isEn ? `today (${nearest.dueDateLabel})` : `hari ini (${nearest.dueDateLabel})`;
+            } else if (daysLeft < 0) {
+                const absDays = Math.abs(daysLeft);
+                duePhrase = isEn ? `${nearest.dueDateLabel} (${absDays}d past due)` : `${nearest.dueDateLabel} (lewat ${absDays} hari)`;
+            }
+
+            const amtTxt = formatDashboardInsightMoney(billAmt);
+            let text = '';
+            let tone = 'info';
+            if (totalBalance >= billAmt) {
+                tone = 'positive';
+                text = isEn
+                    ? `Your ${billName} bill (${amtTxt}) is due ${duePhrase}. Your current balance covers it.`
+                    : `Tagihan ${billName} ${amtTxt} jatuh tempo ${duePhrase}. Saldomu sekarang cukup untuk membayarnya.`;
+            } else {
+                const shortfall = billAmt - Math.max(0, totalBalance);
+                const shortTxt = formatDashboardInsightMoney(shortfall);
+                tone = 'warning';
+                text = isEn
+                    ? `Your ${billName} bill (${amtTxt}) is due ${duePhrase}. Setting aside ${shortTxt} more will keep it ready.`
+                    : `Tagihan ${billName} ${amtTxt} jatuh tempo ${duePhrase}. Perlu tambah ${shortTxt} lagi agar siap dibayar.`;
+            }
+
+            candidates.push({
+                id: daysLeft <= 3 ? 'urgent-bill-balance' : 'upcoming-bill-balance',
+                priority: daysLeft <= 3 ? 1 : 6,
+                tone,
+                icon: 'event_upcoming',
+                targetTab: 'bills',
+                text
+            });
+        }
+    }
+
+    // 2. Anggaran per kategori bulan berjalan (Evaluasi terpisah: lewat batas, hampir habis, ritme aman)
     const budgets = Array.isArray(state?.budgets) ? state.budgets : [];
     const activeBudgets = budgets.filter(b => b && String(b.category || '').trim() && (Number(b.limitAmount) || 0) > 0);
     if (activeBudgets.length > 0 && typeof getMonthlySpentByCategory === 'function') {
         const spentMap = getMonthlySpentByCategory(currentYm);
-        const daysInMonth = new Date(currYear, currMonthIdx + 1, 0).getDate();
-        const remainingDays = Math.max(1, daysInMonth - now.getDate() + 1);
-
         const evaluated = activeBudgets.map(b => {
             const limit = Number(b.limitAmount) || 0;
             const cat = String(b.category).trim();
@@ -1386,71 +1768,73 @@ function buildDashboardBudgetInsights(nowOverride = null) {
             };
         });
 
-        const underCap = evaluated
-            .filter(item => item.remaining > 0)
-            .sort((a, b) => (b.ratio - a.ratio) || (a.perDay - b.perDay));
-
-        if (underCap.length > 0) {
-            const top = underCap[0];
-            const remTxt = formatDashboardInsightMoney(top.remaining);
-            const perDayTxt = formatDashboardInsightMoney(top.perDay);
+        // Prioritas 2: Anggaran lewat batas
+        const overList = evaluated
+            .filter(item => item.spent > item.limit)
+            .sort((a, b) => (b.spent - b.limit) - (a.spent - a.limit));
+        overList.forEach((item, idx) => {
+            const overAmt = Math.max(0, item.spent - item.limit);
+            const overTxt = formatDashboardInsightMoney(overAmt);
+            const limitTxt = formatDashboardInsightMoney(item.limit);
             const text = isEn
-                ? `Your ${top.category} budget has ${remTxt} left for the next ${remainingDays} days—aim for about ${perDayTxt}/day to stay comfortably on track.`
-                : `Sisa anggaran ${top.category} masih ${remTxt} untuk ${remainingDays} hari ke depan, jaga belanja sekitar ${perDayTxt}/hari.`;
-            insights.push({
-                id: 'budget-pacing',
-                tone: top.ratio >= 0.8 ? 'warning' : 'positive',
+                ? `Your ${item.category} budget is ${overTxt} over this month's ${limitTxt} limit.`
+                : `Anggaran ${item.category} bulan ini sudah lewat ${overTxt} dari batas ${limitTxt}.`;
+            candidates.push({
+                id: idx === 0 ? 'budget-over' : `budget-over-${idx}`,
+                priority: idx === 0 ? 2 : 7 + idx * 0.1,
+                tone: 'warning',
+                icon: 'tune',
+                targetTab: 'budgets',
+                text
+            });
+        });
+
+        // Prioritas 3: Anggaran hampir habis (terpakai >= 75% dan masih ada sisa)
+        const nearList = evaluated
+            .filter(item => item.remaining > 0 && item.ratio >= 0.75)
+            .sort((a, b) => (b.ratio - a.ratio) || (a.perDay - b.perDay));
+        nearList.forEach((item, idx) => {
+            const remTxt = formatDashboardInsightMoney(item.remaining);
+            const perDayTxt = formatDashboardInsightMoney(item.perDay);
+            const text = isEn
+                ? `Your ${item.category} budget has ${remTxt} left for ${remainingDays} more days, around ${perDayTxt} per day to last the month.`
+                : `Sisa anggaran ${item.category} tinggal ${remTxt} untuk ${remainingDays} hari lagi, sekitar ${perDayTxt} per hari supaya cukup sampai akhir bulan.`;
+            candidates.push({
+                id: idx === 0 ? 'budget-near-limit' : `budget-near-limit-${idx}`,
+                priority: idx === 0 ? 3 : 7.5 + idx * 0.1,
+                tone: 'warning',
                 icon: 'donut_large',
                 targetTab: 'budgets',
                 text
             });
-        } else {
-            const mostOver = [...evaluated].sort((a, b) => (b.spent - b.limit) - (a.spent - a.limit))[0];
-            if (mostOver) {
-                const overAmt = Math.max(0, mostOver.spent - mostOver.limit);
-                const overTxt = formatDashboardInsightMoney(overAmt);
-                const text = isEn
-                    ? `${mostOver.category} has passed this month's target by ${overTxt}; pausing optional items here can help balance the rest of the month.`
-                    : `Pos ${mostOver.category} sudah melewati batas bulan ini sebesar ${overTxt}; tunda belanja opsional di pos ini agar anggaran tetap seimbang.`;
-                insights.push({
-                    id: 'budget-rebalance',
-                    tone: 'warning',
-                    icon: 'tune',
-                    targetTab: 'budgets',
-                    text
-                });
-            }
+        });
+
+        // Prioritas 4a: Ritme aman (ada sisa < 75% terpakai dengan pengeluaran nyata pada kategori tsb)
+        const safeSpentList = evaluated
+            .filter(item => item.remaining > 0 && item.ratio < 0.75 && item.spent > 0)
+            .sort((a, b) => b.spent - a.spent);
+        const safePool = safeSpentList.length > 0
+            ? safeSpentList
+            : (thisMonthExpenseCount > 0 ? evaluated.filter(item => item.remaining > 0 && item.ratio < 0.75) : []);
+        if (safePool.length > 0) {
+            const top = safePool[0];
+            const remTxt = formatDashboardInsightMoney(top.remaining);
+            const perDayTxt = formatDashboardInsightMoney(top.perDay);
+            const text = isEn
+                ? `Your ${top.category} budget still has ${remTxt} for ${remainingDays} days (around ${perDayTxt}/day). Your pace looks steady.`
+                : `Anggaran ${top.category} masih sisa ${remTxt} untuk ${remainingDays} hari (sekitar ${perDayTxt}/hari). Ritmemu sejauh ini aman.`;
+            candidates.push({
+                id: 'budget-safe-rhythm',
+                priority: 4,
+                tone: 'positive',
+                icon: 'check_circle',
+                targetTab: 'budgets',
+                text
+            });
         }
     }
 
-    // 2. Perbandingan pengeluaran minggu ini (7 hari terakhir) vs minggu lalu (7 hari sebelumnya)
-    const txs = Array.isArray(state?.transactions) ? state.transactions : [];
-    const todayMidnight = new Date(currYear, currMonthIdx, now.getDate());
-    todayMidnight.setHours(0, 0, 0, 0);
-    const msPerDay = 86400000;
-    let thisWeekSpend = 0;
-    let prevWeekSpend = 0;
-
-    txs.forEach(tx => {
-        if (!tx || tx.type !== 'expense') return;
-        const isTrf = typeof isInternalTransferTx === 'function'
-            ? isInternalTransferTx(tx)
-            : Boolean(tx.isTransfer || tx.isInternalTransfer);
-        if (isTrf) return;
-        const amt = Number(tx.amount) || 0;
-        if (amt <= 0) return;
-
-        const d = typeof parseLocalDate === 'function' ? parseLocalDate(tx.date) : new Date(tx.date);
-        if (!d || isNaN(d.getTime())) return;
-        d.setHours(0, 0, 0, 0);
-        const dayDiff = Math.round((todayMidnight.getTime() - d.getTime()) / msPerDay);
-        if (dayDiff >= 0 && dayDiff <= 6) {
-            thisWeekSpend += amt;
-        } else if (dayDiff >= 7 && dayDiff <= 13) {
-            prevWeekSpend += amt;
-        }
-    });
-
+    // 3. Perbandingan pengeluaran minggu ini vs minggu lalu (Prioritas 4.5 bila turun/stabil, 5.5 bila naik)
     if (prevWeekSpend > 0 && thisWeekSpend > 0) {
         const diff = thisWeekSpend - prevWeekSpend;
         const pct = Math.round((Math.abs(diff) / prevWeekSpend) * 100);
@@ -1459,23 +1843,26 @@ function buildDashboardBudgetInsights(nowOverride = null) {
 
         let text = '';
         let tone = 'info';
+        let priority = 4.5;
         if (pct < 5) {
             text = isEn
                 ? `Your spending over the last 7 days (${thisTxt}) is steady with the prior week (${prevTxt}).`
-                : `Pengeluaran 7 hari terakhir (${thisTxt}) berjalan stabil dibanding minggu sebelumnya (${prevTxt}).`;
+                : `Pengeluaran 7 hari terakhir (${thisTxt}) sejalan dengan minggu sebelumnya (${prevTxt}).`;
         } else if (diff < 0) {
             tone = 'positive';
             text = isEn
-                ? `Your spending over the last 7 days is ${pct}% lighter (${thisTxt} vs ${prevTxt} the week before)—keep up the calm rhythm.`
-                : `Pengeluaran 7 hari terakhir lebih hemat ${pct}% (${thisTxt} dibanding ${prevTxt} minggu lalu)—pertahankan ritme baik ini.`;
+                ? `Your spending over the last 7 days eased ${pct}% to ${thisTxt} from ${prevTxt} the week before.`
+                : `Pengeluaran 7 hari terakhir turun ${pct}% menjadi ${thisTxt} dari ${prevTxt} minggu lalu.`;
         } else {
             tone = 'warning';
+            priority = 5.5;
             text = isEn
-                ? `Your spending over the last 7 days is ${pct}% higher (${thisTxt} vs ${prevTxt} the week before); a quick scan of recent categories can show where to ease off.`
-                : `Pengeluaran 7 hari terakhir naik ${pct}% (${thisTxt} dibanding ${prevTxt} minggu lalu); cek pos harian yang paling cepat bertambah untuk mengerem pelan.`;
+                ? `Your spending over the last 7 days is ${thisTxt}, up ${pct}% from ${prevTxt} the week before.`
+                : `Pengeluaran 7 hari terakhir tercatat ${thisTxt}, naik ${pct}% dari ${prevTxt} minggu lalu.`;
         }
-        insights.push({
+        candidates.push({
             id: 'weekly-comparison',
+            priority,
             tone,
             icon: diff <= 0 ? 'trending_down' : 'trending_up',
             targetTab: 'transactions',
@@ -1483,63 +1870,49 @@ function buildDashboardBudgetInsights(nowOverride = null) {
         });
     }
 
-    // 3. Tagihan terdekat belum lunas vs total saldo
-    const unpaidBills = (Array.isArray(state?.bills) ? state.bills : [])
-        .filter(b => b && !b.paid && (Number(b.amount) || 0) > 0);
-    if (unpaidBills.length > 0 && typeof getBillDueInfo === 'function') {
-        const sortedBills = unpaidBills
-            .map(b => ({ bill: b, due: getBillDueInfo(b) }))
-            .sort((a, b) => a.due.daysLeft - b.due.daysLeft);
+    // 4. Target Tabungan / Rencana Hidup bernominal (Prioritas 5)
+    const rawGoals = [
+        ...(Array.isArray(state?.lifeEvents) ? state.lifeEvents : []),
+        ...(Array.isArray(state?.goals) ? state.goals : [])
+    ];
+    const activeGoals = rawGoals
+        .filter(g => g && (Number(g.targetAmount) || 0) > 0 && (Number(g.savedAmount) || 0) > 0 && Number(g.savedAmount) < Number(g.targetAmount))
+        .map(g => {
+            const target = Number(g.targetAmount) || 0;
+            const saved = Number(g.savedAmount) || 0;
+            const remaining = Math.max(0, target - saved);
+            const pct = target > 0 ? Math.round((saved / target) * 100) : 0;
+            const title = String(g.title || g.name || (isEn ? 'Savings' : 'Tabungan')).trim();
+            return { title, target, saved, remaining, pct };
+        })
+        .sort((a, b) => (b.saved / b.target) - (a.saved / a.target));
 
-        const nearest = sortedBills[0];
-        const billName = String(nearest.bill.name || (isEn ? 'Bill' : 'Tagihan')).trim();
-        const billAmt = Number(nearest.bill.amount) || 0;
-        const daysLeft = nearest.due.daysLeft;
-        const totalBalance = typeof computeTotalBalanceAcrossWallets === 'function'
-            ? computeTotalBalanceAcrossWallets()
-            : 0;
-
-        let dueId = 'hari ini';
-        let dueEn = 'today';
-        if (daysLeft > 0) {
-            dueId = `dalam ${daysLeft} hari`;
-            dueEn = `in ${daysLeft} day${daysLeft === 1 ? '' : 's'}`;
-        } else if (daysLeft < 0) {
-            const absDays = Math.abs(daysLeft);
-            dueId = `lewat ${absDays} hari`;
-            dueEn = `${absDays} day${absDays === 1 ? '' : 's'} past due`;
-        }
-
-        const amtTxt = formatDashboardInsightMoney(billAmt);
-        let text = '';
-        let tone = 'info';
-
-        if (totalBalance >= billAmt) {
-            const remainingAfter = totalBalance - billAmt;
-            const afterTxt = formatDashboardInsightMoney(remainingAfter);
-            tone = 'positive';
-            text = isEn
-                ? `Your next bill, ${billName} (${amtTxt}), is due ${dueEn}; your current balance covers it with about ${afterTxt} left.`
-                : `Tagihan terdekat ${billName} (${amtTxt}) jatuh tempo ${dueId}; saldo saat ini mencukupi dengan sisa sekitar ${afterTxt}.`;
-        } else {
-            const shortfall = billAmt - Math.max(0, totalBalance);
-            const shortTxt = formatDashboardInsightMoney(shortfall);
-            tone = 'warning';
-            text = isEn
-                ? `Your next bill, ${billName} (${amtTxt}), is due ${dueEn}; setting aside around ${shortTxt} more will help pay it on time.`
-                : `Tagihan terdekat ${billName} (${amtTxt}) jatuh tempo ${dueId}; sisihkan sekitar ${shortTxt} lagi agar siap dibayar tepat waktu.`;
-        }
-
-        insights.push({
-            id: 'nearest-bill-balance',
-            tone,
-            icon: 'event_upcoming',
-            targetTab: 'bills',
+    if (activeGoals.length > 0) {
+        const topGoal = activeGoals[0];
+        const remTxt = formatDashboardInsightMoney(topGoal.remaining);
+        const targetTxt = formatDashboardInsightMoney(topGoal.target);
+        const savedTxt = formatDashboardInsightMoney(topGoal.saved);
+        const text = topGoal.pct >= 80
+            ? (isEn
+                ? `Your ${topGoal.title} goal needs ${remTxt} more of ${targetTxt}. Almost there.`
+                : `Target ${topGoal.title} tinggal ${remTxt} lagi dari ${targetTxt}. Sedikit lagi sampai.`)
+            : (isEn
+                ? `Your ${topGoal.title} goal has ${savedTxt} saved of ${targetTxt}, with ${remTxt} to go.`
+                : `Target ${topGoal.title} sudah terkumpul ${savedTxt} dari ${targetTxt}, kurang ${remTxt} lagi.`);
+        candidates.push({
+            id: 'savings-goal',
+            priority: 5,
+            tone: topGoal.pct >= 80 ? 'positive' : 'info',
+            icon: 'savings',
+            targetTab: Array.isArray(state?.lifeEvents) && state.lifeEvents.length > 0 ? 'life-events' : 'assets',
             text
         });
     }
 
-    return insights.slice(0, 3);
+    return candidates
+        .sort((a, b) => a.priority - b.priority)
+        .slice(0, 3)
+        .map(({ id, tone, icon, targetTab, text }) => ({ id, tone, icon, targetTab, text }));
 }
 window.buildDashboardBudgetInsights = buildDashboardBudgetInsights;
 

@@ -205,6 +205,7 @@ function generateBackupPayload() {
         lifeEvents: state.lifeEvents || [],
         recurringRules: state.recurringRules || [],
         expenseCycles: state.expenseCycles || [],
+        priceComparisons: state.priceComparisons || [],
         budgets: state.budgets || [],
         financialFreedom: state.financialFreedom || null,
         settings: state.settings || {},
@@ -344,6 +345,7 @@ function processRestoreRawJsonText(rawContent, fileName = 'JagaSaku_Backup.json'
             lifeEvents: Array.isArray(data.lifeEvents) ? data.lifeEvents : [],
             recurringRules: Array.isArray(data.recurringRules) ? data.recurringRules : [],
             expenseCycles: Array.isArray(data.expenseCycles) ? data.expenseCycles : [],
+            priceComparisons: Array.isArray(data.priceComparisons) ? data.priceComparisons : [],
             budgets: Array.isArray(data.budgets) ? data.budgets : [],
             financialFreedom: (data.financialFreedom && typeof data.financialFreedom === 'object') ? data.financialFreedom : null,
             settings: (data.settings && typeof data.settings === 'object') ? data.settings : null,
@@ -490,6 +492,7 @@ window.applyRestoreData = async function () {
         state.lifeEvents = Array.isArray(p.lifeEvents) ? p.lifeEvents : [];
         state.recurringRules = Array.isArray(p.recurringRules) ? p.recurringRules : [];
         state.expenseCycles = Array.isArray(p.expenseCycles) ? p.expenseCycles : [];
+        state.priceComparisons = Array.isArray(p.priceComparisons) ? p.priceComparisons : [];
         state.budgets = Array.isArray(p.budgets) ? p.budgets : [];
         if (p.financialFreedom) state.financialFreedom = p.financialFreedom;
         if (p.settings) state.settings = p.settings;
@@ -519,6 +522,7 @@ window.applyRestoreData = async function () {
         state.lifeEvents = mergeById(state.lifeEvents, p.lifeEvents);
         state.recurringRules = mergeById(state.recurringRules, p.recurringRules);
         state.expenseCycles = mergeById(state.expenseCycles, p.expenseCycles);
+        state.priceComparisons = mergeById(state.priceComparisons, p.priceComparisons);
         state.budgets = mergeById(state.budgets, p.budgets);
         scanHistory = mergeById(scanHistory, p.scanHistory);
         voiceHistory = mergeById(voiceHistory, p.voiceHistory);
@@ -628,6 +632,7 @@ window.resetAllDataToDefault = async function () {
     state.lifeEvents = [];
     state.recurringRules = [];
     state.expenseCycles = [];
+    state.priceComparisons = [];
     state.budgets = [];
     state.wallets = [
         { id: 'w_default', name: 'Dompet Utama', isDefault: true, color: '#6366F1', icon: 'wallet' }
@@ -649,6 +654,7 @@ window.resetAllDataToDefault = async function () {
         localStorage.setItem('cashflow_life_events', JSON.stringify([]));
         localStorage.setItem('cashflow_recurring', JSON.stringify([]));
         localStorage.setItem('cashflow_expense_cycles', JSON.stringify([]));
+        localStorage.setItem('cashflow_price_comparisons', JSON.stringify([]));
         localStorage.setItem('cashflow_budgets', JSON.stringify([]));
         localStorage.setItem('cashflow_profile', JSON.stringify(state.profile));
         localStorage.removeItem('cashflow_goals');

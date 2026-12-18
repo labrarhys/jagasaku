@@ -543,9 +543,12 @@ const NativeBridge = {
                         if (event && event.url) handleDeepLinkUri(event.url);
                     });
                     CapApp.addListener('appStateChange', (stateInfo) => {
-                        if (stateInfo && stateInfo.isActive && window.AndroidFileBridge && typeof window.AndroidFileBridge.consumePendingLaunchAction === 'function') {
-                            const pendingUri = window.AndroidFileBridge.consumePendingLaunchAction();
-                            if (pendingUri) handleDeepLinkUri(pendingUri);
+                        if (stateInfo && stateInfo.isActive) {
+                            safeRun('onAppForegroundedOnResume', () => onAppForegrounded());
+                            if (window.AndroidFileBridge && typeof window.AndroidFileBridge.consumePendingLaunchAction === 'function') {
+                                const pendingUri = window.AndroidFileBridge.consumePendingLaunchAction();
+                                if (pendingUri) handleDeepLinkUri(pendingUri);
+                            }
                         }
                     });
                 }
@@ -662,9 +665,16 @@ const NativeBridge = {
                 return;
             }
 
-            // 1. Tutup modal yang sedang aktif
+            // 1. Tutup modal yang sedang aktif (kecuali onboarding wajib)
             const activeModal = document.querySelector('.modal.active');
             if (activeModal) {
+                if (activeModal.id === 'onboarding-modal' && typeof window.isOnboardingMandatoryActive === 'function' && window.isOnboardingMandatoryActive()) {
+                    if (typeof window.handleOnboardingBackPress === 'function') {
+                        window.handleOnboardingBackPress();
+                    }
+                    NativeHaptics.impactLight();
+                    return;
+                }
                 closeModal(activeModal.id);
                 NativeHaptics.impactLight();
                 return;
@@ -800,6 +810,7 @@ function resolveLaunchActionFromUri(rawUri) {
     if (candidate === 'add-expense' || candidate === 'expense') return 'add-expense';
     if (candidate === 'add-income' || candidate === 'income') return 'add-income';
     if (candidate === 'scan-struk' || candidate === 'scan-receipt' || candidate === 'scan') return 'scan-struk';
+    if (candidate === 'health-report' || candidate === 'health') return 'health-report';
     return null;
 }
 
@@ -834,6 +845,11 @@ function executeLaunchAction(action) {
         } else if (action === 'scan-struk') {
             if (typeof app !== 'undefined' && typeof app.switchTab === 'function') {
                 app.switchTab('scan-struk');
+                return true;
+            }
+        } else if (action === 'health-report') {
+            if (typeof app !== 'undefined' && typeof app.switchTab === 'function') {
+                app.switchTab('health-report');
                 return true;
             }
         }
@@ -981,11 +997,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 safeRun('processDueRecurringTransactionsAfterIDB', () => { if (typeof processDueRecurringTransactions === 'function') processDueRecurringTransactions(true); });
                 safeRun('renderBudgetsAfterIDB', () => { if (typeof renderBudgets === 'function') renderBudgets(); });
             }
+            safeRun('drainPendingWidgetTransactionsAfterIDB', () => drainPendingWidgetTransactions(false));
             if (typeof maybeRunDailyAutoBackup === 'function') {
                 safeRun('maybeRunDailyAutoBackup', () => maybeRunDailyAutoBackup());
             }
             safeRun('syncAndroidWidgetAfterIDB', () => syncAndroidWidget(true));
-        }).catch(() => { });
+        }).catch(() => {
+            safeRun('drainPendingWidgetTransactionsFallback', () => drainPendingWidgetTransactions(false));
+            safeRun('syncAndroidWidgetFallback', () => syncAndroidWidget(true));
+        });
+    } else {
+        safeRun('drainPendingWidgetTransactionsImmediate', () => drainPendingWidgetTransactions(false));
+        safeRun('syncAndroidWidgetImmediate', () => syncAndroidWidget(true));
     }
 
     safeRun('updateFormCurrencyLabels', () => updateFormCurrencyLabels());
@@ -1289,6 +1312,7 @@ const app = {
         else if (tabId === 'debts') renderDebts();
         else if (tabId === 'budgets' && typeof renderBudgets === 'function') renderBudgets();
         else if (tabId === 'expense-calculator' && typeof renderExpenseCalculator === 'function') renderExpenseCalculator();
+        else if (tabId === 'price-compare' && typeof renderPriceCompareView === 'function') renderPriceCompareView();
         else if (tabId === 'calendar' && typeof renderCalendarView === 'function') renderCalendarView();
         else if (tabId === 'financial-freedom' && typeof renderFinancialFreedom === 'function') renderFinancialFreedom();
         else if (tabId === 'life-events' && typeof renderLifeEvents === 'function') renderLifeEvents();
@@ -1498,6 +1522,7 @@ function commitStorageToDisk() {
         cashflow_assets: JSON.stringify(state.assets),
         cashflow_challenges: JSON.stringify(state.challenges),
         cashflow_shopping: JSON.stringify(state.shoppingList),
+        cashflow_price_comparisons: JSON.stringify(state.priceComparisons || []),
         cashflow_profile: JSON.stringify(state.profile),
         cashflow_wallets: JSON.stringify(state.wallets),
         cashflow_debts: JSON.stringify(state.debts || []),
@@ -1552,7 +1577,11 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
 }
 if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') commitStorageToDisk();
+        if (document.visibilityState === 'hidden') {
+            commitStorageToDisk();
+        } else if (document.visibilityState === 'visible') {
+            onAppForegrounded();
+        }
     }, { passive: true });
 }
 
@@ -1628,6 +1657,7 @@ const tabDirtyFlags = {
     wallets: false,
     debts: false,
     'expense-calculator': false,
+    'price-compare': false,
     calendar: false,
     'financial-freedom': false,
     'life-events': false
@@ -1645,12 +1675,23 @@ let deferredChartsTimer = null;
 
 function computeWalletBalancesMap() {
     const map = {};
-    if (Array.isArray(state.wallets)) {
-        state.wallets.forEach(w => { map[w.id] = { income: 0, expense: 0, balance: 0 }; });
+    let fallbackWalletId = null;
+    if (Array.isArray(state.wallets) && state.wallets.length > 0) {
+        state.wallets.forEach(w => {
+            if (w && w.id) {
+                map[w.id] = { income: 0, expense: 0, balance: 0 };
+                if (w.isDefault && !fallbackWalletId) fallbackWalletId = w.id;
+            }
+        });
+        if (!fallbackWalletId && state.wallets[0] && state.wallets[0].id) {
+            fallbackWalletId = state.wallets[0].id;
+        }
     }
     if (Array.isArray(state.transactions)) {
         state.transactions.forEach(tx => {
-            const wid = tx.walletId;
+            if (!tx) return;
+            const rawWid = tx.walletId;
+            const wid = (rawWid && map[rawWid]) ? rawWid : fallbackWalletId;
             if (!wid) return;
             if (!map[wid]) map[wid] = { income: 0, expense: 0, balance: 0 };
             const amt = Number(tx.amount) || 0;
@@ -1716,6 +1757,55 @@ function buildWidgetSnapshotData() {
         ? formatRaw(remainingBudget)
         : (lang === 'en' ? 'Not set' : 'Belum diatur');
 
+    const healthSnap = (typeof computeFinancialHealthSnapshot === 'function')
+        ? computeFinancialHealthSnapshot('smart')
+        : null;
+    const healthHasData = Boolean(healthSnap && healthSnap.hasData);
+    const healthScore = healthHasData ? Math.round(Number(healthSnap.score) || 0) : 0;
+    const healthTone = !healthHasData
+        ? 'empty'
+        : (healthScore >= 80 ? 'prime' : (healthScore >= 60 ? 'healthy' : (healthScore >= 40 ? 'fair' : (healthScore >= 15 ? 'caution' : 'critical'))));
+    const healthLabelMap = lang === 'en'
+        ? { empty: 'No data', prime: 'Prime', healthy: 'Healthy', fair: 'Fair', caution: 'Caution', critical: 'Critical' }
+        : { empty: 'Belum ada', prime: 'Prima', healthy: 'Sehat', fair: 'Cukup', caution: 'Waspada', critical: 'Kritis' };
+    const healthLabel = healthLabelMap[healthTone] || healthLabelMap.empty;
+
+    const wallets = (Array.isArray(state.wallets) ? state.wallets : [])
+        .filter(w => w && w.id)
+        .slice(0, 8)
+        .map(w => ({
+            id: String(w.id),
+            name: String(w.name || 'Dompet').slice(0, 32),
+            isDefault: !!w.isDefault
+        }));
+
+    const expenseCategories = (Array.isArray(state?.settings?.chips?.expense) ? state.settings.chips.expense : [])
+        .map(c => String(c || '').trim())
+        .filter(Boolean)
+        .slice(0, 12);
+
+    const incomeCategories = (Array.isArray(state?.settings?.chips?.income) ? state.settings.chips.income : [])
+        .map(c => String(c || '').trim())
+        .filter(Boolean)
+        .slice(0, 12);
+
+    const budgetCategories = budgets
+        .map(b => String(b?.category || '').trim().toLowerCase())
+        .filter(Boolean);
+
+    const habits = (Array.isArray(state.recurringRules) ? state.recurringRules : [])
+        .filter(r => r && r.active !== false && Number(r.amount) > 0)
+        .slice(0, 10)
+        .map(r => ({
+            id: String(r.id || ''),
+            title: String(r.title || r.category || 'Kebiasaan').slice(0, 40),
+            category: String(r.category || r.title || 'Kebiasaan').slice(0, 32),
+            type: r.type === 'income' ? 'income' : 'expense',
+            amount: Math.max(0, Number(r.amount) || 0),
+            note: String(r.note || '').slice(0, 80),
+            walletId: String(r.walletId || '')
+        }));
+
     return {
         monthKey,
         totalBalance,
@@ -1728,19 +1818,95 @@ function buildWidgetSnapshotData() {
         remainingBudgetText,
         budgetStatus,
         budgetPct,
+        healthHasData,
+        healthScore,
+        healthTone,
+        healthLabel,
         currencyCode: curr.code || 'IDR',
         currencySymbol: curr.symbol || 'Rp',
         currencyLocale: curr.locale || 'id-ID',
         fractionDigits: Number.isFinite(curr.fractionDigits) ? curr.fractionDigits : 0,
         language: lang,
+        wallets,
+        expenseCategories,
+        incomeCategories,
+        budgetCategories,
+        habits,
         updatedAt: Date.now()
     };
+}
+
+function drainPendingWidgetTransactions(notifyUser = false) {
+    try {
+        if (typeof window === 'undefined' || !window.AndroidFileBridge || typeof window.AndroidFileBridge.consumePendingWidgetTransactions !== 'function') {
+            return { mergedCount: 0 };
+        }
+        const raw = window.AndroidFileBridge.consumePendingWidgetTransactions();
+        if (!raw || raw === '[]') return { mergedCount: 0 };
+        const items = JSON.parse(raw);
+        if (!Array.isArray(items) || items.length === 0) return { mergedCount: 0 };
+
+        if (!Array.isArray(state.transactions)) state.transactions = [];
+        const existingIds = new Set(state.transactions.map(tx => String(tx?.id || '')));
+        const defaultWalletId = (typeof getDefaultWalletId === 'function' ? getDefaultWalletId() : '')
+            || (Array.isArray(state.wallets) && state.wallets.length > 0 ? state.wallets[0].id : 'w_default');
+        const validWalletIds = new Set((Array.isArray(state.wallets) ? state.wallets : []).map(w => String(w?.id || '')));
+
+        let mergedCount = 0;
+        const now = new Date();
+        const fallbackDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        items.forEach((item, idx) => {
+            if (!item || typeof item !== 'object') return;
+            const amount = Number(item.amount);
+            if (!Number.isFinite(amount) || amount <= 0) return;
+
+            const txId = String(item.id || `wtx_${Date.now()}_${idx}`);
+            if (existingIds.has(txId)) return;
+
+            const type = item.type === 'income' ? 'income' : 'expense';
+            const category = String(item.category || (type === 'income' ? 'Lainnya' : 'Makan & Minum')).trim() || 'Lainnya';
+            const dateStr = (typeof item.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) ? item.date : fallbackDate;
+            const note = String(item.note || '').trim().slice(0, 140);
+            const rawWalletId = String(item.walletId || '').trim();
+            const walletId = (rawWalletId && validWalletIds.has(rawWalletId)) ? rawWalletId : defaultWalletId;
+
+            state.transactions.push({
+                id: txId,
+                type,
+                amount,
+                category,
+                date: dateStr,
+                note,
+                walletId,
+                source: String(item.source || 'widget_quick'),
+                createdAt: Number(item.createdAt) || Date.now()
+            });
+            existingIds.add(txId);
+            mergedCount++;
+        });
+
+        if (mergedCount > 0) {
+            if (typeof saveData === 'function') {
+                saveData(null, 'success', true);
+            }
+            if (notifyUser && typeof showToast === 'function') {
+                showToast(`${mergedCount} transaksi dari widget tersinkronkan`, 'success');
+            }
+        }
+        return { mergedCount };
+    } catch (e) {
+        console.warn('drainPendingWidgetTransactions error:', e);
+        return { mergedCount: 0 };
+    }
 }
 
 function syncAndroidWidget(force = false) {
     try {
         const snap = buildWidgetSnapshotData();
-        const sig = `${snap.monthKey}|${snap.totalBalance}|${snap.totalBudgetLimit}|${snap.totalBudgetSpent}|${snap.currencyCode}|${snap.language}`;
+        const habitsSig = snap.habits.map(h => `${h.id}:${h.amount}:${h.title}`).join(',');
+        const walletsSig = snap.wallets.map(w => `${w.id}:${w.name}:${w.isDefault ? 1 : 0}`).join(',');
+        const sig = `${snap.monthKey}|${snap.totalBalance}|${snap.totalBudgetLimit}|${snap.totalBudgetSpent}|${snap.healthHasData ? 1 : 0}:${snap.healthScore}:${snap.healthLabel}|${snap.currencyCode}|${snap.language}|${walletsSig}|${habitsSig}|${snap.expenseCategories.length}:${snap.incomeCategories.length}`;
         if (!force && sig === _lastWidgetSyncSignature) return false;
         _lastWidgetSyncSignature = sig;
         if (typeof window !== 'undefined' && window.AndroidFileBridge && typeof window.AndroidFileBridge.syncWidgetSnapshot === 'function') {
@@ -1752,12 +1918,20 @@ function syncAndroidWidget(force = false) {
     return false;
 }
 
+function onAppForegrounded() {
+    const res = drainPendingWidgetTransactions(true);
+    syncAndroidWidget(true);
+    return res;
+}
+
 window.JagaSakuDeepLink = {
     resolveLaunchActionFromUri,
     handleDeepLinkUri,
     executeLaunchAction,
     syncAndroidWidget,
-    buildWidgetSnapshotData
+    buildWidgetSnapshotData,
+    drainPendingWidgetTransactions,
+    onAppForegrounded
 };
 
 function renderAll(opts = {}) {
@@ -1790,6 +1964,8 @@ function renderAll(opts = {}) {
         renderBudgets();
     } else if (active === 'expense-calculator' && typeof renderExpenseCalculator === 'function') {
         renderExpenseCalculator();
+    } else if (active === 'price-compare' && typeof renderPriceCompareView === 'function') {
+        renderPriceCompareView();
     } else if (active === 'calendar' && typeof renderCalendarView === 'function') {
         renderCalendarView();
     } else if (active === 'financial-freedom' && typeof renderFinancialFreedom === 'function') {

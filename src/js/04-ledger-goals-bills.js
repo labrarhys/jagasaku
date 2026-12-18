@@ -1224,6 +1224,87 @@ function getLocalIsoDateString(dateObj = new Date()) {
     return `${y}-${m}-${d}`;
 }
 
+let shoppingActiveFilter = 'all';
+let shoppingActiveSort = 'priority';
+
+function normalizeShoppingPriority(p) {
+    const val = String(p || 'medium').toLowerCase();
+    if (val === 'high' || val === 'urgent' || val === 'mendesak') return 'high';
+    if (val === 'low' || val === 'optional' || val === 'opsional') return 'low';
+    return 'medium';
+}
+window.normalizeShoppingPriority = normalizeShoppingPriority;
+
+function normalizeShoppingStatus(item) {
+    if (!item) return 'planned';
+    const st = String(item.status || '').toLowerCase();
+    if (st === 'purchased' || item.isPurchased) return 'purchased';
+    if (st === 'postponed' || st === 'ditunda') return 'postponed';
+    return 'planned';
+}
+window.normalizeShoppingStatus = normalizeShoppingStatus;
+
+function getShoppingPriorityMeta(p) {
+    const key = normalizeShoppingPriority(p);
+    if (key === 'high') return { key: 'high', label: 'Mendesak', rank: 0, cls: 'is-high', icon: 'priority_high' };
+    if (key === 'low') return { key: 'low', label: 'Opsional', rank: 2, cls: 'is-low', icon: 'low_priority' };
+    return { key: 'medium', label: 'Penting', rank: 1, cls: 'is-medium', icon: 'flag' };
+}
+window.getShoppingPriorityMeta = getShoppingPriorityMeta;
+
+function getShoppingStatusMeta(st) {
+    const key = (st === 'purchased' || st === 'postponed') ? st : 'planned';
+    if (key === 'purchased') return { key: 'purchased', label: 'Sudah Dibeli', cls: 'is-purchased', icon: 'check_circle' };
+    if (key === 'postponed') return { key: 'postponed', label: 'Ditunda', cls: 'is-postponed', icon: 'schedule' };
+    return { key: 'planned', label: 'Rencana', cls: 'is-planned', icon: 'shopping_bag' };
+}
+window.getShoppingStatusMeta = getShoppingStatusMeta;
+
+function getShoppingBestPriceSummary(item) {
+    const rawOpts = Array.isArray(item && item.priceOptions) ? item.priceOptions : [];
+    const valid = rawOpts
+        .map(o => ({
+            id: o.id || '',
+            store: String(o.store || '').trim(),
+            label: String(o.label || '').trim(),
+            price: Number(o.price) || 0
+        }))
+        .filter(o => o.price > 0 && (o.store || o.label));
+    if (valid.length === 0) {
+        return { count: 0, cheapest: null, priciest: null, savings: 0, optionsSorted: [] };
+    }
+    const sorted = [...valid].sort((a, b) => a.price - b.price);
+    const cheapest = sorted[0];
+    const priciest = sorted[sorted.length - 1];
+    const savings = sorted.length >= 2 ? Math.max(0, priciest.price - cheapest.price) : 0;
+    return { count: sorted.length, cheapest, priciest, savings, optionsSorted: sorted };
+}
+window.getShoppingBestPriceSummary = getShoppingBestPriceSummary;
+
+function getShoppingEffectivePrice(item) {
+    const st = normalizeShoppingStatus(item);
+    if (st === 'purchased' && Number(item && item.actualPrice) > 0) {
+        return Number(item.actualPrice);
+    }
+    return Number(item && item.estimatedPrice) || 0;
+}
+window.getShoppingEffectivePrice = getShoppingEffectivePrice;
+
+window.setShoppingFilter = function (filterKey) {
+    shoppingActiveFilter = filterKey || 'all';
+    if (typeof document !== 'undefined') {
+        document.querySelectorAll('#shopping-filter-bar .shopping-filter-chip').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-sfilter') === shoppingActiveFilter);
+        });
+    }
+    renderShoppingList();
+};
+
+window.setShoppingSort = function (sortKey) {
+    shoppingActiveSort = sortKey || 'priority';
+    renderShoppingList();
+};
+
 function getShoppingDueStatus(item) {
     if (!item || !item.buyDate) {
         return { kind: 'none', daysDiff: 9999, badgeText: 'Belum dijadwalkan', pillClass: 'is-muted' };
@@ -1235,9 +1316,13 @@ function getShoppingDueStatus(item) {
 
     const diffDays = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
     const formattedDate = target.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+    const st = normalizeShoppingStatus(item);
 
-    if (item.isPurchased) {
+    if (st === 'purchased') {
         return { kind: 'done', daysDiff: diffDays, badgeText: `Dibeli · ${formattedDate}`, pillClass: 'is-done' };
+    }
+    if (st === 'postponed') {
+        return { kind: 'postponed', daysDiff: diffDays, badgeText: `Ditunda · ${formattedDate}`, pillClass: 'is-muted' };
     }
     if (diffDays < 0) {
         return { kind: 'overdue', daysDiff: diffDays, badgeText: `Lewat ${Math.abs(diffDays)} hari (${formattedDate})`, pillClass: 'is-overdue' };
@@ -1258,7 +1343,8 @@ function buildShoppingReminderNotificationsPayload(items) {
     const todayStr = getLocalIsoDateString(now);
 
     (items || []).forEach((item, idx) => {
-        if (!item || item.isPurchased || !item.reminderEnabled || !item.buyDate) return;
+        const st = normalizeShoppingStatus(item);
+        if (!item || st !== 'planned' || !item.reminderEnabled || !item.buyDate) return;
         const timeStr = item.reminderTime && /^\d{1,2}:\d{2}$/.test(item.reminderTime) ? item.reminderTime : '08:00';
         const [hh, mm] = timeStr.split(':').map(n => parseInt(n, 10));
         const d = parseLocalDate(item.buyDate);
@@ -1360,58 +1446,166 @@ function renderShoppingList() {
     const elCount = document.getElementById('shopping-count-label');
     const dueBanner = document.getElementById('shopping-due-banner');
     const dueBannerText = document.getElementById('shopping-due-banner-text');
+    const kpiUrgent = document.getElementById('shopping-kpi-urgent');
+    const kpiPurchased = document.getElementById('shopping-kpi-purchased');
+    const kpiSavings = document.getElementById('shopping-kpi-savings');
+    const visibleCountEl = document.getElementById('shopping-visible-count');
+    const checkoutLblEl = document.getElementById('shopping-checkout-label');
     if (!list) return;
 
-    let totalEstimasi = 0;
+    let totalEstimasiAktif = 0;
+    let totalPurchased = 0;
+    let purchasedCount = 0;
     let unpurchasedCount = 0;
-    let urgentCount = 0;
+    let urgentDueCount = 0;
+    let urgentPriorityCount = 0;
+    let totalSavings = 0;
 
-    state.shoppingList.forEach(s => {
-        totalEstimasi += Number(s.estimatedPrice) || 0;
-        if (!s.isPurchased) {
+    (state.shoppingList || []).forEach(s => {
+        const st = normalizeShoppingStatus(s);
+        const prio = normalizeShoppingPriority(s.priority);
+        const effPrice = getShoppingEffectivePrice(s);
+        const cmp = getShoppingBestPriceSummary(s);
+        if (st !== 'purchased') {
+            totalEstimasiAktif += effPrice;
             unpurchasedCount++;
-            const due = getShoppingDueStatus(s);
-            if (due.kind === 'today' || due.kind === 'overdue') urgentCount++;
+            if (prio === 'high') urgentPriorityCount++;
+            totalSavings += cmp.savings;
+            if (st === 'planned') {
+                const due = getShoppingDueStatus(s);
+                if (due.kind === 'today' || due.kind === 'overdue') urgentDueCount++;
+            }
+        } else {
+            purchasedCount++;
+            totalPurchased += effPrice;
         }
     });
 
-    if (elTotal) elTotal.textContent = formatCurrency(totalEstimasi);
+    if (elTotal) elTotal.textContent = formatCurrency(totalEstimasiAktif);
     if (elCount) elCount.textContent = `${unpurchasedCount} belum dibeli · Total ${state.shoppingList.length} item`;
+    if (kpiUrgent) kpiUrgent.textContent = String(urgentPriorityCount);
+    if (kpiPurchased) kpiPurchased.textContent = formatCurrency(totalPurchased);
+    if (kpiSavings) kpiSavings.textContent = formatCurrency(totalSavings);
+    if (checkoutLblEl) {
+        checkoutLblEl.textContent = purchasedCount > 0
+            ? `Catat Pengeluaran (${purchasedCount} item · ${formatCurrency(totalPurchased)})`
+            : 'Catat sebagai Pengeluaran';
+    }
 
     if (dueBanner && dueBannerText) {
-        if (urgentCount > 0) {
+        if (urgentDueCount > 0) {
             dueBanner.style.display = 'flex';
-            dueBannerText.textContent = `Ada ${urgentCount} barang yang jadwal belinya hari ini atau sudah lewat!`;
+            dueBannerText.textContent = `Ada ${urgentDueCount} barang yang jadwal belinya hari ini atau sudah lewat!`;
         } else {
             dueBanner.style.display = 'none';
         }
     }
 
-    if (state.shoppingList.length === 0) {
+    if ((state.shoppingList || []).length === 0) {
+        if (visibleCountEl) visibleCountEl.textContent = '0 item ditampilkan';
         list.innerHTML = emptyState('shopping_cart', 'Daftar belanja kosong');
         return;
     }
 
-    const sortedItems = [...state.shoppingList].sort((a, b) => {
-        if (!!a.isPurchased !== !!b.isPurchased) return a.isPurchased ? 1 : -1;
-        const da = getShoppingDueStatus(a).daysDiff;
-        const db = getShoppingDueStatus(b).daysDiff;
-        return da - db;
+    const filtered = (state.shoppingList || []).filter(s => {
+        const st = normalizeShoppingStatus(s);
+        const prio = normalizeShoppingPriority(s.priority);
+        if (shoppingActiveFilter === 'all') return true;
+        if (shoppingActiveFilter === 'purchased') return st === 'purchased';
+        if (shoppingActiveFilter === 'postponed') return st === 'postponed';
+        return st !== 'purchased' && prio === shoppingActiveFilter;
     });
+
+    const sortedItems = [...filtered].sort((a, b) => {
+        const stA = normalizeShoppingStatus(a);
+        const stB = normalizeShoppingStatus(b);
+        const statusRank = (st) => (st === 'planned' ? 0 : (st === 'postponed' ? 1 : 2));
+        if (shoppingActiveFilter !== 'purchased' && statusRank(stA) !== statusRank(stB)) {
+            return statusRank(stA) - statusRank(stB);
+        }
+        if (shoppingActiveSort === 'date') {
+            return getShoppingDueStatus(a).daysDiff - getShoppingDueStatus(b).daysDiff;
+        }
+        if (shoppingActiveSort === 'price_desc') {
+            return getShoppingEffectivePrice(b) - getShoppingEffectivePrice(a);
+        }
+        if (shoppingActiveSort === 'price_asc') {
+            return getShoppingEffectivePrice(a) - getShoppingEffectivePrice(b);
+        }
+        const pa = getShoppingPriorityMeta(a.priority).rank;
+        const pb = getShoppingPriorityMeta(b.priority).rank;
+        if (pa !== pb) return pa - pb;
+        return getShoppingDueStatus(a).daysDiff - getShoppingDueStatus(b).daysDiff;
+    });
+
+    if (visibleCountEl) visibleCountEl.textContent = `${sortedItems.length} item ditampilkan`;
+
+    if (sortedItems.length === 0) {
+        list.innerHTML = emptyState('filter_list_off', 'Tidak ada item di filter ini');
+        return;
+    }
 
     list.innerHTML = sortedItems.map(s => {
         const due = getShoppingDueStatus(s);
-        const remTimeBadge = s.reminderEnabled && s.buyDate && !s.isPurchased
+        const st = normalizeShoppingStatus(s);
+        const prioMeta = getShoppingPriorityMeta(s.priority);
+        const statusMeta = getShoppingStatusMeta(st);
+        const effPrice = getShoppingEffectivePrice(s);
+        const cmp = getShoppingBestPriceSummary(s);
+        const isPurchased = st === 'purchased';
+        const remTimeBadge = s.reminderEnabled && s.buyDate && st === 'planned'
             ? `<span class="shopping-rem-time"><span class="material-symbols-outlined">alarm</span>${escapeHTML(s.reminderTime || '08:00')}</span>`
             : '';
 
+        const priceDiffNote = isPurchased && Number(s.actualPrice) > 0 && Number(s.actualPrice) !== Number(s.estimatedPrice)
+            ? `<span class="shopping-price-est-strike">${formatCurrency(s.estimatedPrice)}</span>`
+            : '';
+
+        let cmpBlockHtml = '';
+        if (cmp.count > 0) {
+            const optsHtml = cmp.optionsSorted.slice(0, 3).map((opt, idx) => {
+                const isBest = idx === 0 && cmp.count >= 2;
+                const nameTxt = [opt.store, opt.label].filter(Boolean).join(' · ') || `Opsi ${idx + 1}`;
+                return `
+                    <div class="shopping-cmp-row ${isBest ? 'is-best' : ''}">
+                        <span class="shopping-cmp-store">${isBest ? '✓ ' : ''}${escapeHTML(nameTxt)}</span>
+                        <strong class="shopping-cmp-price tabular-nums">${formatCurrency(opt.price)}</strong>
+                    </div>
+                `;
+            }).join('');
+            const canApplyBest = cmp.cheapest && Math.round(cmp.cheapest.price) !== Math.round(Number(s.estimatedPrice) || 0) && !isPurchased;
+            cmpBlockHtml = `
+                <div class="shopping-cmp-inline">
+                    <div class="shopping-cmp-inline-head">
+                        <span>Perbandingan Harga (${cmp.count} opsi)</span>
+                        ${cmp.savings > 0 ? `<span class="shopping-cmp-save-tag">Hemat ${formatCurrency(cmp.savings)}</span>` : ''}
+                    </div>
+                    ${optsHtml}
+                    <div class="shopping-cmp-actions">
+                        ${canApplyBest ? `<button type="button" class="shopping-inline-btn is-emerald" onclick="applyCheapestShoppingPrice('${escapeJsAttrArg(s.id)}')">Pakai Termurah</button>` : ''}
+                        <button type="button" class="shopping-inline-btn" onclick="sendShoppingItemToPriceCompare('${escapeJsAttrArg(s.id)}')">Bandingkan Ukuran</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        const prioStripeCls = isPurchased ? '' : `prio-${prioMeta.key}`;
+        const dueCls = due.kind === 'overdue' && st === 'planned' ? 'is-overdue' : (due.kind === 'today' && st === 'planned' ? 'is-today' : '');
+
         return `
-            <div class="shopping-item glass-card ${s.isPurchased ? 'purchased' : ''} ${due.kind === 'overdue' && !s.isPurchased ? 'is-overdue' : (due.kind === 'today' && !s.isPurchased ? 'is-today' : '')}">
-                <div style="display:flex; align-items:flex-start; gap:12px; flex:1; min-width:0;">
-                    <input type="checkbox" class="shopping-checkbox" style="margin-top:2px;" ${s.isPurchased ? 'checked' : ''} onchange="toggleShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Tandai ${escapeHTML(s.name)}">
-                    <div style="min-width:0; flex:1;">
-                        <h4 style="margin:0; font-size:0.96rem; font-weight:700; color:var(--text-primary); text-decoration:${s.isPurchased ? 'line-through' : 'none'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(s.name)}</h4>
-                        <div style="margin:3px 0 6px; font-size:0.84rem; font-weight:700; color:var(--success-color); font-variant-numeric:tabular-nums;">${formatCurrency(s.estimatedPrice)}${s.notes ? ` <span style="font-weight:500; color:var(--text-secondary);">· ${escapeHTML(s.notes)}</span>` : ''}</div>
+            <div class="shopping-item shopping-card-pro glass-card ${isPurchased ? 'purchased' : ''} ${prioStripeCls} ${dueCls}">
+                <div class="shopping-card-top">
+                    <input type="checkbox" class="shopping-checkbox" style="margin-top:2px;" ${isPurchased ? 'checked' : ''} onchange="toggleShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Tandai ${escapeHTML(s.name)}">
+                    <div class="shopping-card-main">
+                        <div class="shopping-card-title-row">
+                            <h4 class="shopping-card-title" style="text-decoration:${isPurchased ? 'line-through' : 'none'};">${escapeHTML(s.name)}</h4>
+                            <span class="shopping-prio-badge ${prioMeta.cls}">${escapeHTML(prioMeta.label)}</span>
+                        </div>
+                        <div class="shopping-card-price-row">
+                            <strong class="shopping-card-price tabular-nums">${formatCurrency(effPrice)}</strong>
+                            ${priceDiffNote}
+                            ${s.notes ? `<span class="shopping-card-note">· ${escapeHTML(s.notes)}</span>` : ''}
+                        </div>
                         <div class="shopping-due-meta">
                             <span class="shopping-due-pill ${due.pillClass}">
                                 <span class="material-symbols-outlined">event</span>
@@ -1420,15 +1614,22 @@ function renderShoppingList() {
                             ${remTimeBadge}
                         </div>
                     </div>
+                    <div class="shopping-card-tools">
+                        <button type="button" class="tx-edit-btn" onclick="editShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Edit item">
+                            <span class="material-symbols-outlined">edit</span>
+                        </button>
+                        <button type="button" class="tx-delete-btn" onclick="deleteShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Hapus item">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </div>
                 </div>
-                <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
-                    <button class="tx-edit-btn" onclick="editShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Edit item">
-                        <span class="material-symbols-outlined">edit</span>
-                    </button>
-                    <button class="tx-delete-btn" onclick="deleteShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Hapus item">
-                        <span class="material-symbols-outlined">delete</span>
-                    </button>
+                <div class="shopping-status-row">
+                    <span class="shopping-status-lbl">Status:</span>
+                    <button type="button" class="shopping-status-chip is-planned ${st === 'planned' ? 'active' : ''}" onclick="setShoppingItemStatus('${escapeJsAttrArg(s.id)}','planned')">Rencana</button>
+                    <button type="button" class="shopping-status-chip is-postponed ${st === 'postponed' ? 'active' : ''}" onclick="setShoppingItemStatus('${escapeJsAttrArg(s.id)}','postponed')">Ditunda</button>
+                    <button type="button" class="shopping-status-chip is-purchased ${st === 'purchased' ? 'active' : ''}" onclick="setShoppingItemStatus('${escapeJsAttrArg(s.id)}','purchased')">Dibeli</button>
                 </div>
+                ${cmpBlockHtml}
             </div>
         `;
     }).join('');
@@ -1464,6 +1665,137 @@ window.toggleShoppingReminderSwitch = function () {
     if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
 };
 
+let shoppingDraftPriceOptions = [];
+
+window.setShoppingFormPriority = function (prio) {
+    const val = normalizeShoppingPriority(prio);
+    const inp = document.getElementById('shopping-priority-input');
+    if (inp) inp.value = val;
+    document.querySelectorAll('#shopping-priority-group .shopping-seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-priority') === val);
+    });
+};
+
+window.setShoppingFormStatus = function (st) {
+    const val = (st === 'purchased' || st === 'postponed') ? st : 'planned';
+    const inp = document.getElementById('shopping-status-input');
+    if (inp) inp.value = val;
+    document.querySelectorAll('#shopping-status-group .shopping-seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-status') === val);
+    });
+};
+
+function renderShoppingPriceOptionRows() {
+    const container = document.getElementById('shopping-price-options-container');
+    const summaryEl = document.getElementById('shopping-price-cmp-summary');
+    if (!container) return;
+
+    if (shoppingDraftPriceOptions.length === 0) {
+        container.innerHTML = `<div class="shopping-price-opt-empty">Belum ada perbandingan harga. Tekan "+ Opsi" untuk mencatat harga dari toko lain.</div>`;
+        if (summaryEl) summaryEl.style.display = 'none';
+        return;
+    }
+
+    const validPrices = shoppingDraftPriceOptions.map(o => Number(o.price) || 0).filter(p => p > 0);
+    const minPrice = validPrices.length > 0 ? Math.min(...validPrices) : 0;
+    const maxPrice = validPrices.length > 0 ? Math.max(...validPrices) : 0;
+
+    container.innerHTML = shoppingDraftPriceOptions.map((opt, idx) => {
+        const pVal = Number(opt.price) || 0;
+        const isBest = validPrices.length >= 2 && pVal > 0 && pVal === minPrice;
+        return `
+            <div class="shopping-price-opt-row ${isBest ? 'is-best' : ''}">
+                <input type="text" class="shopping-opt-store" placeholder="Toko / Varian" value="${escapeHTML(opt.store || '')}" oninput="updateShoppingPriceOptionField(${idx}, 'store', this.value)">
+                <input type="tel" class="shopping-opt-price" inputmode="numeric" placeholder="Harga" value="${pVal > 0 ? formatNumberWithDots(pVal) : ''}" oninput="formatInputCurrency(this); updateShoppingPriceOptionField(${idx}, 'price', this.value);">
+                <button type="button" class="shopping-opt-use" onclick="useShoppingPriceOption(${idx})" title="Pakai sebagai estimasi">Pakai</button>
+                <button type="button" class="shopping-opt-del" onclick="removeShoppingPriceOptionRow(${idx})" aria-label="Hapus opsi harga">×</button>
+            </div>
+        `;
+    }).join('');
+
+    if (summaryEl) {
+        if (validPrices.length >= 2 && maxPrice > minPrice) {
+            summaryEl.style.display = 'block';
+            summaryEl.textContent = `Opsi termurah: ${formatCurrency(minPrice)} · Hemat ${formatCurrency(maxPrice - minPrice)} dibanding harga tertinggi.`;
+        } else {
+            summaryEl.style.display = 'none';
+        }
+    }
+}
+
+window.addShoppingPriceOptionRow = function (preset = null) {
+    shoppingDraftPriceOptions.push({
+        id: 'po_' + Date.now() + '_' + shoppingDraftPriceOptions.length,
+        store: preset && preset.store ? preset.store : '',
+        label: preset && preset.label ? preset.label : '',
+        price: preset && Number(preset.price) > 0 ? Number(preset.price) : 0
+    });
+    renderShoppingPriceOptionRows();
+};
+
+window.updateShoppingPriceOptionField = function (idx, field, value) {
+    if (!shoppingDraftPriceOptions[idx]) return;
+    if (field === 'price') {
+        shoppingDraftPriceOptions[idx].price = parseFormattedInput(value);
+        const summaryEl = document.getElementById('shopping-price-cmp-summary');
+        const valid = shoppingDraftPriceOptions.map(o => Number(o.price) || 0).filter(p => p > 0);
+        if (summaryEl) {
+            if (valid.length >= 2 && Math.max(...valid) > Math.min(...valid)) {
+                summaryEl.style.display = 'block';
+                summaryEl.textContent = `Opsi termurah: ${formatCurrency(Math.min(...valid))} · Hemat ${formatCurrency(Math.max(...valid) - Math.min(...valid))} dibanding harga tertinggi.`;
+            } else {
+                summaryEl.style.display = 'none';
+            }
+        }
+    } else {
+        shoppingDraftPriceOptions[idx][field] = String(value || '');
+    }
+};
+
+window.useShoppingPriceOption = function (idx) {
+    const opt = shoppingDraftPriceOptions[idx];
+    if (!opt || !(Number(opt.price) > 0)) return;
+    const priceEl = document.getElementById('shopping-price');
+    if (priceEl) priceEl.value = formatNumberWithDots(opt.price);
+    showToast(`Harga diupdate ke ${formatCurrency(opt.price)} (${opt.store || 'opsi terpilih'})`, 'info');
+};
+
+window.removeShoppingPriceOptionRow = function (idx) {
+    shoppingDraftPriceOptions.splice(idx, 1);
+    renderShoppingPriceOptionRows();
+};
+
+window.applyCheapestShoppingPrice = function (itemId) {
+    const item = (state.shoppingList || []).find(s => s.id === itemId);
+    if (!item) return;
+    const cmp = getShoppingBestPriceSummary(item);
+    if (!cmp.cheapest) return;
+    item.estimatedPrice = cmp.cheapest.price;
+    saveData(`Estimasi "${item.name}" diubah ke opsi termurah (${formatCurrency(cmp.cheapest.price)}).`, 'success');
+};
+
+window.setShoppingItemStatus = function (id, nextStatus) {
+    const item = (state.shoppingList || []).find(s => s.id === id);
+    if (!item) return;
+    const validStatus = (nextStatus === 'purchased' || nextStatus === 'postponed') ? nextStatus : 'planned';
+    item.status = validStatus;
+    item.isPurchased = validStatus === 'purchased';
+    if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
+    saveData();
+    syncShoppingReminders();
+};
+
+window.sendShoppingItemToPriceCompare = function (itemId) {
+    const item = (state.shoppingList || []).find(s => s.id === itemId);
+    if (!item) return;
+    if (typeof window.openPriceCompareWithShoppingItem === 'function') {
+        window.openPriceCompareWithShoppingItem(item);
+    }
+    if (typeof app !== 'undefined' && typeof app.switchTab === 'function') {
+        app.switchTab('price-compare');
+    }
+};
+
 window.openShoppingModal = function () {
     const form = document.getElementById('shopping-form');
     if (form) form.reset();
@@ -1473,6 +1805,13 @@ window.openShoppingModal = function () {
     if (titleEl) titleEl.textContent = 'Tambah Item Belanja';
     const submitEl = document.getElementById('shopping-submit-text');
     if (submitEl) submitEl.textContent = 'Simpan Item Belanja';
+
+    setShoppingFormPriority('medium');
+    setShoppingFormStatus('planned');
+    const actEl = document.getElementById('shopping-actual-price');
+    if (actEl) actEl.value = '';
+    shoppingDraftPriceOptions = [];
+    renderShoppingPriceOptionRows();
 
     const dateEl = document.getElementById('shopping-buy-date');
     if (dateEl) dateEl.value = getLocalIsoDateString(new Date());
@@ -1502,6 +1841,17 @@ window.editShoppingItem = function (id) {
 
     document.getElementById('shopping-name').value = item.name || '';
     document.getElementById('shopping-price').value = formatNumberWithDots(item.estimatedPrice || 0);
+    const actEl = document.getElementById('shopping-actual-price');
+    if (actEl) actEl.value = Number(item.actualPrice) > 0 ? formatNumberWithDots(item.actualPrice) : '';
+
+    setShoppingFormPriority(item.priority || 'medium');
+    setShoppingFormStatus(normalizeShoppingStatus(item));
+
+    shoppingDraftPriceOptions = Array.isArray(item.priceOptions)
+        ? item.priceOptions.map(o => ({ id: o.id || '', store: o.store || '', label: o.label || '', price: Number(o.price) || 0 }))
+        : [];
+    renderShoppingPriceOptionRows();
+
     const dateEl = document.getElementById('shopping-buy-date');
     if (dateEl) dateEl.value = item.buyDate || getLocalIsoDateString(new Date());
     const notesEl = document.getElementById('shopping-notes');
@@ -1523,7 +1873,9 @@ window.editShoppingItem = function (id) {
 window.toggleShoppingItem = function (id) {
     const item = state.shoppingList.find(s => s.id === id);
     if (item) {
-        item.isPurchased = !item.isPurchased;
+        const nextPurchased = !item.isPurchased;
+        item.isPurchased = nextPurchased;
+        item.status = nextPurchased ? 'purchased' : 'planned';
         if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
         saveData();
         syncShoppingReminders();
@@ -1548,13 +1900,13 @@ window.deleteShoppingItem = async function (id) {
 };
 
 window.checkoutShoppingList = function () {
-    const purchasedItems = state.shoppingList.filter(s => s.isPurchased);
+    const purchasedItems = state.shoppingList.filter(s => normalizeShoppingStatus(s) === 'purchased');
     if (purchasedItems.length === 0) {
         showToast('Pilih setidaknya satu barang yang sudah dibeli.', 'warning');
         return;
     }
 
-    const total = purchasedItems.reduce((sum, item) => sum + Number(item.estimatedPrice), 0);
+    const total = purchasedItems.reduce((sum, item) => sum + getShoppingEffectivePrice(item), 0);
     const itemNames = purchasedItems.map(s => s.name).join(', ');
     const defaultWalletId = state.wallets.find(w => w.isDefault)?.id || state.wallets[0]?.id || 'w_default';
 
@@ -2518,16 +2870,35 @@ function setupEventListeners() {
         const editId = document.getElementById('shopping-edit-id')?.value || '';
         const name = document.getElementById('shopping-name').value.trim() || 'Item Belanja';
         const estimatedPrice = parseFormattedInput(document.getElementById('shopping-price').value);
+        const actualRaw = parseFormattedInput(document.getElementById('shopping-actual-price')?.value || '0');
+        const actualPrice = actualRaw > 0 ? actualRaw : null;
+        const priority = normalizeShoppingPriority(document.getElementById('shopping-priority-input')?.value || 'medium');
+        const rawStatus = document.getElementById('shopping-status-input')?.value || 'planned';
+        const status = (rawStatus === 'purchased' || rawStatus === 'postponed') ? rawStatus : 'planned';
+        const isPurchased = status === 'purchased';
         const buyDate = document.getElementById('shopping-buy-date')?.value || getLocalIsoDateString(new Date());
         const reminderEnabled = !!(document.getElementById('shopping-reminder-enabled')?.checked);
         const reminderTime = document.getElementById('shopping-reminder-time')?.value || '08:00';
         const notes = document.getElementById('shopping-notes')?.value.trim() || '';
+        const priceOptions = shoppingDraftPriceOptions
+            .map(o => ({
+                id: o.id || ('po_' + Date.now() + '_' + Math.floor(Math.random() * 1000)),
+                store: String(o.store || '').trim(),
+                label: String(o.label || '').trim(),
+                price: Number(o.price) || 0
+            }))
+            .filter(o => o.price > 0 && (o.store || o.label));
 
         if (editId) {
             const item = state.shoppingList.find(s => s.id === editId);
             if (item) {
                 item.name = name;
                 item.estimatedPrice = estimatedPrice;
+                item.actualPrice = actualPrice;
+                item.priority = priority;
+                item.status = status;
+                item.isPurchased = isPurchased;
+                item.priceOptions = priceOptions;
                 item.buyDate = buyDate;
                 item.reminderEnabled = reminderEnabled;
                 item.reminderTime = reminderTime;
@@ -2540,16 +2911,21 @@ function setupEventListeners() {
                 id: 's' + Date.now(),
                 name,
                 estimatedPrice,
+                actualPrice,
+                priority,
+                status,
+                priceOptions,
                 buyDate,
                 reminderEnabled,
                 reminderTime,
                 notes,
-                isPurchased: false,
+                isPurchased,
                 lastNotifiedDate: null
             });
             saveData(`'${name}' ditambahkan ke daftar belanja!`, 'success');
         }
 
+        shoppingDraftPriceOptions = [];
         syncShoppingReminders();
         closeModal('shopping-modal');
         e.target.reset();

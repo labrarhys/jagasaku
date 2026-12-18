@@ -169,7 +169,7 @@ const SETTINGS_HELP_FAQS = [
     {
         qId: 'Cara mencadangkan, memindahkan ke HP baru, atau menghapus semua data.',
         qEn: 'How to back up, move to a new device, or permanently delete data.',
-        aId: 'Buka Pengaturan -> Backup & Restore JSON untuk mengunduh cadangan penuh seluruh data Anda (100% offline). Anda juga dapat mengekspor Spreadsheet (.xls) & CSV. Untuk menghapus seluruh data di perangkat secara permanen, gunakan menu Reset Data Pabrik di Pengaturan atau uninstall aplikasi.',
+        aId: 'Buka Pengaturan -> Backup & Restore JSON untuk mengunduh cadangan penuh seluruh data Anda secara lokal. Anda juga dapat mengekspor Spreadsheet (.xls) & CSV. Untuk menghapus seluruh data di perangkat secara permanen, gunakan menu Reset Data Pabrik di Pengaturan atau uninstall aplikasi.',
         aEn: 'Go to Settings -> Backup & Restore JSON to export a complete offline archive. You can also export .xls / .csv files, or permanently erase all device data via Factory Data Reset.'
     },
     {
@@ -247,7 +247,7 @@ const SETTINGS_OPEN_SOURCE_PACKAGES = [
     },
     {
         name: 'tesseract.js & tesseract.js-core (v5.1.1)',
-        detail: 'Mesin OCR struk belanja & pengenalan teks dokumen 100% offline via WebAssembly/Worker (beserta zlibjs, bmp-js, idb-keyval, wasm-feature-detect)',
+        detail: 'Mesin OCR struk belanja & pengenalan teks dokumen di perangkat via WebAssembly/Worker (beserta zlibjs, bmp-js, idb-keyval, wasm-feature-detect)',
         license: 'Apache-2.0 / MIT'
     },
     {
@@ -1046,7 +1046,7 @@ function renderHelpSectionHTML(isEn) {
             <div>
                 <div class="settings-hub-intro-title">${isEn ? 'JagaSaku Help Center & Official SLA' : 'Pusat Bantuan Mandiri & Target Layanan'}</div>
                 <div class="settings-hub-intro-desc">${isEn
-                    ? `100% offline FAQ library. Official replies via ${JAGASAKU_LEGAL_CONFIG.supportEmail} (${JAGASAKU_LEGAL_CONFIG.responseSlaEn}).`
+                    ? `Offline FAQ library. Official replies via ${JAGASAKU_LEGAL_CONFIG.supportEmail} (${JAGASAKU_LEGAL_CONFIG.responseSlaEn}).`
                     : `Panduan tanya-jawab offline lengkap. Pertanyaan via ${JAGASAKU_LEGAL_CONFIG.supportEmail} ditargetkan dibalas ${JAGASAKU_LEGAL_CONFIG.responseSlaId}.`}</div>
             </div>
         </div>

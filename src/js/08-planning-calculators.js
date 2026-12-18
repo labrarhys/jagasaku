@@ -94,7 +94,7 @@ function buildTxReminderNotificationsPayload(config) {
 }
 window.buildTxReminderNotificationsPayload = buildTxReminderNotificationsPayload;
 
-async function syncTxReminderNotifications() {
+async function syncTxReminderNotifications(options = {}) {
     const config = getTxReminderConfig();
     const notifications = buildTxReminderNotificationsPayload(config);
 
@@ -115,6 +115,19 @@ async function syncTxReminderNotifications() {
                 const perm = await LocalNotifications.checkPermissions();
                 if (perm.display !== 'granted') {
                     await LocalNotifications.requestPermissions();
+                }
+                if (options && options.promptExactAlarm && typeof LocalNotifications.checkExactNotificationSetting === 'function') {
+                    try {
+                        const exactStatus = await LocalNotifications.checkExactNotificationSetting();
+                        if (exactStatus && exactStatus.exact_alarm && exactStatus.exact_alarm !== 'granted' && typeof LocalNotifications.changeExactNotificationSetting === 'function') {
+                            if (typeof showToast === 'function') {
+                                showToast('Aktifkan izin "Alarm & pengingat" agar jadwal pengingat berbunyi tepat waktu.', 'info');
+                            }
+                            await LocalNotifications.changeExactNotificationSetting();
+                        }
+                    } catch (exactErr) {
+                        console.warn('Exact alarm setting check info:', exactErr);
+                    }
                 }
                 await LocalNotifications.schedule({ notifications });
             }
@@ -398,7 +411,7 @@ function initTxReminderFormListener() {
         state.settings.txReminders = finalCfg;
         saveSettings();
 
-        await syncTxReminderNotifications();
+        await syncTxReminderNotifications({ promptExactAlarm: true });
         if (typeof renderSettingsView === 'function') renderSettingsView();
         closeModal('tx-reminder-modal');
 

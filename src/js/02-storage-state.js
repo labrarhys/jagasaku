@@ -65,6 +65,7 @@ let state = {
     wallets: parsedWallets.length > 0 ? parsedWallets : [{ ...DEFAULT_WALLET }],
     profile: safeParseStorage('cashflow_profile', { name: 'Pengguna', avatar: '', occupation: 'employee', paydayDate: 1, savingsTargetPct: 20 }, false),
     shoppingList: safeParseStorage('cashflow_shopping', [], true),
+    priceComparisons: safeParseStorage('cashflow_price_comparisons', [], true),
     debts: safeParseStorage('cashflow_debts', [], true),
     lifeEvents: safeParseStorage('cashflow_life_events', [], true),
     recurringRules: safeParseStorage('cashflow_recurring', [], true),
@@ -408,6 +409,7 @@ function normalizeAndMigrateState() {
             localStorage.setItem('cashflow_bills', JSON.stringify(state.bills));
             localStorage.setItem('cashflow_assets', JSON.stringify(state.assets));
             localStorage.setItem('cashflow_shopping', JSON.stringify(state.shoppingList));
+            localStorage.setItem('cashflow_price_comparisons', JSON.stringify(state.priceComparisons || []));
             localStorage.setItem('cashflow_debts', JSON.stringify(state.debts));
             localStorage.setItem('cashflow_life_events', JSON.stringify(state.lifeEvents));
             localStorage.setItem('cashflow_recurring', JSON.stringify(state.recurringRules));
@@ -448,6 +450,7 @@ const JagaSakuStorage = (function () {
         assets: 'cashflow_assets',
         challenges: 'cashflow_challenges',
         shoppingList: 'cashflow_shopping',
+        priceComparisons: 'cashflow_price_comparisons',
         profile: 'cashflow_profile',
         wallets: 'cashflow_wallets',
         debts: 'cashflow_debts',
