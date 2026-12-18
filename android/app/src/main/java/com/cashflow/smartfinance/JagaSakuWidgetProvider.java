@@ -12,6 +12,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import android.widget.RemoteViews;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.text.NumberFormat;
@@ -24,7 +25,12 @@ public class JagaSakuWidgetProvider extends AppWidgetProvider {
 
     public static final String PREFS_NAME = "jagasaku_widget_prefs";
     public static final String KEY_SNAPSHOT_JSON = "widget_snapshot_json";
+    public static final String KEY_PENDING_TXS_JSON = "widget_pending_txs_json";
     public static final String DEEP_LINK_EXPENSE = "jagasaku://action/add-expense?source=widget";
+    public static final String DEEP_LINK_SCAN = "jagasaku://action/scan-struk?source=widget";
+    public static final String DEEP_LINK_HEALTH = "jagasaku://action/health-report?source=widget";
+
+    private static final Object LOCK = new Object();
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -44,17 +50,238 @@ public class JagaSakuWidgetProvider extends AppWidgetProvider {
         }
     }
 
+    public static JSONObject getSnapshotObject(Context context) {
+        if (context == null) return new JSONObject();
+        synchronized (LOCK) {
+            try {
+                SharedPreferences prefs = context.getApplicationContext()
+                        .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                String raw = prefs.getString(KEY_SNAPSHOT_JSON, null);
+                if (!TextUtils.isEmpty(raw)) {
+                    return new JSONObject(raw);
+                }
+            } catch (Exception ignored) {
+            }
+            return new JSONObject();
+        }
+    }
+
     public static void saveSnapshot(Context context, String jsonPayload) {
         if (context == null || TextUtils.isEmpty(jsonPayload)) {
             return;
         }
-        try {
-            JSONObject validated = new JSONObject(jsonPayload);
-            SharedPreferences prefs = context.getApplicationContext()
-                    .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-            prefs.edit().putString(KEY_SNAPSHOT_JSON, validated.toString()).apply();
-            refreshAllWidgets(context);
-        } catch (Exception ignored) {
+        synchronized (LOCK) {
+            try {
+                JSONObject validated = new JSONObject(jsonPayload);
+                SharedPreferences prefs = context.getApplicationContext()
+                        .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+
+                // Never clobber unconsumed widget quick-transactions that haven't been drained by JS yet
+                String pendingRaw = prefs.getString(KEY_PENDING_TXS_JSON, "[]");
+                if (!TextUtils.isEmpty(pendingRaw) && !"[]".equals(pendingRaw)) {
+                    try {
+                        JSONArray queue = new JSONArray(pendingRaw);
+                        if (queue.length() > 0) {
+                            double balanceDelta = 0.0;
+                            double budgetSpentDelta = 0.0;
+                            String currentMonth = new SimpleDateFormat("yyyy-MM", Locale.US).format(new Date());
+                            String snapMonth = validated.optString("monthKey", currentMonth);
+                            boolean hasBudgets = validated.optBoolean("hasBudgets", false);
+                            double totalLimit = validated.optDouble("totalBudgetLimit", 0.0);
+                            JSONArray budgetCats = validated.optJSONArray("budgetCategories");
+
+                            for (int i = 0; i < queue.length(); i++) {
+                                JSONObject tx = queue.optJSONObject(i);
+                                if (tx == null) continue;
+                                double amt = tx.optDouble("amount", 0.0);
+                                if (amt <= 0) continue;
+                                String txType = tx.optString("type", "expense");
+                                if ("income".equalsIgnoreCase(txType)) {
+                                    balanceDelta += amt;
+                                } else {
+                                    balanceDelta -= amt;
+                                    String txDate = tx.optString("date", "");
+                                    if (hasBudgets && totalLimit > 0 && txDate.startsWith(snapMonth)) {
+                                        boolean matchesBudget = true;
+                                        if (budgetCats != null && budgetCats.length() > 0) {
+                                            matchesBudget = false;
+                                            String catLower = tx.optString("category", "").trim().toLowerCase(Locale.US);
+                                            for (int j = 0; j < budgetCats.length(); j++) {
+                                                if (catLower.equals(budgetCats.optString(j, "").trim().toLowerCase(Locale.US))) {
+                                                    matchesBudget = true;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                        if (matchesBudget) {
+                                            budgetSpentDelta += amt;
+                                        }
+                                    }
+                                }
+                            }
+
+                            String currencyCode = validated.optString("currencyCode", "IDR");
+                            String currencyLocale = validated.optString("currencyLocale", "id-ID");
+                            int fractionDigits = validated.optInt("fractionDigits", 0);
+
+                            if (balanceDelta != 0.0) {
+                                double adjustedBalance = validated.optDouble("totalBalance", 0.0) + balanceDelta;
+                                validated.put("totalBalance", adjustedBalance);
+                                validated.put("totalBalanceText", formatCurrencyFallback(adjustedBalance, currencyCode, currencyLocale, fractionDigits));
+                            }
+                            if (budgetSpentDelta > 0.0 && hasBudgets && totalLimit > 0) {
+                                double nextSpent = validated.optDouble("totalBudgetSpent", 0.0) + budgetSpentDelta;
+                                double nextRem = totalLimit - nextSpent;
+                                validated.put("totalBudgetSpent", nextSpent);
+                                validated.put("remainingBudget", nextRem);
+                                validated.put("remainingBudgetText", formatCurrencyFallback(nextRem, currencyCode, currencyLocale, fractionDigits));
+                            }
+                        }
+                    } catch (Exception ignored) {
+                    }
+                }
+
+                prefs.edit().putString(KEY_SNAPSHOT_JSON, validated.toString()).apply();
+            } catch (Exception ignored) {
+            }
+        }
+        refreshAllWidgets(context);
+    }
+
+    public static boolean recordPendingTransaction(
+            Context context,
+            String type,
+            double amount,
+            String category,
+            String note,
+            String walletId,
+            String recurringRuleId
+    ) {
+        if (context == null || amount <= 0) {
+            return false;
+        }
+        final String safeType = "income".equalsIgnoreCase(type) ? "income" : "expense";
+        final String safeCat = !TextUtils.isEmpty(category)
+                ? category.trim()
+                : ("income".equals(safeType) ? "Pemasukan" : "Pengeluaran");
+        final String safeNote = note != null ? note.trim() : "";
+        final long nowMs = System.currentTimeMillis();
+        final String dateStr = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date(nowMs));
+        final String monthKey = new SimpleDateFormat("yyyy-MM", Locale.US).format(new Date(nowMs));
+        final String isoNow = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).format(new Date(nowMs));
+
+        synchronized (LOCK) {
+            try {
+                SharedPreferences prefs = context.getApplicationContext()
+                        .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+
+                JSONObject snap = getSnapshotObject(context);
+                String resolvedWalletId = walletId;
+                if (TextUtils.isEmpty(resolvedWalletId)) {
+                    JSONArray wallets = snap.optJSONArray("wallets");
+                    if (wallets != null && wallets.length() > 0) {
+                        for (int i = 0; i < wallets.length(); i++) {
+                            JSONObject w = wallets.optJSONObject(i);
+                            if (w != null && w.optBoolean("isDefault", false)) {
+                                resolvedWalletId = w.optString("id", "w_default");
+                                break;
+                            }
+                        }
+                        if (TextUtils.isEmpty(resolvedWalletId)) {
+                            JSONObject first = wallets.optJSONObject(0);
+                            if (first != null) resolvedWalletId = first.optString("id", "w_default");
+                        }
+                    }
+                }
+                if (TextUtils.isEmpty(resolvedWalletId)) {
+                    resolvedWalletId = "w_default";
+                }
+
+                JSONObject tx = new JSONObject();
+                tx.put("id", "wtx_" + nowMs + "_" + (int) (Math.random() * 9000 + 1000));
+                tx.put("type", safeType);
+                tx.put("amount", amount);
+                tx.put("category", safeCat);
+                tx.put("note", safeNote);
+                tx.put("date", dateStr);
+                tx.put("walletId", resolvedWalletId);
+                tx.put("source", "widget");
+                tx.put("createdAt", isoNow);
+                if (!TextUtils.isEmpty(recurringRuleId)) {
+                    tx.put("recurringRuleId", recurringRuleId);
+                }
+
+                String pendingRaw = prefs.getString(KEY_PENDING_TXS_JSON, "[]");
+                JSONArray queue;
+                try {
+                    queue = new JSONArray(pendingRaw);
+                } catch (Exception e) {
+                    queue = new JSONArray();
+                }
+                queue.put(tx);
+
+                // Immediately reflect transaction on cached widget snapshot
+                String currencyCode = snap.optString("currencyCode", "IDR");
+                String currencyLocale = snap.optString("currencyLocale", "id-ID");
+                int fractionDigits = snap.optInt("fractionDigits", 0);
+
+                double nextBalance = snap.optDouble("totalBalance", 0.0)
+                        + ("income".equals(safeType) ? amount : -amount);
+                snap.put("totalBalance", nextBalance);
+                snap.put("totalBalanceText", formatCurrencyFallback(nextBalance, currencyCode, currencyLocale, fractionDigits));
+
+                boolean hasBudgets = snap.optBoolean("hasBudgets", false);
+                double totalLimit = snap.optDouble("totalBudgetLimit", 0.0);
+                if ("expense".equals(safeType) && hasBudgets && totalLimit > 0) {
+                    String prevMonth = snap.optString("monthKey", monthKey);
+                    double prevSpent = monthKey.equals(prevMonth) ? snap.optDouble("totalBudgetSpent", 0.0) : 0.0;
+                    boolean matchesBudget = true;
+                    JSONArray budgetCats = snap.optJSONArray("budgetCategories");
+                    if (budgetCats != null && budgetCats.length() > 0) {
+                        matchesBudget = false;
+                        String targetLower = safeCat.toLowerCase(Locale.US);
+                        for (int i = 0; i < budgetCats.length(); i++) {
+                            if (targetLower.equals(budgetCats.optString(i, "").toLowerCase(Locale.US))) {
+                                matchesBudget = true;
+                                break;
+                            }
+                        }
+                    }
+                    double nextSpent = matchesBudget ? (prevSpent + amount) : prevSpent;
+                    double nextRem = totalLimit - nextSpent;
+                    snap.put("monthKey", monthKey);
+                    snap.put("totalBudgetSpent", nextSpent);
+                    snap.put("remainingBudget", nextRem);
+                    snap.put("remainingBudgetText", formatCurrencyFallback(nextRem, currencyCode, currencyLocale, fractionDigits));
+                }
+                snap.put("updatedAt", nowMs);
+
+                prefs.edit()
+                        .putString(KEY_PENDING_TXS_JSON, queue.toString())
+                        .putString(KEY_SNAPSHOT_JSON, snap.toString())
+                        .apply();
+            } catch (Exception e) {
+                return false;
+            }
+        }
+        refreshAllWidgets(context);
+        return true;
+    }
+
+    public static String consumePendingTransactions(Context context) {
+        if (context == null) return "[]";
+        synchronized (LOCK) {
+            try {
+                SharedPreferences prefs = context.getApplicationContext()
+                        .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+                String raw = prefs.getString(KEY_PENDING_TXS_JSON, "[]");
+                if (!TextUtils.isEmpty(raw) && !"[]".equals(raw)) {
+                    prefs.edit().remove(KEY_PENDING_TXS_JSON).apply();
+                    return raw;
+                }
+            } catch (Exception ignored) {
+            }
+            return "[]";
         }
     }
 
@@ -90,25 +317,26 @@ public class JagaSakuWidgetProvider extends AppWidgetProvider {
     private static RemoteViews buildRemoteViews(Context context, int appWidgetId) {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_jagasaku_quick);
 
-        SharedPreferences prefs = context.getApplicationContext()
-                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        String rawJson = prefs.getString(KEY_SNAPSHOT_JSON, null);
+        JSONObject data = getSnapshotObject(context);
+        boolean hasData = data.length() > 0;
 
         boolean isEn = Locale.getDefault().getLanguage().startsWith("en");
         String balanceText = formatCurrencyFallback(0.0, "IDR", "id-ID", 0);
-        String budgetValueText = context.getString(R.string.widget_budget_unset);
-        String budgetSubText = context.getString(R.string.widget_budget_sub_default);
-        int budgetColor = Color.parseColor("#CBD5E1");
+        String healthValueText = "—";
+        String healthMaxText = "";
+        String healthStatusText = context.getString(R.string.widget_health_empty);
+        int healthColor = Color.parseColor("#94A3B8");
         String footerSyncText = context.getString(R.string.widget_footer_local);
 
         String labelBalance = context.getString(R.string.widget_label_balance);
-        String labelBudget = context.getString(R.string.widget_label_budget);
-        String pillText = context.getString(R.string.widget_btn_quick_expense);
-        String footerCta = context.getString(R.string.widget_footer_cta);
+        String labelHealth = context.getString(R.string.widget_label_health);
+        String txtExpense = context.getString(R.string.widget_action_expense);
+        String txtIncome = context.getString(R.string.widget_action_income);
+        String txtHabits = context.getString(R.string.widget_action_habits);
+        String txtScan = context.getString(R.string.widget_action_scan);
 
-        if (!TextUtils.isEmpty(rawJson)) {
+        if (hasData) {
             try {
-                JSONObject data = new JSONObject(rawJson);
                 String lang = data.optString("language", isEn ? "en" : "id");
                 isEn = "en".equalsIgnoreCase(lang);
 
@@ -129,48 +357,55 @@ public class JagaSakuWidgetProvider extends AppWidgetProvider {
                 }
 
                 labelBalance = isEn ? "TOTAL BALANCE" : "TOTAL SALDO";
-                labelBudget = isEn ? "BUDGET LEFT" : "SISA ANGGARAN";
-                pillText = isEn ? "+ Expense" : "+ Catat";
-                footerCta = isEn ? "Add Expense →" : "Catat Pengeluaran →";
+                labelHealth = isEn ? "HEALTH SCORE" : "SKOR KESEHATAN";
+                txtExpense = isEn ? "Expense" : "Keluar";
+                txtIncome = isEn ? "Income" : "Masuk";
+                txtHabits = isEn ? "Habits" : "Kebiasaan";
+                txtScan = "Scan OCR";
 
-                boolean hasBudgets = data.optBoolean("hasBudgets", false);
-                double totalLimit = data.optDouble("totalBudgetLimit", 0.0);
-                double totalSpent = data.optDouble("totalBudgetSpent", 0.0);
-                String snapMonth = data.optString("monthKey", "");
-                String currentMonth = new SimpleDateFormat("yyyy-MM", Locale.US).format(new Date());
-
-                if (hasBudgets && totalLimit > 0) {
-                    boolean sameMonth = TextUtils.isEmpty(snapMonth) || currentMonth.equals(snapMonth);
-                    double effectiveSpent = sameMonth ? totalSpent : 0.0;
-                    double remaining = totalLimit - effectiveSpent;
-                    long pct = Math.round((effectiveSpent / totalLimit) * 100.0);
-
-                    if (sameMonth && data.has("remainingBudgetText") && !TextUtils.isEmpty(data.optString("remainingBudgetText"))) {
-                        budgetValueText = data.optString("remainingBudgetText");
+                boolean healthHasData = data.optBoolean("healthHasData", false);
+                if (healthHasData) {
+                    int score = data.optInt("healthScore", 0);
+                    healthValueText = String.valueOf(score);
+                    healthMaxText = "/100";
+                    String tone = data.optString("healthTone", "");
+                    String labelFromSnap = data.optString("healthLabel", "");
+                    if (!TextUtils.isEmpty(labelFromSnap)) {
+                        healthStatusText = labelFromSnap;
+                    } else if (score >= 80) {
+                        healthStatusText = isEn ? "Prime" : "Prima";
+                    } else if (score >= 60) {
+                        healthStatusText = isEn ? "Healthy" : "Sehat";
+                    } else if (score >= 40) {
+                        healthStatusText = isEn ? "Fair" : "Cukup";
+                    } else if (score >= 15) {
+                        healthStatusText = isEn ? "Caution" : "Waspada";
                     } else {
-                        budgetValueText = formatCurrencyFallback(remaining, currencyCode, currencyLocale, fractionDigits);
+                        healthStatusText = isEn ? "Critical" : "Kritis";
                     }
 
-                    if (remaining < 0) {
-                        budgetColor = Color.parseColor("#FCA5A5");
-                        budgetSubText = isEn ? "Over monthly limit" : "Melebihi batas bulan ini";
-                    } else if (pct >= 80) {
-                        budgetColor = Color.parseColor("#FBBF24");
-                        budgetSubText = isEn ? (pct + "% used this month") : (pct + "% terpakai bulan ini");
+                    if ("prime".equals(tone) || (TextUtils.isEmpty(tone) && score >= 80)) {
+                        healthColor = Color.parseColor("#34D399");
+                    } else if ("healthy".equals(tone) || (TextUtils.isEmpty(tone) && score >= 60)) {
+                        healthColor = Color.parseColor("#38BDF8");
+                    } else if ("fair".equals(tone) || (TextUtils.isEmpty(tone) && score >= 40)) {
+                        healthColor = Color.parseColor("#A5B4FC");
+                    } else if ("caution".equals(tone) || (TextUtils.isEmpty(tone) && score >= 15)) {
+                        healthColor = Color.parseColor("#FBBF24");
                     } else {
-                        budgetColor = Color.parseColor("#34D399");
-                        budgetSubText = isEn ? (pct + "% used this month") : (pct + "% terpakai bulan ini");
+                        healthColor = Color.parseColor("#FB7185");
                     }
                 } else {
-                    budgetValueText = isEn ? "Not set" : "Belum diatur";
-                    budgetSubText = isEn ? "This month" : "Bulan ini";
-                    budgetColor = Color.parseColor("#CBD5E1");
+                    healthValueText = "—";
+                    healthMaxText = "";
+                    healthStatusText = isEn ? "No data" : "Belum ada";
+                    healthColor = Color.parseColor("#94A3B8");
                 }
 
                 long updatedAt = data.optLong("updatedAt", 0L);
                 if (updatedAt > 0L) {
                     String timeStr = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(updatedAt));
-                    footerSyncText = (isEn ? "Local data · " : "Data lokal · ") + timeStr;
+                    footerSyncText = (isEn ? "Local · " : "Lokal · ") + timeStr;
                 } else {
                     footerSyncText = isEn ? "Local data" : "Data lokal";
                 }
@@ -180,32 +415,87 @@ public class JagaSakuWidgetProvider extends AppWidgetProvider {
 
         views.setTextViewText(R.id.widget_label_balance, labelBalance);
         views.setTextViewText(R.id.widget_value_balance, balanceText);
-        views.setTextViewText(R.id.widget_label_budget, labelBudget);
-        views.setTextViewText(R.id.widget_value_budget, budgetValueText);
-        views.setTextViewText(R.id.widget_sub_budget, budgetSubText);
-        views.setTextColor(R.id.widget_value_budget, budgetColor);
-        views.setTextViewText(R.id.widget_quick_add_pill, pillText);
+        views.setTextViewText(R.id.widget_label_health, labelHealth);
+        views.setTextViewText(R.id.widget_value_health, healthValueText);
+        views.setTextViewText(R.id.widget_health_max, healthMaxText);
+        views.setTextViewText(R.id.widget_status_health, healthStatusText);
+        views.setTextColor(R.id.widget_value_health, healthColor);
+        views.setTextColor(R.id.widget_status_health, healthColor);
         views.setTextViewText(R.id.widget_footer_sync, footerSyncText);
-        views.setTextViewText(R.id.widget_footer_cta, footerCta);
+        views.setTextViewText(R.id.widget_txt_expense, txtExpense);
+        views.setTextViewText(R.id.widget_txt_income, txtIncome);
+        views.setTextViewText(R.id.widget_txt_habits, txtHabits);
+        views.setTextViewText(R.id.widget_txt_scan, txtScan);
 
-        Intent launchIntent = new Intent(context, MainActivity.class);
-        launchIntent.setAction(Intent.ACTION_VIEW);
-        launchIntent.setData(Uri.parse(DEEP_LINK_EXPENSE));
-        launchIntent.setPackage(context.getPackageName());
-        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-
-        PendingIntent pendingIntent = PendingIntent.getActivity(
-                context,
-                1001 + appWidgetId,
-                launchIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        // Header/metrics tap opens JagaSaku home cleanly
+        Intent openAppIntent = new Intent(context, MainActivity.class);
+        openAppIntent.setAction(Intent.ACTION_MAIN);
+        openAppIntent.addCategory(Intent.CATEGORY_LAUNCHER);
+        openAppIntent.setPackage(context.getPackageName());
+        openAppIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        views.setOnClickPendingIntent(
+                R.id.widget_header_area,
+                PendingIntent.getActivity(context, 1000 + appWidgetId, openAppIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)
         );
-        views.setOnClickPendingIntent(R.id.widget_root, pendingIntent);
+
+        // Health Score card tap opens Financial Health Report directly
+        Intent healthIntent = new Intent(context, MainActivity.class);
+        healthIntent.setAction(Intent.ACTION_VIEW);
+        healthIntent.setData(Uri.parse(DEEP_LINK_HEALTH));
+        healthIntent.setPackage(context.getPackageName());
+        healthIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        views.setOnClickPendingIntent(
+                R.id.widget_health_area,
+                PendingIntent.getActivity(context, 6000 + appWidgetId, healthIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)
+        );
+
+        // 1. Expense (Floating Quick Overlay — zero app boot!)
+        views.setOnClickPendingIntent(
+                R.id.widget_btn_expense,
+                createQuickOverlayPendingIntent(context, QuickWidgetActionActivity.MODE_EXPENSE, 2000 + appWidgetId)
+        );
+
+        // 2. Income (Floating Quick Overlay — zero app boot!)
+        views.setOnClickPendingIntent(
+                R.id.widget_btn_income,
+                createQuickOverlayPendingIntent(context, QuickWidgetActionActivity.MODE_INCOME, 3000 + appWidgetId)
+        );
+
+        // 3. Habits 1-Tap (Floating Quick Overlay — zero app boot!)
+        views.setOnClickPendingIntent(
+                R.id.widget_btn_habits,
+                createQuickOverlayPendingIntent(context, QuickWidgetActionActivity.MODE_HABITS, 4000 + appWidgetId)
+        );
+
+        // 4. Scan Struk OCR (Deep Link directly into Scan Struk OCR tab)
+        Intent scanIntent = new Intent(context, MainActivity.class);
+        scanIntent.setAction(Intent.ACTION_VIEW);
+        scanIntent.setData(Uri.parse(DEEP_LINK_SCAN));
+        scanIntent.setPackage(context.getPackageName());
+        scanIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        views.setOnClickPendingIntent(
+                R.id.widget_btn_scan,
+                PendingIntent.getActivity(context, 5000 + appWidgetId, scanIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)
+        );
 
         return views;
     }
 
-    private static String formatCurrencyFallback(double amount, String currencyCode, String localeTag, int fractionDigits) {
+    private static PendingIntent createQuickOverlayPendingIntent(Context context, String mode, int requestCode) {
+        Intent intent = new Intent(context, QuickWidgetActionActivity.class);
+        intent.setAction("com.cashflow.smartfinance.QUICK_" + mode.toUpperCase(Locale.US));
+        intent.putExtra(QuickWidgetActionActivity.EXTRA_MODE, mode);
+        intent.setPackage(context.getPackageName());
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
+        return PendingIntent.getActivity(
+                context,
+                requestCode,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+    }
+
+    public static String formatCurrencyFallback(double amount, String currencyCode, String localeTag, int fractionDigits) {
         try {
             Locale locale = !TextUtils.isEmpty(localeTag)
                     ? Locale.forLanguageTag(localeTag)

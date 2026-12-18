@@ -239,6 +239,21 @@ public class MainActivity extends BridgeActivity {
     public void onResume() {
         super.onResume();
         JagaSakuWidgetProvider.refreshAllWidgets(this);
+        try {
+            if (getBridge() != null && getBridge().getWebView() != null) {
+                final WebView webView = getBridge().getWebView();
+                webView.post(() -> {
+                    try {
+                        webView.evaluateJavascript(
+                            "if(window.JagaSakuDeepLink && typeof window.JagaSakuDeepLink.onAppForegrounded==='function'){window.JagaSakuDeepLink.onAppForegrounded();}",
+                            null
+                        );
+                    } catch (Exception ignored) {
+                    }
+                });
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     @Override
@@ -1025,6 +1040,15 @@ public class MainActivity extends BridgeActivity {
             String uri = pendingLaunchActionUri != null ? pendingLaunchActionUri : "";
             pendingLaunchActionUri = "";
             return uri;
+        }
+
+        @JavascriptInterface
+        public String consumePendingWidgetTransactions() {
+            try {
+                return JagaSakuWidgetProvider.consumePendingTransactions(MainActivity.this);
+            } catch (Exception e) {
+                return "[]";
+            }
         }
     }
 
