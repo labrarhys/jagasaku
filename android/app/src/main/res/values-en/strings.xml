@@ -1,13 +1,19 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="widget_description">Track total balance and this month\'s remaining budget, and log expenses fast.</string>
+    <string name="widget_description">Track total balance and financial health score, and log transactions fast.</string>
     <string name="widget_btn_quick_expense">+ Expense</string>
     <string name="widget_label_balance">TOTAL BALANCE</string>
     <string name="widget_label_budget">BUDGET LEFT</string>
+    <string name="widget_label_health">HEALTH SCORE</string>
+    <string name="widget_health_empty">No data</string>
     <string name="widget_budget_unset">Not set</string>
     <string name="widget_budget_sub_default">This month</string>
     <string name="widget_footer_local">Local data</string>
     <string name="widget_footer_cta">Add Expense →</string>
+    <string name="widget_action_expense">Expense</string>
+    <string name="widget_action_income">Income</string>
+    <string name="widget_action_habits">Habits</string>
+    <string name="widget_action_scan">Scan OCR</string>
     <string name="shortcut_expense_short">Add expense</string>
     <string name="shortcut_expense_long">Quick add expense</string>
     <string name="shortcut_income_short">Add income</string>
