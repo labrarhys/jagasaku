@@ -14,6 +14,7 @@
 -keep class com.cashflow.smartfinance.MainActivity { *; }
 -keep class com.cashflow.smartfinance.MainActivity$* { *; }
 -keep class com.cashflow.smartfinance.JagaSakuWidgetProvider { *; }
+-keep class com.cashflow.smartfinance.QuickWidgetActionActivity { *; }
 -keep class com.cashflow.smartfinance.SelfUpdaterManager** { *; }
 -keep class com.cashflow.smartfinance.SelfUpdateInstallReceiver { *; }
 
