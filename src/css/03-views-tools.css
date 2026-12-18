@@ -185,9 +185,10 @@
     right: 9px;
     top: 50%;
     transform: translateY(-50%);
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    border-radius: 8px;
     border: none;
     background: var(--bg-color);
     color: var(--text-secondary);
@@ -278,8 +279,9 @@
     align-items: center;
     gap: 4px;
     height: 34px;
+    min-height: 34px;
     padding: 0 12px;
-    border-radius: var(--radius-full);
+    border-radius: 10px;
     border: 1px solid var(--hairline-border);
     background: var(--surface-color);
     color: var(--text-secondary);
@@ -885,7 +887,8 @@
     color: var(--primary-light);
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    min-height: 40px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -992,18 +995,18 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 18px;
-    border-radius: var(--radius-full);
-    font-size: 0.88rem;
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-size: 0.84rem;
     font-weight: 600;
     pointer-events: all;
     animation: toastIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
     font-family: 'Outfit', sans-serif;
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 1.3;
     max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
 }
 
 .toast.dismissing {
@@ -1465,7 +1468,8 @@
 .conv-swap-btn {
     width: 38px;
     height: 38px;
-    border-radius: 50%;
+    min-height: 38px;
+    border-radius: 11px;
     border: 1.5px solid var(--surface-border);
     background: var(--surface-color);
     color: var(--text-secondary);
@@ -2242,9 +2246,10 @@
     position: absolute;
     top: 24px;
     right: 24px;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    border-radius: 10px;
     background: rgba(239, 68, 68, 0.9);
     color: white;
     border: none;
@@ -2606,8 +2611,9 @@
     align-items: center;
     gap: 5px;
     height: 38px;
+    min-height: 38px;
     padding: 0 13px;
-    border-radius: var(--radius-full);
+    border-radius: 10px;
     background: rgba(88, 137, 250, 0.12);
     border: 1px solid rgba(88, 137, 250, 0.25);
     color: var(--accent-azure);
@@ -2674,9 +2680,10 @@
 }
 
 .voice-onboarding-close {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    border-radius: 9px;
     border: none;
     background: var(--bg-color);
     color: var(--text-muted);
@@ -2733,8 +2740,9 @@
     align-items: center;
     gap: 4px;
     height: 32px;
+    min-height: 32px;
     padding: 0 12px;
-    border-radius: var(--radius-full);
+    border-radius: 10px;
     border: none;
     background: var(--accent-azure);
     color: #FFFFFF;

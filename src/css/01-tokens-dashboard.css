@@ -1105,9 +1105,10 @@ body::after {
 }
 
 .btn-swap-wallets {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    border-radius: 10px;
     background: var(--surface-card);
     border: 1.5px solid rgba(88, 137, 250, 0.35);
     color: var(--accent-azure);
