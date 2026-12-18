@@ -143,7 +143,7 @@
                 <rect x="4" y="11" width="16" height="10" rx="2"></rect>
                 <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
             </svg>
-            <span>100% Offline &amp; Privat di Perangkat Anda</span>
+            <span>Tersimpan Lokal &amp; Privat di Perangkat Anda</span>
         </div>
     </div>
 
@@ -845,11 +845,16 @@
                 <div class="page-header">
                     <div>
                         <h2 data-i18n="shopping_title">Daftar Belanja</h2>
-                        <span class="page-subtitle" data-i18n="shopping_subtitle">Rencanakan belanja dengan tanggal beli &amp; pengingat otomatis</span>
+                        <span class="page-subtitle" data-i18n="shopping_subtitle">Prioritas, target beli, perbandingan harga &amp; status pembelian</span>
                     </div>
-                    <button class="icon-btn" onclick="openShoppingModal()" aria-label="Tambah item">
-                        <span class="material-symbols-outlined">add</span>
-                    </button>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button type="button" class="icon-btn" onclick="app.switchTab('price-compare')" aria-label="Komparasi Harga" title="Komparasi Harga">
+                            <span class="material-symbols-outlined">balance</span>
+                        </button>
+                        <button type="button" class="icon-btn" onclick="openShoppingModal()" aria-label="Tambah item">
+                            <span class="material-symbols-outlined">add</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Alert Banner Saat Ada Barang Harus Dibeli Hari Ini / Terlewat -->
@@ -858,20 +863,116 @@
                     <div id="shopping-due-banner-text" style="flex:1; font-size:0.82rem; font-weight:700; color:var(--text-primary);"></div>
                 </div>
 
-                <div class="shopping-total-card">
-                    <div>
-                        <span class="shopping-total-label" data-i18n="shopping_est_total">Estimasi Total Belanja</span>
-                        <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;" id="shopping-count-label">0 barang direncanakan</div>
+                <!-- Executive KPI Summary Card -->
+                <div class="shopping-kpi-card">
+                    <div class="shopping-kpi-main">
+                        <div>
+                            <span class="shopping-kpi-lbl" data-i18n="shopping_est_total">Estimasi Total Belanja</span>
+                            <div class="shopping-kpi-sub" id="shopping-count-label">0 barang direncanakan</div>
+                        </div>
+                        <span class="shopping-kpi-val tabular-nums" id="shopping-total">Rp 0</span>
                     </div>
-                    <span class="shopping-total-value" id="shopping-total">Rp 0</span>
+                    <div class="shopping-kpi-grid">
+                        <div class="shopping-kpi-mini">
+                            <span class="shopping-kpi-mini-lbl">Mendesak</span>
+                            <strong class="shopping-kpi-mini-val is-urgent" id="shopping-kpi-urgent">0</strong>
+                        </div>
+                        <div class="shopping-kpi-mini">
+                            <span class="shopping-kpi-mini-lbl">Sudah Dibeli</span>
+                            <strong class="shopping-kpi-mini-val is-done tabular-nums" id="shopping-kpi-purchased">Rp 0</strong>
+                        </div>
+                        <div class="shopping-kpi-mini">
+                            <span class="shopping-kpi-mini-lbl">Potensi Hemat</span>
+                            <strong class="shopping-kpi-mini-val is-save tabular-nums" id="shopping-kpi-savings">Rp 0</strong>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Filter Prioritas/Status & Urutan -->
+                <div class="shopping-controls-bar">
+                    <div class="shopping-filter-scroll" id="shopping-filter-bar" role="tablist" aria-label="Filter Daftar Belanja">
+                        <button type="button" class="shopping-filter-chip active" data-sfilter="all" onclick="setShoppingFilter('all')">Semua</button>
+                        <button type="button" class="shopping-filter-chip" data-sfilter="high" onclick="setShoppingFilter('high')">Mendesak</button>
+                        <button type="button" class="shopping-filter-chip" data-sfilter="medium" onclick="setShoppingFilter('medium')">Penting</button>
+                        <button type="button" class="shopping-filter-chip" data-sfilter="low" onclick="setShoppingFilter('low')">Opsional</button>
+                        <button type="button" class="shopping-filter-chip" data-sfilter="postponed" onclick="setShoppingFilter('postponed')">Ditunda</button>
+                        <button type="button" class="shopping-filter-chip" data-sfilter="purchased" onclick="setShoppingFilter('purchased')">Dibeli</button>
+                    </div>
+                    <div class="shopping-sort-row">
+                        <span class="shopping-sort-hint" id="shopping-visible-count">0 item ditampilkan</span>
+                        <select id="shopping-sort-select" class="shopping-sort-select" onchange="setShoppingSort(this.value)" aria-label="Urutkan daftar belanja">
+                            <option value="priority">Prioritas &amp; Target</option>
+                            <option value="date">Target Terdekat</option>
+                            <option value="price_desc">Harga Tertinggi</option>
+                            <option value="price_asc">Harga Termurah</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="shopping-list" id="shopping-list" style="display:flex; flex-direction:column;">
                     <!-- Injected via JS -->
                 </div>
-                <button class="btn-primary" style="margin-top:20px;" onclick="checkoutShoppingList()">
+                <button class="btn-primary" style="margin-top:16px;" onclick="checkoutShoppingList()">
                     <span class="material-symbols-outlined">shopping_cart_checkout</span>
-                    <span data-i18n="shopping_checkout">Catat sebagai Pengeluaran</span>
+                    <span id="shopping-checkout-label" data-i18n="shopping_checkout">Catat sebagai Pengeluaran</span>
                 </button>
+            </section>
+
+            <!-- ======================== SMART PRICE COMPARISON VIEW ======================== -->
+            <section id="view-price-compare" class="view">
+                <div class="page-header">
+                    <div>
+                        <h2 data-i18n="sb_pc_title">Komparasi Harga</h2>
+                        <span class="page-subtitle" data-i18n="sb_pc_sub">Bandingkan harga per liter, kg, atau satuan</span>
+                    </div>
+                    <button type="button" class="icon-btn" onclick="app.switchTab('shopping')" aria-label="Buka Daftar Belanja" title="Daftar Belanja">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                    </button>
+                </div>
+
+                <!-- Nama Barang & Contoh Cepat -->
+                <div class="pc-top-card glass-card">
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label for="pc-product-name">Nama Produk yang Dibandingkan</label>
+                        <input type="text" id="pc-product-name" value="Minyak Goreng" placeholder="Contoh: Minyak Goreng, Beras, Susu..." oninput="updatePriceCompareProductName(this.value)">
+                    </div>
+                    <div class="pc-preset-row">
+                        <button type="button" class="rem-preset-pill" onclick="loadPriceComparePreset('oil')">Minyak 1L vs 2L</button>
+                        <button type="button" class="rem-preset-pill" onclick="loadPriceComparePreset('rice')">Beras 5kg vs 10kg</button>
+                        <button type="button" class="rem-preset-pill" onclick="loadPriceComparePreset('milk')">Susu 4×250mL vs 1L</button>
+                    </div>
+                </div>
+
+                <!-- Live Winner & Comparison Card -->
+                <div id="pc-result-card" class="pc-result-card glass-card" aria-live="polite"></div>
+
+                <!-- Option Cards (2-4) -->
+                <div id="pc-options-container" class="pc-options-list"></div>
+
+                <div class="pc-actions-row">
+                    <button type="button" class="btn-outline" id="pc-add-opt-btn" style="flex:0.46;" onclick="addPriceCompareOption()">
+                        <span class="material-symbols-outlined" style="font-size:17px;">add</span>
+                        Tambah Opsi
+                    </button>
+                    <button type="button" class="btn-outline" style="flex:0.54;" onclick="savePriceComparisonHistory()">
+                        <span class="material-symbols-outlined" style="font-size:17px;">bookmark_add</span>
+                        Simpan Riwayat
+                    </button>
+                </div>
+
+                <button type="button" class="btn-primary" style="margin-top:10px;" onclick="sendPriceComparisonToShoppingList()">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                    <span>Masukkan ke Daftar Belanja</span>
+                </button>
+
+                <!-- Riwayat Perbandingan -->
+                <div class="pc-history-section">
+                    <div class="sheet-section-header" style="margin:18px 0 8px;">
+                        <h3 class="sheet-section-title" style="margin:0;">Riwayat Komparasi Tersimpan</h3>
+                        <button type="button" class="sheet-see-all-btn" id="pc-history-clear-btn" style="display:none;" onclick="clearAllPriceComparisons()">Bersihkan</button>
+                    </div>
+                    <div id="pc-history-list" class="pc-history-list"></div>
+                </div>
             </section>
 
             <!-- ======================== CURRENCY CONVERTER VIEW ======================== -->
@@ -2350,7 +2451,7 @@
                                 </div>
                                 <div class="settings-row-text">
                                     <span class="settings-row-title" data-i18n="settings_share_title">Bagikan ke Teman</span>
-                                    <span class="settings-row-sub" data-i18n="settings_share_sub">Ajak teman atur keuangan pribadi 100% offline</span>
+                                    <span class="settings-row-sub" data-i18n="settings_share_sub">Ajak teman atur keuangan pribadi</span>
                                 </div>
                             </div>
                             <span class="material-symbols-outlined" style="color:var(--text-secondary); font-size:20px;">chevron_right</span>
@@ -2412,7 +2513,7 @@
 
                         <div class="settings-row" id="settings-licenses-row" onclick="openSettingsHubModal('licenses')" role="button" tabindex="0">
                             <div class="settings-row-left">
-                                <div class="settings-icon-box" style="background:#47556918; color:#475569;">
+                                <div class="settings-icon-box" style="background:rgba(148,163,184,0.16); color:var(--text-secondary);">
                                     <span class="material-symbols-outlined">gavel</span>
                                 </div>
                                 <div class="settings-row-text">
@@ -2447,7 +2548,7 @@
                 <!-- 9. Info Aplikasi -->
                 <div style="text-align:center; padding:24px 0 10px; color:var(--text-secondary); font-size:0.75rem;">
                     <div style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">JagaSaku v2.4</div>
-                    <div data-i18n="settings_footer_offline">100% Offline-First • Data tersimpan aman di perangkat Anda</div>
+                    <div data-i18n="settings_footer_offline">Data Lokal • Tersimpan aman di perangkat Anda</div>
                     <div class="settings-footer-links">
                         <button type="button" class="settings-footer-link-btn" onclick="openSettingsHubModal('about')" data-i18n="settings_about_title">Tentang</button>
                         <span aria-hidden="true">•</span>
@@ -2618,6 +2719,18 @@
                             <div class="sb-item-text">
                                 <span class="sb-title" data-i18n="sb_ec_title">Kalkulator Pengeluaran</span>
                                 <span class="sb-sub" data-i18n="sb_ec_sub">Biaya habis pakai harian &amp; bulanan</span>
+                            </div>
+                        </div>
+                        <span class="sb-pill-badge sb-pill--luxury" data-i18n="badge_new">Baru</span>
+                    </li>
+                    <li data-tab="price-compare" onclick="app.switchTab('price-compare')">
+                        <div class="sb-item-left">
+                            <div class="sb-icon-box sb-icon--price-compare">
+                                <span class="material-symbols-outlined">balance</span>
+                            </div>
+                            <div class="sb-item-text">
+                                <span class="sb-title" data-i18n="sb_pc_title">Komparasi Harga</span>
+                                <span class="sb-sub" data-i18n="sb_pc_sub">Bandingkan harga per liter, kg, atau satuan</span>
                             </div>
                         </div>
                         <span class="sb-pill-badge sb-pill--luxury" data-i18n="badge_new">Baru</span>
@@ -3028,7 +3141,7 @@
     <!-- Full-Screen 3-Step Mobile Onboarding Flow -->
     <div class="modal onb-fullscreen" id="onboarding-modal" role="dialog" aria-labelledby="onboarding-modal-title">
         <div class="modal-content glass-card onb-fs-shell">
-            <div class="onb-fs-header">
+            <div class="onb-fs-header onb-compact-header">
                 <div class="onb-fs-toprow">
                     <div class="onb-fs-brand">
                         <img src="./icon-192.png" alt="JagaSaku" class="onb-fs-logo">
@@ -3037,7 +3150,7 @@
                             <span class="onb-fs-subtitle" data-i18n="onb_subtitle">Atur dompet &amp; preferensi dalam 3 langkah singkat</span>
                         </div>
                     </div>
-                    <button type="button" class="onb-skip-top-btn" id="onb-btn-skip" onclick="skipOnboarding()" data-i18n="onb_btn_skip">Lewati</button>
+                    <button type="button" class="onb-skip-top-btn" id="onb-btn-skip" onclick="skipOnboarding()" style="display:none;" data-i18n="onb_btn_skip">Lewati</button>
                 </div>
 
                 <div class="onb-progress-wrap">
@@ -3060,31 +3173,40 @@
                 </div>
             </div>
 
-            <div class="modal-scroll-body onb-fs-body">
-                <!-- Step 1: Profil, Tujuan Finansial & Target Tabungan -->
-                <div class="onb-step-panel active" id="onb-step-1">
-                    <div class="onb-greeting-card" id="onb-live-greeting-card">
-                        <div class="onb-greeting-top">
-                            <span class="onb-greeting-emoji" aria-hidden="true">✨</span>
-                            <div class="onb-greeting-copy">
-                                <div class="onb-greeting-title" id="onb-live-greeting-text">Halo! Yuk atur JagaSaku dalam 30 detik.</div>
-                                <div class="onb-greeting-sub" data-i18n="onb_s1_desc">Semua data tersimpan 100% lokal &amp; offline di perangkat Anda.</div>
-                            </div>
-                        </div>
-                        <div class="onb-feature-badges">
-                            <span class="onb-feat-badge">🔒 <span data-i18n="onb_badge_offline">100% Offline</span></span>
-                            <span class="onb-feat-badge">📸 <span data-i18n="onb_badge_ocr">Scan Struk AI</span></span>
-                            <span class="onb-feat-badge">📒 <span data-i18n="onb_badge_journal">Jurnal Kas</span></span>
+            <div class="modal-scroll-body onb-fs-body onb-compact-body">
+                <div class="onb-validation-banner" id="onb-validation-alert" role="alert" style="display:none;"></div>
+
+                <!-- Step 1: Ringkas tanpa scroll di 360x800 -->
+                <div class="onb-step-panel active onb-compact-panel" id="onb-step-1">
+                    <div class="onb-greeting-slim" id="onb-live-greeting-card">
+                        <span class="onb-greeting-slim-ico" aria-hidden="true">✨</span>
+                        <div class="onb-greeting-slim-copy">
+                            <div class="onb-greeting-title" id="onb-live-greeting-text">Halo! Yuk atur JagaSaku dalam 30 detik.</div>
+                            <div class="onb-greeting-sub" data-i18n="onb_s1_desc">Data keuanganmu tersimpan lokal di perangkat ini.</div>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="onb-name" data-i18n="onb_field_name">Nama Panggilan Anda</label>
-                        <input type="text" id="onb-name" placeholder="Contoh: Budi Santoso" oninput="updateOnboardingLivePreviews()">
+                    <div class="form-group onb-cg">
+                        <label for="onb-name"><span data-i18n="onb_field_name">Nama Panggilan Anda</span> <span class="onb-req-star">*</span></label>
+                        <input type="text" id="onb-name" placeholder="Contoh: Budi Santoso" oninput="clearOnboardingValidation(); updateOnboardingLivePreviews()">
                     </div>
 
-                    <div class="onb-form-2col">
-                        <div class="form-group">
+                    <div class="form-group onb-cg">
+                        <label for="onb-monthly-income"><span data-i18n="onb_field_income">Estimasi Penghasilan / Uang Saku Bulanan</span> <span class="onb-req-star">*</span></label>
+                        <div class="input-with-prefix">
+                            <span class="prefix" id="onb-income-prefix">Rp</span>
+                            <input type="text" id="onb-monthly-income" inputmode="numeric" placeholder="4.000.000" oninput="clearOnboardingValidation(); formatInputCurrency(this); updateOnboardingLivePreviews();">
+                        </div>
+                        <div class="onb-bal-pills onb-pills-slim" id="onb-income-pills">
+                            <button type="button" class="onb-bal-pill onb-inc-pill" onclick="setOnboardingQuickIncome(2000000)">2 Jt</button>
+                            <button type="button" class="onb-bal-pill onb-inc-pill" onclick="setOnboardingQuickIncome(4000000)">4 Jt</button>
+                            <button type="button" class="onb-bal-pill onb-inc-pill" onclick="setOnboardingQuickIncome(7000000)">7 Jt</button>
+                            <button type="button" class="onb-bal-pill onb-inc-pill" onclick="setOnboardingQuickIncome(12000000)">12 Jt</button>
+                        </div>
+                    </div>
+
+                    <div class="onb-form-2col onb-cg">
+                        <div class="form-group onb-cg-sub">
                             <label for="onb-language" data-i18n="onb_field_lang">Bahasa Antarmuka</label>
                             <select id="onb-language" onchange="previewOnboardingLanguage(this.value)">
                                 <option value="id">🇮🇩 Bahasa Indonesia</option>
@@ -3097,15 +3219,20 @@
                                 <option value="es">🇪🇸 Español</option>
                             </select>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group onb-cg-sub">
                             <label for="onb-currency" data-i18n="onb_field_currency">Mata Uang Utama</label>
                             <select id="onb-currency" onchange="updateOnboardingLivePreviews()"></select>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <span class="onb-section-label" data-i18n="onb_field_goal">Fokus Keuangan Utama</span>
-                        <div class="onb-goal-grid" id="onb-goal-grid">
+                    <div class="form-group onb-cg">
+                        <div class="onb-label-action-row">
+                            <span class="onb-section-label" style="margin:0;" data-i18n="onb_field_goal">Fokus Keuangan Utama</span>
+                            <button type="button" class="onb-tips-trigger-btn" onclick="toggleOnboardingPlaybookSheet(true)">
+                                💡 Lihat 3 Tips
+                            </button>
+                        </div>
+                        <div class="onb-goal-grid onb-goal-grid-slim" id="onb-goal-grid">
                             <button type="button" class="onb-goal-card active" data-goal="control_spending" onclick="selectOnboardingPrimaryGoal('control_spending')">
                                 <span class="onb-goal-ico">🧾</span>
                                 <span class="onb-goal-name" data-i18n="onb_goal_spend">Kontrol Belanja</span>
@@ -3123,25 +3250,53 @@
                                 <span class="onb-goal-name" data-i18n="onb_goal_wealth">Kembangkan Aset</span>
                             </button>
                         </div>
-                        <div class="pg-playbook-card onb-goal-playbook" id="onb-goal-playbook"></div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group onb-cg">
                         <span class="onb-section-label" data-i18n="onb_field_savings_target">Target Tabungan per Bulan</span>
-                        <div class="onb-bal-pills" id="onb-savings-pills">
+                        <div class="onb-bal-pills onb-pills-slim" id="onb-savings-pills">
                             <button type="button" class="onb-bal-pill onb-sav-pill" data-pct="10" onclick="setOnboardingSavingsTarget(10)">10%</button>
                             <button type="button" class="onb-bal-pill onb-sav-pill active" data-pct="20" onclick="setOnboardingSavingsTarget(20)">20% (Ideal)</button>
                             <button type="button" class="onb-bal-pill onb-sav-pill" data-pct="30" onclick="setOnboardingSavingsTarget(30)">30%</button>
                             <button type="button" class="onb-bal-pill onb-sav-pill" data-pct="40" onclick="setOnboardingSavingsTarget(40)">40%</button>
                         </div>
                     </div>
+
+                    <div class="onb-literacy-card onb-lit-slim" id="onb-literacy-blueprint">
+                        <div class="onb-lit-head">
+                            <span class="onb-lit-title" data-i18n="onb_blueprint_title">📊 Peta Alokasi Bulanan Cerdas</span>
+                            <span class="onb-lit-ratio" id="onb-blueprint-ratio">50 / 30 / 20</span>
+                        </div>
+                        <div class="onb-alloc-bar" aria-hidden="true">
+                            <div class="onb-alloc-seg needs" id="onb-bar-needs" style="width:50%;"></div>
+                            <div class="onb-alloc-seg wants" id="onb-bar-wants" style="width:30%;"></div>
+                            <div class="onb-alloc-seg savings" id="onb-bar-savings" style="width:20%;"></div>
+                        </div>
+                        <div class="onb-lit-grid-3col">
+                            <div class="onb-lit-col">
+                                <span class="onb-lit-col-lbl"><span class="onb-lit-dot needs"></span><span data-i18n="onb_alloc_needs">Kebutuhan Pokok</span></span>
+                                <strong class="onb-lit-val" id="onb-alloc-needs-val">Rp 0</strong>
+                            </div>
+                            <div class="onb-lit-col">
+                                <span class="onb-lit-col-lbl"><span class="onb-lit-dot wants"></span><span data-i18n="onb_alloc_wants">Keinginan</span></span>
+                                <strong class="onb-lit-val" id="onb-alloc-wants-val">Rp 0</strong>
+                            </div>
+                            <div class="onb-lit-col">
+                                <span class="onb-lit-col-lbl"><span class="onb-lit-dot savings"></span><span data-i18n="onb_alloc_savings">Tabungan</span></span>
+                                <strong class="onb-lit-val" id="onb-alloc-savings-val">Rp 0</strong>
+                            </div>
+                        </div>
+                        <div class="onb-lit-foot" id="onb-emergency-target-hint">
+                            🛡️ Isi penghasilan bulanan untuk melihat target dana darurat idealmu.
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Step 2: Kartu Virtual Live, Tipe & Preset Dompet, Warna & Saldo Awal -->
-                <div class="onb-step-panel" id="onb-step-2">
-                    <div class="onb-virtual-card" id="onb-live-card-preview" style="background:linear-gradient(135deg, #38BDF8, #0284C7);">
+                <!-- Step 2: Kartu Virtual Live Ringkas, Dompet & Saldo Awal tanpa scroll -->
+                <div class="onb-step-panel onb-compact-panel" id="onb-step-2">
+                    <div class="onb-virtual-card onb-vc-slim" id="onb-live-card-preview" style="background:linear-gradient(135deg, #38BDF8, #0284C7);">
                         <div class="onb-vc-top">
-                            <div style="display:flex; align-items:center; gap:8px;">
+                            <div style="display:flex; align-items:center; gap:7px;">
                                 <span class="onb-vc-chip material-symbols-outlined" id="onb-card-icon-preview" aria-hidden="true">wallet</span>
                                 <span class="onb-vc-name" id="onb-card-name-preview">Tunai</span>
                             </div>
@@ -3154,9 +3309,9 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group onb-cg">
                         <span class="onb-section-label" data-i18n="onb_field_wallet_type">Jenis Dompet Pertama</span>
-                        <div class="onb-wallet-presets" id="onb-wallet-presets">
+                        <div class="onb-wallet-presets onb-wpresets-slim" id="onb-wallet-presets">
                             <button type="button" class="onb-wtype-btn active" data-wtype="cash" onclick="selectOnboardingWalletPreset('cash', 'Tunai')">💵 <span data-i18n="onb_wtype_cash">Tunai</span></button>
                             <button type="button" class="onb-wtype-btn" data-wtype="bank" onclick="selectOnboardingWalletPreset('bank', 'Rekening Bank')">🏦 <span data-i18n="onb_wtype_bank">Rekening Bank</span></button>
                             <button type="button" class="onb-wtype-btn" data-wtype="ewallet" onclick="selectOnboardingWalletPreset('ewallet', 'E-Wallet')">📱 <span data-i18n="onb_wtype_ewallet">E-Wallet</span></button>
@@ -3164,15 +3319,15 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="onb-wallet-name" data-i18n="onb_field_wallet">Nama Dompet Utama</label>
-                        <input type="text" id="onb-wallet-name" value="Tunai" placeholder="Tunai / Rekening BCA / E-Wallet" oninput="onOnboardingWalletNameTyped(); updateOnboardingLivePreviews()">
+                    <div class="form-group onb-cg">
+                        <label for="onb-wallet-name"><span data-i18n="onb_field_wallet">Nama Dompet Utama</span> <span class="onb-req-star">*</span></label>
+                        <input type="text" id="onb-wallet-name" value="Tunai" placeholder="Tunai / Rekening BCA / E-Wallet" oninput="clearOnboardingValidation(); onOnboardingWalletNameTyped(); updateOnboardingLivePreviews()">
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group onb-cg">
                         <span class="onb-section-label" data-i18n="onb_field_color">Warna Kartu Dompet</span>
                         <input type="hidden" id="onb-wallet-color" value="#38BDF8">
-                        <div class="onb-color-swatches" id="onb-color-swatches">
+                        <div class="onb-color-swatches onb-swatches-slim" id="onb-color-swatches">
                             <button type="button" class="onb-swatch active" data-color="#38BDF8" style="background:#38BDF8;" onclick="selectOnboardingWalletColor('#38BDF8')" aria-label="Biru Langit"></button>
                             <button type="button" class="onb-swatch" data-color="#6366F1" style="background:#6366F1;" onclick="selectOnboardingWalletColor('#6366F1')" aria-label="Indigo"></button>
                             <button type="button" class="onb-swatch" data-color="#10B981" style="background:#10B981;" onclick="selectOnboardingWalletColor('#10B981')" aria-label="Zamrud"></button>
@@ -3182,77 +3337,98 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="onb-initial-balance" data-i18n="onb_field_balance">Saldo Awal Saat Ini (Opsional)</label>
+                    <div class="form-group onb-cg">
+                        <label for="onb-initial-balance"><span data-i18n="onb_field_balance">Saldo Awal Saat Ini</span> <span class="onb-req-star">*</span></label>
                         <div class="input-with-prefix">
                             <span class="prefix" id="onb-initial-prefix">Rp</span>
-                            <input type="text" id="onb-initial-balance" inputmode="numeric" placeholder="0" oninput="formatInputCurrency(this); updateOnboardingLivePreviews();">
+                            <input type="text" id="onb-initial-balance" inputmode="numeric" placeholder="0" oninput="clearOnboardingValidation(); formatInputCurrency(this); updateOnboardingLivePreviews();">
                         </div>
-                        <div class="onb-bal-pills">
+                        <div class="onb-bal-pills onb-pills-slim">
                             <button type="button" class="onb-bal-pill" onclick="setOnboardingQuickBalance(0)">0</button>
                             <button type="button" class="onb-bal-pill" onclick="setOnboardingQuickBalance(500000)">500rb</button>
                             <button type="button" class="onb-bal-pill" onclick="setOnboardingQuickBalance(1000000)">1 Jt</button>
                             <button type="button" class="onb-bal-pill" onclick="setOnboardingQuickBalance(5000000)">5 Jt</button>
                         </div>
+                        <div class="onb-runway-tip onb-tip-slim" id="onb-cash-runway-tip">
+                            💡 Mencatat saldo nyata hari ini membantumu mengetahui posisi kas sejak awal.
+                        </div>
                     </div>
                 </div>
 
-                <!-- Step 3: Kategori Favorit, Batas Anggaran Awal, Pengingat & Ringkasan Kesiapan -->
-                <div class="onb-step-panel" id="onb-step-3">
-                    <div class="onb-hero-banner">
-                        <div class="onb-hero-icon" style="font-size:20px;">🎯</div>
+                <!-- Step 3: Kategori, Batas Anggaran, Pengingat & Backup tanpa scroll -->
+                <div class="onb-step-panel onb-compact-panel" id="onb-step-3">
+                    <div class="onb-hero-slim">
+                        <span aria-hidden="true" style="font-size:18px;">🎯</span>
                         <div>
-                            <div style="font-size:0.88rem; font-weight:700;" data-i18n="onb_s3_heading">Kategori Harian &amp; Proteksi Data</div>
-                            <div style="font-size:0.75rem; opacity:0.85;" data-i18n="onb_s3_desc">Pilih kategori pengeluaran tercepat agar pencatatan makin praktis.</div>
+                            <div style="font-size:0.84rem; font-weight:800; color:var(--text-primary);" data-i18n="onb_s3_heading">Kategori Harian &amp; Proteksi Data</div>
+                            <div style="font-size:0.7rem; color:var(--text-secondary);" data-i18n="onb_s3_desc">Pilih kategori pengeluaran tercepat agar pencatatan makin praktis.</div>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <span class="onb-section-label" data-i18n="onb_field_cats">Kategori Favorit</span>
-                        <div class="onb-chip-grid" id="onb-starter-categories"></div>
+                    <div class="form-group onb-cg">
+                        <span class="onb-section-label"><span data-i18n="onb_field_cats">Kategori Favorit</span> <span class="onb-req-star">*</span></span>
+                        <div class="onb-chip-grid onb-chips-slim" id="onb-starter-categories"></div>
                     </div>
 
-                    <div class="onb-budget-setup-card">
+                    <div class="onb-budget-setup-card onb-budget-slim">
                         <label class="onb-budget-toggle-head">
-                            <input type="checkbox" id="onb-budget-check" onchange="toggleOnboardingBudgetSetup()" style="width:18px; height:18px;">
+                            <input type="checkbox" id="onb-budget-check" checked onchange="toggleOnboardingBudgetSetup()" style="width:17px; height:17px;">
                             <div>
                                 <div class="onb-opt-title" data-i18n="onb_budget_opt">Pasang Batas Belanja Bulanan Awal</div>
                                 <div class="onb-opt-desc" data-i18n="onb_budget_opt_desc">Membagi batas otomatis ke kategori favorit Anda.</div>
                             </div>
                         </label>
-                        <div id="onb-budget-config" style="display:none; margin-top:10px;">
+                        <div id="onb-budget-config" style="display:block; margin-top:7px;">
                             <div class="input-with-prefix">
                                 <span class="prefix" id="onb-budget-prefix">Rp</span>
-                                <input type="text" id="onb-budget-total-input" inputmode="numeric" value="3.000.000" placeholder="3.000.000" oninput="formatInputCurrency(this); updateOnboardingLivePreviews();">
+                                <input type="text" id="onb-budget-total-input" inputmode="numeric" value="3.000.000" placeholder="3.000.000" oninput="onOnboardingBudgetEdited(); formatInputCurrency(this); updateOnboardingLivePreviews();">
                             </div>
-                            <div class="onb-bal-pills">
+                            <div class="onb-bal-pills onb-pills-slim">
                                 <button type="button" class="onb-bal-pill onb-bdg-pill" onclick="setOnboardingBudgetPreset(1500000)">1,5 Jt</button>
                                 <button type="button" class="onb-bal-pill onb-bdg-pill active" onclick="setOnboardingBudgetPreset(3000000)">3 Jt</button>
                                 <button type="button" class="onb-bal-pill onb-bdg-pill" onclick="setOnboardingBudgetPreset(5000000)">5 Jt</button>
+                                <button type="button" class="onb-bal-pill onb-bdg-pill" onclick="setOnboardingBudgetPreset(8000000)">8 Jt</button>
+                            </div>
+                            <div class="onb-daily-limit-pill onb-tip-slim" id="onb-daily-safe-limit">
+                                🎯 Batas belanja aman: <strong>Rp 100.000 / hari</strong>
                             </div>
                         </div>
                     </div>
 
-                    <label class="onb-backup-toggle-card">
-                        <input type="checkbox" id="onb-reminder-check" checked onchange="updateOnboardingLivePreviews()" style="width:18px; height:18px;">
-                        <span data-i18n="onb_reminder_opt">Pengingat Catat Harian (20:00)</span>
-                    </label>
+                    <div class="onb-toggles-2col">
+                        <label class="onb-backup-toggle-card onb-toggle-slim">
+                            <input type="checkbox" id="onb-reminder-check" checked onchange="updateOnboardingLivePreviews()" style="width:16px; height:16px; flex-shrink:0;">
+                            <span data-i18n="onb_reminder_opt">Pengingat 20:00</span>
+                        </label>
+                        <label class="onb-backup-toggle-card onb-toggle-slim">
+                            <input type="checkbox" id="onb-auto-backup-check" checked onchange="updateOnboardingLivePreviews()" style="width:16px; height:16px; flex-shrink:0;">
+                            <span data-i18n="onb_auto_backup_opt">Auto-Backup Lokal</span>
+                        </label>
+                    </div>
 
-                    <label class="onb-backup-toggle-card">
-                        <input type="checkbox" id="onb-auto-backup-check" checked onchange="updateOnboardingLivePreviews()" style="width:18px; height:18px;">
-                        <span data-i18n="onb_auto_backup_opt">Aktifkan Auto-Backup Lokal Harian</span>
-                    </label>
-
-                    <div class="onb-summary-card" id="onb-summary-preview">
+                    <div class="onb-summary-card onb-summary-slim" id="onb-summary-preview">
                         <div class="onb-summary-title" data-i18n="onb_summary_title">Siap Digunakan</div>
                         <div class="onb-summary-body" id="onb-summary-text">✨ Dompet Utama · IDR · 4 kategori siap</div>
                     </div>
                 </div>
             </div>
 
-            <div class="onb-footer-actions">
-                <button type="button" class="btn-outline" id="onb-btn-prev" onclick="prevOnboardingStep()" style="display:none; width:auto; padding:12px 18px;" data-i18n="onb_btn_prev">Kembali</button>
-                <button type="button" class="btn-primary" id="onb-btn-next" onclick="nextOnboardingStep()" style="flex:1; justify-content:center; padding:13px 18px;">
+            <!-- Slide-Up Overlay Sheet untuk 3 Tips Fokus (menjaga Step 1 bebas scroll) -->
+            <div class="onb-playbook-overlay" id="onb-playbook-overlay" onclick="toggleOnboardingPlaybookSheet(false)" aria-hidden="true">
+                <div class="onb-playbook-drawer" onclick="event.stopPropagation()">
+                    <div class="onb-playbook-drawer-head">
+                        <span>💡 Tips Fokus Keuangan Anda</span>
+                        <button type="button" class="onb-playbook-close" onclick="toggleOnboardingPlaybookSheet(false)" aria-label="Tutup tips">
+                            <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+                        </button>
+                    </div>
+                    <div class="pg-playbook-card onb-goal-playbook" id="onb-goal-playbook"></div>
+                </div>
+            </div>
+
+            <div class="onb-footer-actions onb-compact-footer">
+                <button type="button" class="btn-outline" id="onb-btn-prev" onclick="prevOnboardingStep()" style="display:none; width:auto; padding:10px 16px;" data-i18n="onb_btn_prev">Kembali</button>
+                <button type="button" class="btn-primary" id="onb-btn-next" onclick="nextOnboardingStep()" style="flex:1; justify-content:center; padding:11px 16px; margin-top:0;">
                     <span data-i18n="onb_btn_next">Lanjut</span>
                 </button>
             </div>
@@ -3345,14 +3521,14 @@
                     <span class="material-symbols-outlined" id="profile-card-avatar-icon" style="font-size:32px; color:var(--primary-color);">person</span>
                 </div>
                 <div class="profile-simple-name" id="profile-card-name">Pengguna</div>
-                <span class="profile-simple-privacy" data-i18n="profile_privacy_note">Tersimpan 100% Lokal &amp; Privat</span>
+                <span class="profile-simple-privacy" data-i18n="profile_privacy_note">Tersimpan lokal &amp; privat</span>
             </div>
 
             <!-- Live Financial Identity Snapshot (Relevan dengan JagaSaku) -->
             <div class="profile-finance-summary" id="profile-finance-summary">
                 <div class="profile-sum-head">
                     <span data-i18n="profile_acc_summary_title">Ringkasan Akun Lokal</span>
-                    <span class="profile-sum-cycle-chip" id="profile-sum-meta">100% Lokal</span>
+                    <span class="profile-sum-cycle-chip" id="profile-sum-meta">Data Lokal</span>
                 </div>
                 <div class="profile-finance-grid">
                     <div class="profile-fin-box">
@@ -3695,58 +3871,113 @@
 
     <!-- Add / Edit Shopping Item Modal (Buy Date & Reminder) -->
     <div class="modal" id="shopping-modal" role="dialog" aria-labelledby="shopping-modal-title">
-        <div class="modal-content glass-card">
+        <div class="modal-content glass-card tx-modal-sheet shopping-modal-sheet">
             <div class="modal-header">
-                <h3 id="shopping-modal-title" style="font-size:1.2rem; font-weight:700;">Tambah Item Belanja</h3>
+                <div>
+                    <h3 id="shopping-modal-title" style="font-size:1.15rem; font-weight:800; margin:0;">Tambah Item Belanja</h3>
+                    <span class="modal-subtitle">Atur prioritas, target beli &amp; perbandingan harga toko</span>
+                </div>
                 <button class="close-modal" aria-label="Tutup"><span class="material-symbols-outlined">close</span></button>
             </div>
-            <form id="shopping-form" style="display:flex; flex-direction:column; gap:14px;">
-                <input type="hidden" id="shopping-edit-id">
-                <div class="form-group" style="margin-bottom:0;">
-                    <label for="shopping-name">Nama Barang / Kebutuhan</label>
-                    <input type="text" id="shopping-name" required placeholder="Beras 5Kg, Token Listrik, Susu Anak...">
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                    <label for="shopping-price">Estimasi Harga (<span class="currency-symbol-label">Rp</span>)</label>
-                    <input type="tel" id="shopping-price" required placeholder="0" inputmode="numeric" pattern="[0-9.]*" autocomplete="off" class="currency-input">
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                    <label for="shopping-buy-date">Tanggal Harus Dibeli</label>
-                    <input type="date" id="shopping-buy-date" required>
-                    <div class="rem-presets-row" style="margin-top:8px;">
-                        <button type="button" class="rem-preset-pill" onclick="setShoppingDatePreset('today')">Hari Ini</button>
-                        <button type="button" class="rem-preset-pill" onclick="setShoppingDatePreset('tomorrow')">Besok</button>
-                        <button type="button" class="rem-preset-pill" onclick="setShoppingDatePreset('weekend')">Akhir Pekan</button>
-                        <button type="button" class="rem-preset-pill" onclick="setShoppingDatePreset('nextmonth')">Awal Bulan</button>
+            <form id="shopping-form" class="tx-form-compact">
+                <div class="tx-form-scroll-area" style="display:flex; flex-direction:column; gap:12px;">
+                    <input type="hidden" id="shopping-edit-id">
+                    <input type="hidden" id="shopping-priority-input" value="medium">
+                    <input type="hidden" id="shopping-status-input" value="planned">
+
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="shopping-name">Nama Barang / Kebutuhan</label>
+                        <input type="text" id="shopping-name" required placeholder="Beras 5Kg, Minyak Goreng, Susu...">
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="shopping-price">Estimasi Harga (<span class="currency-symbol-label">Rp</span>)</label>
+                            <input type="tel" id="shopping-price" required placeholder="0" inputmode="numeric" pattern="[0-9.]*" autocomplete="off" class="currency-input">
+                        </div>
+                        <div class="form-group" id="shopping-actual-price-group" style="margin-bottom:0;">
+                            <label for="shopping-actual-price">Harga Aktual (Ops.)</label>
+                            <input type="tel" id="shopping-actual-price" placeholder="0" inputmode="numeric" pattern="[0-9.]*" autocomplete="off" class="currency-input">
+                        </div>
+                    </div>
+
+                    <!-- Tingkat Kebutuhan / Prioritas -->
+                    <div class="form-group" style="margin-bottom:0;">
+                        <span class="shopping-field-label">Tingkat Kebutuhan / Prioritas</span>
+                        <div class="shopping-seg-group" id="shopping-priority-group">
+                            <button type="button" class="shopping-seg-btn is-high" data-priority="high" onclick="setShoppingFormPriority('high')">Mendesak</button>
+                            <button type="button" class="shopping-seg-btn is-medium active" data-priority="medium" onclick="setShoppingFormPriority('medium')">Penting</button>
+                            <button type="button" class="shopping-seg-btn is-low" data-priority="low" onclick="setShoppingFormPriority('low')">Opsional</button>
+                        </div>
+                    </div>
+
+                    <!-- Status Pembelian -->
+                    <div class="form-group" style="margin-bottom:0;">
+                        <span class="shopping-field-label">Status Pembelian</span>
+                        <div class="shopping-seg-group" id="shopping-status-group">
+                            <button type="button" class="shopping-seg-btn is-planned active" data-status="planned" onclick="setShoppingFormStatus('planned')">Rencana</button>
+                            <button type="button" class="shopping-seg-btn is-postponed" data-status="postponed" onclick="setShoppingFormStatus('postponed')">Ditunda</button>
+                            <button type="button" class="shopping-seg-btn is-purchased" data-status="purchased" onclick="setShoppingFormStatus('purchased')">Sudah Dibeli</button>
+                        </div>
+                    </div>
+
+                    <!-- Target Pembelian -->
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="shopping-buy-date">Target Tanggal Pembelian</label>
+                        <input type="date" id="shopping-buy-date" required>
+                        <div class="rem-presets-row" style="margin-top:6px;">
+                            <button type="button" class="rem-preset-pill" onclick="setShoppingDatePreset('today')">Hari Ini</button>
+                            <button type="button" class="rem-preset-pill" onclick="setShoppingDatePreset('tomorrow')">Besok</button>
+                            <button type="button" class="rem-preset-pill" onclick="setShoppingDatePreset('weekend')">Akhir Pekan</button>
+                            <button type="button" class="rem-preset-pill" onclick="setShoppingDatePreset('nextmonth')">Awal Bulan</button>
+                        </div>
+                    </div>
+
+                    <!-- Perbandingan Harga yang Dicatat Pengguna -->
+                    <div class="shopping-price-cmp-box">
+                        <div class="shopping-price-cmp-head">
+                            <div>
+                                <div style="font-weight:700; font-size:0.84rem; color:var(--text-primary);">Perbandingan Harga (Opsional)</div>
+                                <div style="font-size:0.71rem; color:var(--text-secondary);">Catat harga dari beberapa toko atau ukuran varian</div>
+                            </div>
+                            <button type="button" class="shopping-inline-btn" onclick="addShoppingPriceOptionRow()">
+                                <span class="material-symbols-outlined" style="font-size:15px;">add</span>
+                                Opsi
+                            </button>
+                        </div>
+                        <div id="shopping-price-options-container" class="shopping-price-opt-list"></div>
+                        <div id="shopping-price-cmp-summary" class="shopping-price-cmp-summary" style="display:none;"></div>
+                    </div>
+
+                    <!-- Pengingat Saat Tanggal Beli -->
+                    <div class="rem-master-toggle-box" onclick="toggleShoppingReminderSwitch()" style="margin-top:0;">
+                        <div>
+                            <div style="font-weight:700; font-size:0.86rem; color:var(--text-primary);">Ingatkan Pada Tanggal Beli</div>
+                            <div style="font-size:0.71rem; color:var(--text-secondary);">Kirim notifikasi saat jadwal beli tiba</div>
+                        </div>
+                        <div class="settings-toggle-switch active" id="shopping-reminder-switch">
+                            <span class="settings-switch-knob"></span>
+                        </div>
+                        <input type="checkbox" id="shopping-reminder-enabled" checked style="display:none;">
+                    </div>
+
+                    <div class="form-group" id="shopping-reminder-time-group" style="margin-bottom:0;">
+                        <label for="shopping-reminder-time">Jam Pengingat</label>
+                        <input type="time" id="shopping-reminder-time" value="08:00">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="shopping-notes">Catatan Tambahan (Opsional)</label>
+                        <input type="text" id="shopping-notes" placeholder="Contoh: Pilih ukuran 2L, promo akhir bulan">
                     </div>
                 </div>
 
-                <!-- Pengingat Saat Tanggal Beli -->
-                <div class="rem-master-toggle-box" onclick="toggleShoppingReminderSwitch()" style="margin-top:2px;">
-                    <div>
-                        <div style="font-weight:700; font-size:0.88rem; color:var(--text-primary);">Ingatkan Pada Tanggal Beli</div>
-                        <div style="font-size:0.72rem; color:var(--text-secondary);">Kirim notifikasi saat jadwal beli tiba</div>
-                    </div>
-                    <div class="settings-toggle-switch active" id="shopping-reminder-switch">
-                        <span class="settings-switch-knob"></span>
-                    </div>
-                    <input type="checkbox" id="shopping-reminder-enabled" checked style="display:none;">
+                <div class="tx-modal-sticky-footer">
+                    <button type="submit" class="btn-primary" id="shopping-submit-btn" style="margin-top:0;">
+                        <span class="material-symbols-outlined" style="font-size:18px;">add_shopping_cart</span>
+                        <span id="shopping-submit-text">Simpan Item Belanja</span>
+                    </button>
                 </div>
-
-                <div class="form-group" id="shopping-reminder-time-group" style="margin-bottom:0;">
-                    <label for="shopping-reminder-time">Jam Pengingat</label>
-                    <input type="time" id="shopping-reminder-time" value="08:00">
-                </div>
-
-                <div class="form-group" style="margin-bottom:0;">
-                    <label for="shopping-notes">Catatan / Toko (Opsional)</label>
-                    <input type="text" id="shopping-notes" placeholder="Contoh: Indomaret, Pasar Pagi, Shopee">
-                </div>
-
-                <button type="submit" class="btn-primary" id="shopping-submit-btn">
-                    <span class="material-symbols-outlined" style="font-size:18px;">add_shopping_cart</span>
-                    <span id="shopping-submit-text">Simpan Item Belanja</span>
-                </button>
             </form>
         </div>
     </div>
@@ -4248,7 +4479,7 @@
             <!-- Footer Audit Note -->
             <div class="statement-footer-actions">
                 <div class="journal-doc-footer" data-i18n="journal_footer_note">
-                    Dokumen Jurnal Kas JagaSaku • Tersimpan 100% Lokal &amp; Privat di Perangkat Anda.
+                    Dokumen Jurnal Kas JagaSaku • Tersimpan Lokal &amp; Privat di Perangkat Anda.
                 </div>
             </div>
         </div>

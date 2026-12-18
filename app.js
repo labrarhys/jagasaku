@@ -199,11 +199,16 @@ const TRANSLATIONS = {
         onb_subtitle: 'Atur dompet & preferensi dalam 3 langkah singkat',
         onb_s1_desc: 'Data keuanganmu tersimpan lokal di perangkat ini.',
         onb_field_name: 'Nama Panggilan Anda',
+        onb_field_income: 'Estimasi Penghasilan / Uang Saku Bulanan',
+        onb_blueprint_title: '📊 Peta Alokasi Bulanan Cerdas',
+        onb_alloc_needs: 'Pokok',
+        onb_alloc_wants: 'Keinginan',
+        onb_alloc_savings: 'Tabungan',
         onb_field_lang: 'Bahasa Antarmuka',
         onb_field_currency: 'Mata Uang Utama',
         onb_field_wallet: 'Nama Dompet Utama',
         onb_field_color: 'Warna Kartu Dompet',
-        onb_field_balance: 'Saldo Awal Saat Ini (Opsional)',
+        onb_field_balance: 'Saldo Awal Saat Ini',
         onb_s3_heading: 'Kategori Harian & Proteksi Data',
         onb_s3_desc: 'Pilih kategori pengeluaran tercepat agar pencatatan makin praktis.',
         onb_field_cats: 'Kategori Favorit',
@@ -274,6 +279,8 @@ const TRANSLATIONS = {
         sidebar_planning_group: 'Perencanaan & Masa Depan',
         sb_cal_title: 'Finansial Kalender',
         sb_cal_sub: 'Gaji, tagihan & jadwal keuangan',
+        sb_pc_title: 'Komparasi Harga',
+        sb_pc_sub: 'Bandingkan harga per liter, kg, atau satuan',
         sb_ff_title: 'Freedom Kalkulator',
         sb_ff_sub: 'Simulasi kebebasan finansial',
         sb_le_title: 'Life Event Planner',
@@ -609,11 +616,16 @@ const TRANSLATIONS = {
         onb_subtitle: 'Configure your wallet & preferences in 3 quick steps',
         onb_s1_desc: 'Your financial records stay local on this device.',
         onb_field_name: 'Your Name',
+        onb_field_income: 'Estimated Monthly Income / Allowance',
+        onb_blueprint_title: '📊 Smart Monthly Allocation Map',
+        onb_alloc_needs: 'Needs',
+        onb_alloc_wants: 'Wants',
+        onb_alloc_savings: 'Savings',
         onb_field_lang: 'App Language',
         onb_field_currency: 'Primary Currency',
         onb_field_wallet: 'Primary Wallet Name',
         onb_field_color: 'Wallet Card Color',
-        onb_field_balance: 'Starting Balance (Optional)',
+        onb_field_balance: 'Starting Balance',
         onb_s3_heading: 'Daily Categories & Data Safety',
         onb_s3_desc: 'Pick favorite expense categories for faster logging.',
         onb_field_cats: 'Favorite Categories',
@@ -684,6 +696,8 @@ const TRANSLATIONS = {
         sidebar_planning_group: 'Planning & Future Goals',
         sb_cal_title: 'Financial Calendar',
         sb_cal_sub: 'Salary, bills & payment schedule',
+        sb_pc_title: 'Price Comparison',
+        sb_pc_sub: 'Compare price per liter, kg, or unit',
         sb_ff_title: 'Freedom Calculator',
         sb_ff_sub: 'Financial independence projection',
         sb_le_title: 'Life Event Planner',
@@ -1019,11 +1033,16 @@ const TRANSLATIONS = {
         onb_subtitle: '3つのステップでウォレットと設定を準備します',
         onb_s1_desc: 'すべてのデータは端末内に100%オフラインで安全に保存されます。',
         onb_field_name: 'お名前',
+        onb_field_income: '月間収入・お小遣いの目安',
+        onb_blueprint_title: '📊 スマート月間配分マップ',
+        onb_alloc_needs: '生活必需費',
+        onb_alloc_wants: '趣味・自由費',
+        onb_alloc_savings: '貯蓄・投資',
         onb_field_lang: '表示言語',
         onb_field_currency: 'メイン通貨',
         onb_field_wallet: 'メインウォレット名',
         onb_field_color: 'カードカラー',
-        onb_field_balance: '現在の初期残高 (任意)',
+        onb_field_balance: '現在の初期残高',
         onb_s3_heading: 'よく使うカテゴリとデータ保護',
         onb_s3_desc: '素早く記録したい支出カテゴリを選択してください。',
         onb_field_cats: 'お気に入りカテゴリ',
@@ -1094,6 +1113,8 @@ const TRANSLATIONS = {
         sidebar_planning_group: '将来設計プランナー',
         sb_cal_title: 'お金のカレンダー',
         sb_cal_sub: '給料日・請求書・返済予定',
+        sb_pc_title: '価格比較',
+        sb_pc_sub: 'L・kg・個あたりの単価を比較',
         sb_ff_title: 'FIRE達成計算機',
         sb_ff_sub: '経済的自立のシミュレーション',
         sb_le_title: 'ライフイベント計画',
@@ -1429,11 +1450,16 @@ const TRANSLATIONS = {
         onb_subtitle: '只需 3 步即可完成钱包与偏好设置',
         onb_s1_desc: '所有财务数据 100% 本地离线保存在您的设备中。',
         onb_field_name: '您的称呼',
+        onb_field_income: '预计月收入 / 生活费',
+        onb_blueprint_title: '📊 智能月度分配蓝图',
+        onb_alloc_needs: '基本生活必需',
+        onb_alloc_wants: '品质与弹性消费',
+        onb_alloc_savings: '储蓄与投资',
         onb_field_lang: '界面语言',
         onb_field_currency: '主要货币',
         onb_field_wallet: '主钱包名称',
         onb_field_color: '钱包卡片颜色',
-        onb_field_balance: '当前初始余额 (可选)',
+        onb_field_balance: '当前初始余额',
         onb_s3_heading: '常用分类与数据保护',
         onb_s3_desc: '选择常用支出分类以便快速记账。',
         onb_field_cats: '常用分类',
@@ -1504,6 +1530,8 @@ const TRANSLATIONS = {
         sidebar_planning_group: '未来财务规划',
         sb_cal_title: '财务日历',
         sb_cal_sub: '发薪日、账单与分期提醒',
+        sb_pc_title: '智能比价',
+        sb_pc_sub: '按升、公斤或单件比较单价',
         sb_ff_title: '财务自由计算器',
         sb_ff_sub: '测算距离财务自由的差距',
         sb_le_title: '人生大事规划',
@@ -1839,11 +1867,16 @@ const TRANSLATIONS = {
         onb_subtitle: 'اضبط محفظتك وتفضيلاتك في 3 خطوات سريعة',
         onb_s1_desc: 'تبقى جميع البيانات محلية 100% دون اتصال على جهازك.',
         onb_field_name: 'اسمك',
+        onb_field_income: 'الدخل أو المصروف الشهري التقديري',
+        onb_blueprint_title: '📊 خريطة التوزيع الشهري الذكية',
+        onb_alloc_needs: 'الأساسيات',
+        onb_alloc_wants: 'الرغبات',
+        onb_alloc_savings: 'الادخار',
         onb_field_lang: 'لغة التطبيق',
         onb_field_currency: 'العملة الأساسية',
         onb_field_wallet: 'اسم المحفظة الرئيسية',
         onb_field_color: 'لون بطاقة المحفظة',
-        onb_field_balance: 'الرصيد الافتتاحي (اختياري)',
+        onb_field_balance: 'الرصيد الافتتاحي',
         onb_s3_heading: 'الفئات اليومية وحماية البيانات',
         onb_s3_desc: 'اختر فئات المصروفات المفضلة للتسجيل السريع.',
         onb_field_cats: 'الفئات المفضلة',
@@ -1914,6 +1947,8 @@ const TRANSLATIONS = {
         sidebar_planning_group: 'التخطيط والمستقبل',
         sb_cal_title: 'التقويم المالي',
         sb_cal_sub: 'مواعيد الراتب والفواتير والأقساط',
+        sb_pc_title: 'مقارنة الأسعار',
+        sb_pc_sub: 'قارن السعر لكل لتر أو كجم أو وحدة',
         sb_ff_title: 'حاسبة الحرية المالية',
         sb_ff_sub: 'تقدير المسافة نحو الاستقلال المالي',
         sb_le_title: 'مخطط أحداث الحياة',
@@ -2247,13 +2282,18 @@ const TRANSLATIONS = {
         budget_suggest_added: 'Kategoriebudgets automatisch erstellt!',
         onb_title: 'Willkommen bei JagaSaku',
         onb_subtitle: 'Wallet & Einstellungen in 3 kurzen Schritten einrichten',
-        onb_s1_desc: 'Alle Daten bleiben 100% lokal & offline auf Ihrem Gerät.',
+        onb_s1_desc: 'Alle Daten bleiben lokal auf Ihrem Gerät gespeichert.',
         onb_field_name: 'Ihr Name',
+        onb_field_income: 'Geschätztes Monatseinkommen',
+        onb_blueprint_title: '📊 Intelligenter Monats-Verteilungsplan',
+        onb_alloc_needs: 'Bedarf',
+        onb_alloc_wants: 'Wünsche',
+        onb_alloc_savings: 'Sparen',
         onb_field_lang: 'App-Sprache',
         onb_field_currency: 'Hauptwährung',
         onb_field_wallet: 'Name der Haupt-Wallet',
         onb_field_color: 'Kartenfarbe',
-        onb_field_balance: 'Anfangssaldo (Optional)',
+        onb_field_balance: 'Anfangssaldo',
         onb_s3_heading: 'Tägliche Kategorien & Datenschutz',
         onb_s3_desc: 'Wählen Sie Favoriten für die schnelle Erfassung.',
         onb_field_cats: 'Favoritenkategorien',
@@ -2297,7 +2337,7 @@ const TRANSLATIONS = {
         eval_metric_mom_trend: 'vs. Vormonat',
         eval_metric_top_cat: 'Größter Posten',
         btn_journal_statement: 'Kassenjournal & Audit',
-        profile_privacy_note: '100% lokal & privat gespeichert',
+        profile_privacy_note: 'Lokal & privat gespeichert',
         journal_modal_title: 'Kassenjournal & Audit',
         journal_lbl_income: 'Einnahmen',
         journal_lbl_expense: 'Ausgaben',
@@ -2305,7 +2345,7 @@ const TRANSLATIONS = {
         journal_filter_all: 'Alle',
         journal_filter_expense: 'Ausgaben',
         journal_filter_income: 'Einnahmen',
-        journal_footer_note: 'JagaSaku Kassenjournal • 100% lokal & privat auf Ihrem Gerät gespeichert.',
+        journal_footer_note: 'JagaSaku Kassenjournal • Lokal & privat auf Ihrem Gerät gespeichert.',
         label_wallet: 'Konto',
         label_amount: 'Betrag',
         label_category: 'Kategorie',
@@ -2324,6 +2364,8 @@ const TRANSLATIONS = {
         sidebar_planning_group: 'Planung & Zukunft',
         sb_cal_title: 'Finanzkalender',
         sb_cal_sub: 'Gehalt, Rechnungen & Raten',
+        sb_pc_title: 'Preisvergleich',
+        sb_pc_sub: 'Preis pro Liter, kg oder Stück vergleichen',
         sb_ff_title: 'Freiheits-Rechner',
         sb_ff_sub: 'Simulation der finanziellen Freiheit',
         sb_le_title: 'Lebensereignis-Planer',
@@ -2493,17 +2535,17 @@ const TRANSLATIONS = {
         settings_contact_title: 'Kontakt',
         settings_contact_sub: 'Feedback, Fehlerberichte & Support-Kanäle',
         settings_share_title: 'Mit Freunden teilen',
-        settings_share_sub: 'Freunde zu 100 % Offline-Finanzkontrolle einladen',
+        settings_share_sub: 'Freunde zur persönlichen Finanzkontrolle einladen',
         settings_rate_title: 'App bewerten',
         settings_rate_sub: 'Bewerte deine Erfahrung mit JagaSaku',
         settings_legal_group: 'Informationen & Rechtliches',
         settings_about_title: 'Über die App',
         settings_about_sub: 'App-Version, Offline-Architektur & Entwicklerprofil',
         settings_privacy_title: 'Datenschutzrichtlinie',
-        settings_privacy_sub: '100 % lokaler Datenschutz direkt auf deinem Gerät',
+        settings_privacy_sub: 'Lokaler Datenschutz direkt auf deinem Gerät',
         settings_licenses_title: 'Lizenzen',
         settings_licenses_sub: 'MIT-Lizenz & Open-Source-Bibliothekshinweise',
-        settings_footer_offline: '100 % Offline-First • Daten sicher lokal gespeichert',
+        settings_footer_offline: 'Lokal-First • Daten sicher auf deinem Gerät gespeichert',
         dash_insights_title: 'Budget-Einblicke',
         dash_insights_btn: 'Budget'
     },
@@ -2657,13 +2699,18 @@ const TRANSLATIONS = {
         budget_suggest_added: 'budgets créés automatiquement !',
         onb_title: 'Bienvenue sur JagaSaku',
         onb_subtitle: 'Configurez votre portefeuille en 3 étapes rapides',
-        onb_s1_desc: 'Toutes vos données restent 100% locales et hors ligne.',
+        onb_s1_desc: 'Toutes vos données restent stockées localement sur votre appareil.',
         onb_field_name: 'Votre prénom',
+        onb_field_income: 'Revenu ou budget mensuel estimé',
+        onb_blueprint_title: '📊 Plan d’allocation mensuelle intelligent',
+        onb_alloc_needs: 'Besoins',
+        onb_alloc_wants: 'Envies',
+        onb_alloc_savings: 'Épargne',
         onb_field_lang: 'Langue',
         onb_field_currency: 'Devise principale',
         onb_field_wallet: 'Nom du portefeuille',
         onb_field_color: 'Couleur de la carte',
-        onb_field_balance: 'Solde initial (Optionnel)',
+        onb_field_balance: 'Solde initial',
         onb_s3_heading: 'Catégories & Protection',
         onb_s3_desc: 'Choisissez vos catégories favorites pour saisir plus vite.',
         onb_field_cats: 'Catégories favorites',
@@ -2678,7 +2725,7 @@ const TRANSLATIONS = {
         onb_pill_profile: 'Profil',
         onb_pill_wallet: 'Portefeuille',
         onb_pill_habits: 'Habitudes',
-        onb_badge_offline: '100% Hors-ligne',
+        onb_badge_offline: 'Données locales',
         onb_badge_ocr: 'Scan Reçus IA',
         onb_badge_journal: 'Journal de Caisse',
         onb_summary_title: 'Prêt à démarrer',
@@ -2707,7 +2754,7 @@ const TRANSLATIONS = {
         eval_metric_mom_trend: 'vs mois dernier',
         eval_metric_top_cat: 'Poste principal',
         btn_journal_statement: 'Journal de caisse',
-        profile_privacy_note: 'Enregistré 100% en local et privé',
+        profile_privacy_note: 'Enregistré en local et privé',
         journal_modal_title: 'Journal de caisse & Audit',
         journal_lbl_income: 'Total entrées',
         journal_lbl_expense: 'Total sorties',
@@ -2715,7 +2762,7 @@ const TRANSLATIONS = {
         journal_filter_all: 'Tout',
         journal_filter_expense: 'Sorties',
         journal_filter_income: 'Entrées',
-        journal_footer_note: 'Document Journal de caisse JagaSaku • Enregistré 100% en local sur votre appareil.',
+        journal_footer_note: 'Document Journal de caisse JagaSaku • Enregistré en local sur votre appareil.',
         label_wallet: 'Compte',
         label_amount: 'Montant',
         label_category: 'Catégorie',
@@ -2734,6 +2781,8 @@ const TRANSLATIONS = {
         sidebar_planning_group: 'Planification & Avenir',
         sb_cal_title: 'Calendrier Financier',
         sb_cal_sub: 'Salaires, factures et échéances',
+        sb_pc_title: 'Comparateur de prix',
+        sb_pc_sub: 'Comparer par litre, kg ou unité',
         sb_ff_title: 'Calculateur Liberté',
         sb_ff_sub: 'Simulation d’indépendance financière',
         sb_le_title: 'Planificateur d’Événements',
@@ -2903,17 +2952,17 @@ const TRANSLATIONS = {
         settings_contact_title: 'Nous contacter',
         settings_contact_sub: 'Suggestions, signalements et canaux de support',
         settings_share_title: 'Partager avec des amis',
-        settings_share_sub: 'Invitez vos proches à gérer leur budget 100 % hors ligne',
+        settings_share_sub: 'Invitez vos proches à gérer leur budget simplement',
         settings_rate_title: 'Noter l\'application',
         settings_rate_sub: 'Évaluez votre expérience avec JagaSaku',
         settings_legal_group: 'Informations & Mentions légales',
         settings_about_title: 'À propos',
         settings_about_sub: 'Version, architecture hors ligne et profil développeur',
         settings_privacy_title: 'Politique de confidentialité',
-        settings_privacy_sub: 'Confidentialité 100 % locale sur votre appareil',
+        settings_privacy_sub: 'Confidentialité locale sur votre appareil',
         settings_licenses_title: 'Licences',
         settings_licenses_sub: 'Licence MIT et attributions open-source',
-        settings_footer_offline: '100 % Hors-ligne • Données stockées en sécurité sur votre appareil',
+        settings_footer_offline: 'Stockage local • Données enregistrées sur votre appareil',
         dash_insights_title: 'Aperçus Budget',
         dash_insights_btn: 'Budgets'
     },
@@ -3067,13 +3116,18 @@ const TRANSLATIONS = {
         budget_suggest_added: 'presupuestos creados automáticamente!',
         onb_title: 'Bienvenido a JagaSaku',
         onb_subtitle: 'Configura tu billetera y preferencias en 3 pasos rápidos',
-        onb_s1_desc: 'Todos tus datos permanecen 100% locales y sin conexión.',
+        onb_s1_desc: 'Todos tus datos permanecen guardados localmente en tu dispositivo.',
         onb_field_name: 'Tu nombre',
+        onb_field_income: 'Ingreso o presupuesto mensual estimado',
+        onb_blueprint_title: '📊 Mapa inteligente de asignación mensual',
+        onb_alloc_needs: 'Básicos',
+        onb_alloc_wants: 'Deseos',
+        onb_alloc_savings: 'Ahorro',
         onb_field_lang: 'Idioma de la app',
         onb_field_currency: 'Moneda principal',
         onb_field_wallet: 'Nombre de la billetera',
         onb_field_color: 'Color de la tarjeta',
-        onb_field_balance: 'Saldo inicial (Opcional)',
+        onb_field_balance: 'Saldo inicial',
         onb_s3_heading: 'Categorías y Protección',
         onb_s3_desc: 'Elige tus categorías favoritas para registrar gastos al instante.',
         onb_field_cats: 'Categorías favoritas',
@@ -3088,7 +3142,7 @@ const TRANSLATIONS = {
         onb_pill_profile: 'Perfil',
         onb_pill_wallet: 'Cartera',
         onb_pill_habits: 'Hábitos',
-        onb_badge_offline: '100% Sin conexión',
+        onb_badge_offline: 'Datos locales',
         onb_badge_ocr: 'Escáner IA',
         onb_badge_journal: 'Libro Diario',
         onb_summary_title: 'Listo para empezar',
@@ -3117,7 +3171,7 @@ const TRANSLATIONS = {
         eval_metric_mom_trend: 'vs mes anterior',
         eval_metric_top_cat: 'Mayor categoría',
         btn_journal_statement: 'Libro de caja y movimientos',
-        profile_privacy_note: 'Guardado 100% local y privado',
+        profile_privacy_note: 'Guardado local y privado',
         journal_modal_title: 'Libro de caja y auditoría',
         journal_lbl_income: 'Total ingresos',
         journal_lbl_expense: 'Total gastos',
@@ -3125,7 +3179,7 @@ const TRANSLATIONS = {
         journal_filter_all: 'Todos',
         journal_filter_expense: 'Gastos',
         journal_filter_income: 'Ingresos',
-        journal_footer_note: 'Documento Libro de caja JagaSaku • Guardado 100% local y privado.',
+        journal_footer_note: 'Documento Libro de caja JagaSaku • Guardado localmente y privado.',
         label_wallet: 'Billetera',
         label_amount: 'Monto',
         label_category: 'Categoría',
@@ -3144,6 +3198,8 @@ const TRANSLATIONS = {
         sidebar_planning_group: 'Planificación y Futuro',
         sb_cal_title: 'Calendario Financiero',
         sb_cal_sub: 'Salarios, facturas y cuotas',
+        sb_pc_title: 'Comparar Precios',
+        sb_pc_sub: 'Compara por litro, kg o unidad',
         sb_ff_title: 'Calculadora Libertad',
         sb_ff_sub: 'Simulación de independencia financiera',
         sb_le_title: 'Planificador de Eventos',
@@ -3313,17 +3369,17 @@ const TRANSLATIONS = {
         settings_contact_title: 'Contáctanos',
         settings_contact_sub: 'Sugerencias, reportes y canales de soporte',
         settings_share_title: 'Compartir con amigos',
-        settings_share_sub: 'Invita a amigos a gestionar sus finanzas 100 % sin conexión',
+        settings_share_sub: 'Invita a amigos a gestionar sus finanzas personales',
         settings_rate_title: 'Calificar la app',
         settings_rate_sub: 'Evalúa tu experiencia con JagaSaku',
         settings_legal_group: 'Información y Legalidad',
         settings_about_title: 'Acerca de',
         settings_about_sub: 'Versión de la app, arquitectura sin conexión y desarrollador',
         settings_privacy_title: 'Política de Privacidad',
-        settings_privacy_sub: 'Privacidad 100 % local en tu dispositivo',
+        settings_privacy_sub: 'Privacidad local en tu dispositivo',
         settings_licenses_title: 'Licencias',
         settings_licenses_sub: 'Licencia MIT y atribuciones de código abierto',
-        settings_footer_offline: '100 % Sin Conexión • Tus datos seguros en tu dispositivo',
+        settings_footer_offline: 'Almacenamiento local • Tus datos seguros en tu dispositivo',
         dash_insights_title: 'Resumen de Presupuesto',
         dash_insights_btn: 'Presupuestos'
     }
@@ -3426,6 +3482,7 @@ let state = {
     wallets: parsedWallets.length > 0 ? parsedWallets : [{ ...DEFAULT_WALLET }],
     profile: safeParseStorage('cashflow_profile', { name: 'Pengguna', avatar: '', occupation: 'employee', paydayDate: 1, savingsTargetPct: 20 }, false),
     shoppingList: safeParseStorage('cashflow_shopping', [], true),
+    priceComparisons: safeParseStorage('cashflow_price_comparisons', [], true),
     debts: safeParseStorage('cashflow_debts', [], true),
     lifeEvents: safeParseStorage('cashflow_life_events', [], true),
     recurringRules: safeParseStorage('cashflow_recurring', [], true),
@@ -3769,6 +3826,7 @@ function normalizeAndMigrateState() {
             localStorage.setItem('cashflow_bills', JSON.stringify(state.bills));
             localStorage.setItem('cashflow_assets', JSON.stringify(state.assets));
             localStorage.setItem('cashflow_shopping', JSON.stringify(state.shoppingList));
+            localStorage.setItem('cashflow_price_comparisons', JSON.stringify(state.priceComparisons || []));
             localStorage.setItem('cashflow_debts', JSON.stringify(state.debts));
             localStorage.setItem('cashflow_life_events', JSON.stringify(state.lifeEvents));
             localStorage.setItem('cashflow_recurring', JSON.stringify(state.recurringRules));
@@ -3809,6 +3867,7 @@ const JagaSakuStorage = (function () {
         assets: 'cashflow_assets',
         challenges: 'cashflow_challenges',
         shoppingList: 'cashflow_shopping',
+        priceComparisons: 'cashflow_price_comparisons',
         profile: 'cashflow_profile',
         wallets: 'cashflow_wallets',
         debts: 'cashflow_debts',
@@ -4907,9 +4966,12 @@ const NativeBridge = {
                         if (event && event.url) handleDeepLinkUri(event.url);
                     });
                     CapApp.addListener('appStateChange', (stateInfo) => {
-                        if (stateInfo && stateInfo.isActive && window.AndroidFileBridge && typeof window.AndroidFileBridge.consumePendingLaunchAction === 'function') {
-                            const pendingUri = window.AndroidFileBridge.consumePendingLaunchAction();
-                            if (pendingUri) handleDeepLinkUri(pendingUri);
+                        if (stateInfo && stateInfo.isActive) {
+                            safeRun('onAppForegroundedOnResume', () => onAppForegrounded());
+                            if (window.AndroidFileBridge && typeof window.AndroidFileBridge.consumePendingLaunchAction === 'function') {
+                                const pendingUri = window.AndroidFileBridge.consumePendingLaunchAction();
+                                if (pendingUri) handleDeepLinkUri(pendingUri);
+                            }
                         }
                     });
                 }
@@ -5026,9 +5088,16 @@ const NativeBridge = {
                 return;
             }
 
-            // 1. Tutup modal yang sedang aktif
+            // 1. Tutup modal yang sedang aktif (kecuali onboarding wajib)
             const activeModal = document.querySelector('.modal.active');
             if (activeModal) {
+                if (activeModal.id === 'onboarding-modal' && typeof window.isOnboardingMandatoryActive === 'function' && window.isOnboardingMandatoryActive()) {
+                    if (typeof window.handleOnboardingBackPress === 'function') {
+                        window.handleOnboardingBackPress();
+                    }
+                    NativeHaptics.impactLight();
+                    return;
+                }
                 closeModal(activeModal.id);
                 NativeHaptics.impactLight();
                 return;
@@ -5164,6 +5233,7 @@ function resolveLaunchActionFromUri(rawUri) {
     if (candidate === 'add-expense' || candidate === 'expense') return 'add-expense';
     if (candidate === 'add-income' || candidate === 'income') return 'add-income';
     if (candidate === 'scan-struk' || candidate === 'scan-receipt' || candidate === 'scan') return 'scan-struk';
+    if (candidate === 'health-report' || candidate === 'health') return 'health-report';
     return null;
 }
 
@@ -5198,6 +5268,11 @@ function executeLaunchAction(action) {
         } else if (action === 'scan-struk') {
             if (typeof app !== 'undefined' && typeof app.switchTab === 'function') {
                 app.switchTab('scan-struk');
+                return true;
+            }
+        } else if (action === 'health-report') {
+            if (typeof app !== 'undefined' && typeof app.switchTab === 'function') {
+                app.switchTab('health-report');
                 return true;
             }
         }
@@ -5345,11 +5420,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 safeRun('processDueRecurringTransactionsAfterIDB', () => { if (typeof processDueRecurringTransactions === 'function') processDueRecurringTransactions(true); });
                 safeRun('renderBudgetsAfterIDB', () => { if (typeof renderBudgets === 'function') renderBudgets(); });
             }
+            safeRun('drainPendingWidgetTransactionsAfterIDB', () => drainPendingWidgetTransactions(false));
             if (typeof maybeRunDailyAutoBackup === 'function') {
                 safeRun('maybeRunDailyAutoBackup', () => maybeRunDailyAutoBackup());
             }
             safeRun('syncAndroidWidgetAfterIDB', () => syncAndroidWidget(true));
-        }).catch(() => { });
+        }).catch(() => {
+            safeRun('drainPendingWidgetTransactionsFallback', () => drainPendingWidgetTransactions(false));
+            safeRun('syncAndroidWidgetFallback', () => syncAndroidWidget(true));
+        });
+    } else {
+        safeRun('drainPendingWidgetTransactionsImmediate', () => drainPendingWidgetTransactions(false));
+        safeRun('syncAndroidWidgetImmediate', () => syncAndroidWidget(true));
     }
 
     safeRun('updateFormCurrencyLabels', () => updateFormCurrencyLabels());
@@ -5653,6 +5735,7 @@ const app = {
         else if (tabId === 'debts') renderDebts();
         else if (tabId === 'budgets' && typeof renderBudgets === 'function') renderBudgets();
         else if (tabId === 'expense-calculator' && typeof renderExpenseCalculator === 'function') renderExpenseCalculator();
+        else if (tabId === 'price-compare' && typeof renderPriceCompareView === 'function') renderPriceCompareView();
         else if (tabId === 'calendar' && typeof renderCalendarView === 'function') renderCalendarView();
         else if (tabId === 'financial-freedom' && typeof renderFinancialFreedom === 'function') renderFinancialFreedom();
         else if (tabId === 'life-events' && typeof renderLifeEvents === 'function') renderLifeEvents();
@@ -5862,6 +5945,7 @@ function commitStorageToDisk() {
         cashflow_assets: JSON.stringify(state.assets),
         cashflow_challenges: JSON.stringify(state.challenges),
         cashflow_shopping: JSON.stringify(state.shoppingList),
+        cashflow_price_comparisons: JSON.stringify(state.priceComparisons || []),
         cashflow_profile: JSON.stringify(state.profile),
         cashflow_wallets: JSON.stringify(state.wallets),
         cashflow_debts: JSON.stringify(state.debts || []),
@@ -5916,7 +6000,11 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
 }
 if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') commitStorageToDisk();
+        if (document.visibilityState === 'hidden') {
+            commitStorageToDisk();
+        } else if (document.visibilityState === 'visible') {
+            onAppForegrounded();
+        }
     }, { passive: true });
 }
 
@@ -5992,6 +6080,7 @@ const tabDirtyFlags = {
     wallets: false,
     debts: false,
     'expense-calculator': false,
+    'price-compare': false,
     calendar: false,
     'financial-freedom': false,
     'life-events': false
@@ -6009,12 +6098,23 @@ let deferredChartsTimer = null;
 
 function computeWalletBalancesMap() {
     const map = {};
-    if (Array.isArray(state.wallets)) {
-        state.wallets.forEach(w => { map[w.id] = { income: 0, expense: 0, balance: 0 }; });
+    let fallbackWalletId = null;
+    if (Array.isArray(state.wallets) && state.wallets.length > 0) {
+        state.wallets.forEach(w => {
+            if (w && w.id) {
+                map[w.id] = { income: 0, expense: 0, balance: 0 };
+                if (w.isDefault && !fallbackWalletId) fallbackWalletId = w.id;
+            }
+        });
+        if (!fallbackWalletId && state.wallets[0] && state.wallets[0].id) {
+            fallbackWalletId = state.wallets[0].id;
+        }
     }
     if (Array.isArray(state.transactions)) {
         state.transactions.forEach(tx => {
-            const wid = tx.walletId;
+            if (!tx) return;
+            const rawWid = tx.walletId;
+            const wid = (rawWid && map[rawWid]) ? rawWid : fallbackWalletId;
             if (!wid) return;
             if (!map[wid]) map[wid] = { income: 0, expense: 0, balance: 0 };
             const amt = Number(tx.amount) || 0;
@@ -6080,6 +6180,55 @@ function buildWidgetSnapshotData() {
         ? formatRaw(remainingBudget)
         : (lang === 'en' ? 'Not set' : 'Belum diatur');
 
+    const healthSnap = (typeof computeFinancialHealthSnapshot === 'function')
+        ? computeFinancialHealthSnapshot('smart')
+        : null;
+    const healthHasData = Boolean(healthSnap && healthSnap.hasData);
+    const healthScore = healthHasData ? Math.round(Number(healthSnap.score) || 0) : 0;
+    const healthTone = !healthHasData
+        ? 'empty'
+        : (healthScore >= 80 ? 'prime' : (healthScore >= 60 ? 'healthy' : (healthScore >= 40 ? 'fair' : (healthScore >= 15 ? 'caution' : 'critical'))));
+    const healthLabelMap = lang === 'en'
+        ? { empty: 'No data', prime: 'Prime', healthy: 'Healthy', fair: 'Fair', caution: 'Caution', critical: 'Critical' }
+        : { empty: 'Belum ada', prime: 'Prima', healthy: 'Sehat', fair: 'Cukup', caution: 'Waspada', critical: 'Kritis' };
+    const healthLabel = healthLabelMap[healthTone] || healthLabelMap.empty;
+
+    const wallets = (Array.isArray(state.wallets) ? state.wallets : [])
+        .filter(w => w && w.id)
+        .slice(0, 8)
+        .map(w => ({
+            id: String(w.id),
+            name: String(w.name || 'Dompet').slice(0, 32),
+            isDefault: !!w.isDefault
+        }));
+
+    const expenseCategories = (Array.isArray(state?.settings?.chips?.expense) ? state.settings.chips.expense : [])
+        .map(c => String(c || '').trim())
+        .filter(Boolean)
+        .slice(0, 12);
+
+    const incomeCategories = (Array.isArray(state?.settings?.chips?.income) ? state.settings.chips.income : [])
+        .map(c => String(c || '').trim())
+        .filter(Boolean)
+        .slice(0, 12);
+
+    const budgetCategories = budgets
+        .map(b => String(b?.category || '').trim().toLowerCase())
+        .filter(Boolean);
+
+    const habits = (Array.isArray(state.recurringRules) ? state.recurringRules : [])
+        .filter(r => r && r.active !== false && Number(r.amount) > 0)
+        .slice(0, 10)
+        .map(r => ({
+            id: String(r.id || ''),
+            title: String(r.title || r.category || 'Kebiasaan').slice(0, 40),
+            category: String(r.category || r.title || 'Kebiasaan').slice(0, 32),
+            type: r.type === 'income' ? 'income' : 'expense',
+            amount: Math.max(0, Number(r.amount) || 0),
+            note: String(r.note || '').slice(0, 80),
+            walletId: String(r.walletId || '')
+        }));
+
     return {
         monthKey,
         totalBalance,
@@ -6092,19 +6241,95 @@ function buildWidgetSnapshotData() {
         remainingBudgetText,
         budgetStatus,
         budgetPct,
+        healthHasData,
+        healthScore,
+        healthTone,
+        healthLabel,
         currencyCode: curr.code || 'IDR',
         currencySymbol: curr.symbol || 'Rp',
         currencyLocale: curr.locale || 'id-ID',
         fractionDigits: Number.isFinite(curr.fractionDigits) ? curr.fractionDigits : 0,
         language: lang,
+        wallets,
+        expenseCategories,
+        incomeCategories,
+        budgetCategories,
+        habits,
         updatedAt: Date.now()
     };
+}
+
+function drainPendingWidgetTransactions(notifyUser = false) {
+    try {
+        if (typeof window === 'undefined' || !window.AndroidFileBridge || typeof window.AndroidFileBridge.consumePendingWidgetTransactions !== 'function') {
+            return { mergedCount: 0 };
+        }
+        const raw = window.AndroidFileBridge.consumePendingWidgetTransactions();
+        if (!raw || raw === '[]') return { mergedCount: 0 };
+        const items = JSON.parse(raw);
+        if (!Array.isArray(items) || items.length === 0) return { mergedCount: 0 };
+
+        if (!Array.isArray(state.transactions)) state.transactions = [];
+        const existingIds = new Set(state.transactions.map(tx => String(tx?.id || '')));
+        const defaultWalletId = (typeof getDefaultWalletId === 'function' ? getDefaultWalletId() : '')
+            || (Array.isArray(state.wallets) && state.wallets.length > 0 ? state.wallets[0].id : 'w_default');
+        const validWalletIds = new Set((Array.isArray(state.wallets) ? state.wallets : []).map(w => String(w?.id || '')));
+
+        let mergedCount = 0;
+        const now = new Date();
+        const fallbackDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+        items.forEach((item, idx) => {
+            if (!item || typeof item !== 'object') return;
+            const amount = Number(item.amount);
+            if (!Number.isFinite(amount) || amount <= 0) return;
+
+            const txId = String(item.id || `wtx_${Date.now()}_${idx}`);
+            if (existingIds.has(txId)) return;
+
+            const type = item.type === 'income' ? 'income' : 'expense';
+            const category = String(item.category || (type === 'income' ? 'Lainnya' : 'Makan & Minum')).trim() || 'Lainnya';
+            const dateStr = (typeof item.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) ? item.date : fallbackDate;
+            const note = String(item.note || '').trim().slice(0, 140);
+            const rawWalletId = String(item.walletId || '').trim();
+            const walletId = (rawWalletId && validWalletIds.has(rawWalletId)) ? rawWalletId : defaultWalletId;
+
+            state.transactions.push({
+                id: txId,
+                type,
+                amount,
+                category,
+                date: dateStr,
+                note,
+                walletId,
+                source: String(item.source || 'widget_quick'),
+                createdAt: Number(item.createdAt) || Date.now()
+            });
+            existingIds.add(txId);
+            mergedCount++;
+        });
+
+        if (mergedCount > 0) {
+            if (typeof saveData === 'function') {
+                saveData(null, 'success', true);
+            }
+            if (notifyUser && typeof showToast === 'function') {
+                showToast(`${mergedCount} transaksi dari widget tersinkronkan`, 'success');
+            }
+        }
+        return { mergedCount };
+    } catch (e) {
+        console.warn('drainPendingWidgetTransactions error:', e);
+        return { mergedCount: 0 };
+    }
 }
 
 function syncAndroidWidget(force = false) {
     try {
         const snap = buildWidgetSnapshotData();
-        const sig = `${snap.monthKey}|${snap.totalBalance}|${snap.totalBudgetLimit}|${snap.totalBudgetSpent}|${snap.currencyCode}|${snap.language}`;
+        const habitsSig = snap.habits.map(h => `${h.id}:${h.amount}:${h.title}`).join(',');
+        const walletsSig = snap.wallets.map(w => `${w.id}:${w.name}:${w.isDefault ? 1 : 0}`).join(',');
+        const sig = `${snap.monthKey}|${snap.totalBalance}|${snap.totalBudgetLimit}|${snap.totalBudgetSpent}|${snap.healthHasData ? 1 : 0}:${snap.healthScore}:${snap.healthLabel}|${snap.currencyCode}|${snap.language}|${walletsSig}|${habitsSig}|${snap.expenseCategories.length}:${snap.incomeCategories.length}`;
         if (!force && sig === _lastWidgetSyncSignature) return false;
         _lastWidgetSyncSignature = sig;
         if (typeof window !== 'undefined' && window.AndroidFileBridge && typeof window.AndroidFileBridge.syncWidgetSnapshot === 'function') {
@@ -6116,12 +6341,20 @@ function syncAndroidWidget(force = false) {
     return false;
 }
 
+function onAppForegrounded() {
+    const res = drainPendingWidgetTransactions(true);
+    syncAndroidWidget(true);
+    return res;
+}
+
 window.JagaSakuDeepLink = {
     resolveLaunchActionFromUri,
     handleDeepLinkUri,
     executeLaunchAction,
     syncAndroidWidget,
-    buildWidgetSnapshotData
+    buildWidgetSnapshotData,
+    drainPendingWidgetTransactions,
+    onAppForegrounded
 };
 
 function renderAll(opts = {}) {
@@ -6154,6 +6387,8 @@ function renderAll(opts = {}) {
         renderBudgets();
     } else if (active === 'expense-calculator' && typeof renderExpenseCalculator === 'function') {
         renderExpenseCalculator();
+    } else if (active === 'price-compare' && typeof renderPriceCompareView === 'function') {
+        renderPriceCompareView();
     } else if (active === 'calendar' && typeof renderCalendarView === 'function') {
         renderCalendarView();
     } else if (active === 'financial-freedom' && typeof renderFinancialFreedom === 'function') {
@@ -8030,6 +8265,87 @@ function getLocalIsoDateString(dateObj = new Date()) {
     return `${y}-${m}-${d}`;
 }
 
+let shoppingActiveFilter = 'all';
+let shoppingActiveSort = 'priority';
+
+function normalizeShoppingPriority(p) {
+    const val = String(p || 'medium').toLowerCase();
+    if (val === 'high' || val === 'urgent' || val === 'mendesak') return 'high';
+    if (val === 'low' || val === 'optional' || val === 'opsional') return 'low';
+    return 'medium';
+}
+window.normalizeShoppingPriority = normalizeShoppingPriority;
+
+function normalizeShoppingStatus(item) {
+    if (!item) return 'planned';
+    const st = String(item.status || '').toLowerCase();
+    if (st === 'purchased' || item.isPurchased) return 'purchased';
+    if (st === 'postponed' || st === 'ditunda') return 'postponed';
+    return 'planned';
+}
+window.normalizeShoppingStatus = normalizeShoppingStatus;
+
+function getShoppingPriorityMeta(p) {
+    const key = normalizeShoppingPriority(p);
+    if (key === 'high') return { key: 'high', label: 'Mendesak', rank: 0, cls: 'is-high', icon: 'priority_high' };
+    if (key === 'low') return { key: 'low', label: 'Opsional', rank: 2, cls: 'is-low', icon: 'low_priority' };
+    return { key: 'medium', label: 'Penting', rank: 1, cls: 'is-medium', icon: 'flag' };
+}
+window.getShoppingPriorityMeta = getShoppingPriorityMeta;
+
+function getShoppingStatusMeta(st) {
+    const key = (st === 'purchased' || st === 'postponed') ? st : 'planned';
+    if (key === 'purchased') return { key: 'purchased', label: 'Sudah Dibeli', cls: 'is-purchased', icon: 'check_circle' };
+    if (key === 'postponed') return { key: 'postponed', label: 'Ditunda', cls: 'is-postponed', icon: 'schedule' };
+    return { key: 'planned', label: 'Rencana', cls: 'is-planned', icon: 'shopping_bag' };
+}
+window.getShoppingStatusMeta = getShoppingStatusMeta;
+
+function getShoppingBestPriceSummary(item) {
+    const rawOpts = Array.isArray(item && item.priceOptions) ? item.priceOptions : [];
+    const valid = rawOpts
+        .map(o => ({
+            id: o.id || '',
+            store: String(o.store || '').trim(),
+            label: String(o.label || '').trim(),
+            price: Number(o.price) || 0
+        }))
+        .filter(o => o.price > 0 && (o.store || o.label));
+    if (valid.length === 0) {
+        return { count: 0, cheapest: null, priciest: null, savings: 0, optionsSorted: [] };
+    }
+    const sorted = [...valid].sort((a, b) => a.price - b.price);
+    const cheapest = sorted[0];
+    const priciest = sorted[sorted.length - 1];
+    const savings = sorted.length >= 2 ? Math.max(0, priciest.price - cheapest.price) : 0;
+    return { count: sorted.length, cheapest, priciest, savings, optionsSorted: sorted };
+}
+window.getShoppingBestPriceSummary = getShoppingBestPriceSummary;
+
+function getShoppingEffectivePrice(item) {
+    const st = normalizeShoppingStatus(item);
+    if (st === 'purchased' && Number(item && item.actualPrice) > 0) {
+        return Number(item.actualPrice);
+    }
+    return Number(item && item.estimatedPrice) || 0;
+}
+window.getShoppingEffectivePrice = getShoppingEffectivePrice;
+
+window.setShoppingFilter = function (filterKey) {
+    shoppingActiveFilter = filterKey || 'all';
+    if (typeof document !== 'undefined') {
+        document.querySelectorAll('#shopping-filter-bar .shopping-filter-chip').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-sfilter') === shoppingActiveFilter);
+        });
+    }
+    renderShoppingList();
+};
+
+window.setShoppingSort = function (sortKey) {
+    shoppingActiveSort = sortKey || 'priority';
+    renderShoppingList();
+};
+
 function getShoppingDueStatus(item) {
     if (!item || !item.buyDate) {
         return { kind: 'none', daysDiff: 9999, badgeText: 'Belum dijadwalkan', pillClass: 'is-muted' };
@@ -8041,9 +8357,13 @@ function getShoppingDueStatus(item) {
 
     const diffDays = Math.round((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
     const formattedDate = target.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+    const st = normalizeShoppingStatus(item);
 
-    if (item.isPurchased) {
+    if (st === 'purchased') {
         return { kind: 'done', daysDiff: diffDays, badgeText: `Dibeli · ${formattedDate}`, pillClass: 'is-done' };
+    }
+    if (st === 'postponed') {
+        return { kind: 'postponed', daysDiff: diffDays, badgeText: `Ditunda · ${formattedDate}`, pillClass: 'is-muted' };
     }
     if (diffDays < 0) {
         return { kind: 'overdue', daysDiff: diffDays, badgeText: `Lewat ${Math.abs(diffDays)} hari (${formattedDate})`, pillClass: 'is-overdue' };
@@ -8064,7 +8384,8 @@ function buildShoppingReminderNotificationsPayload(items) {
     const todayStr = getLocalIsoDateString(now);
 
     (items || []).forEach((item, idx) => {
-        if (!item || item.isPurchased || !item.reminderEnabled || !item.buyDate) return;
+        const st = normalizeShoppingStatus(item);
+        if (!item || st !== 'planned' || !item.reminderEnabled || !item.buyDate) return;
         const timeStr = item.reminderTime && /^\d{1,2}:\d{2}$/.test(item.reminderTime) ? item.reminderTime : '08:00';
         const [hh, mm] = timeStr.split(':').map(n => parseInt(n, 10));
         const d = parseLocalDate(item.buyDate);
@@ -8166,58 +8487,166 @@ function renderShoppingList() {
     const elCount = document.getElementById('shopping-count-label');
     const dueBanner = document.getElementById('shopping-due-banner');
     const dueBannerText = document.getElementById('shopping-due-banner-text');
+    const kpiUrgent = document.getElementById('shopping-kpi-urgent');
+    const kpiPurchased = document.getElementById('shopping-kpi-purchased');
+    const kpiSavings = document.getElementById('shopping-kpi-savings');
+    const visibleCountEl = document.getElementById('shopping-visible-count');
+    const checkoutLblEl = document.getElementById('shopping-checkout-label');
     if (!list) return;
 
-    let totalEstimasi = 0;
+    let totalEstimasiAktif = 0;
+    let totalPurchased = 0;
+    let purchasedCount = 0;
     let unpurchasedCount = 0;
-    let urgentCount = 0;
+    let urgentDueCount = 0;
+    let urgentPriorityCount = 0;
+    let totalSavings = 0;
 
-    state.shoppingList.forEach(s => {
-        totalEstimasi += Number(s.estimatedPrice) || 0;
-        if (!s.isPurchased) {
+    (state.shoppingList || []).forEach(s => {
+        const st = normalizeShoppingStatus(s);
+        const prio = normalizeShoppingPriority(s.priority);
+        const effPrice = getShoppingEffectivePrice(s);
+        const cmp = getShoppingBestPriceSummary(s);
+        if (st !== 'purchased') {
+            totalEstimasiAktif += effPrice;
             unpurchasedCount++;
-            const due = getShoppingDueStatus(s);
-            if (due.kind === 'today' || due.kind === 'overdue') urgentCount++;
+            if (prio === 'high') urgentPriorityCount++;
+            totalSavings += cmp.savings;
+            if (st === 'planned') {
+                const due = getShoppingDueStatus(s);
+                if (due.kind === 'today' || due.kind === 'overdue') urgentDueCount++;
+            }
+        } else {
+            purchasedCount++;
+            totalPurchased += effPrice;
         }
     });
 
-    if (elTotal) elTotal.textContent = formatCurrency(totalEstimasi);
+    if (elTotal) elTotal.textContent = formatCurrency(totalEstimasiAktif);
     if (elCount) elCount.textContent = `${unpurchasedCount} belum dibeli · Total ${state.shoppingList.length} item`;
+    if (kpiUrgent) kpiUrgent.textContent = String(urgentPriorityCount);
+    if (kpiPurchased) kpiPurchased.textContent = formatCurrency(totalPurchased);
+    if (kpiSavings) kpiSavings.textContent = formatCurrency(totalSavings);
+    if (checkoutLblEl) {
+        checkoutLblEl.textContent = purchasedCount > 0
+            ? `Catat Pengeluaran (${purchasedCount} item · ${formatCurrency(totalPurchased)})`
+            : 'Catat sebagai Pengeluaran';
+    }
 
     if (dueBanner && dueBannerText) {
-        if (urgentCount > 0) {
+        if (urgentDueCount > 0) {
             dueBanner.style.display = 'flex';
-            dueBannerText.textContent = `Ada ${urgentCount} barang yang jadwal belinya hari ini atau sudah lewat!`;
+            dueBannerText.textContent = `Ada ${urgentDueCount} barang yang jadwal belinya hari ini atau sudah lewat!`;
         } else {
             dueBanner.style.display = 'none';
         }
     }
 
-    if (state.shoppingList.length === 0) {
+    if ((state.shoppingList || []).length === 0) {
+        if (visibleCountEl) visibleCountEl.textContent = '0 item ditampilkan';
         list.innerHTML = emptyState('shopping_cart', 'Daftar belanja kosong');
         return;
     }
 
-    const sortedItems = [...state.shoppingList].sort((a, b) => {
-        if (!!a.isPurchased !== !!b.isPurchased) return a.isPurchased ? 1 : -1;
-        const da = getShoppingDueStatus(a).daysDiff;
-        const db = getShoppingDueStatus(b).daysDiff;
-        return da - db;
+    const filtered = (state.shoppingList || []).filter(s => {
+        const st = normalizeShoppingStatus(s);
+        const prio = normalizeShoppingPriority(s.priority);
+        if (shoppingActiveFilter === 'all') return true;
+        if (shoppingActiveFilter === 'purchased') return st === 'purchased';
+        if (shoppingActiveFilter === 'postponed') return st === 'postponed';
+        return st !== 'purchased' && prio === shoppingActiveFilter;
     });
+
+    const sortedItems = [...filtered].sort((a, b) => {
+        const stA = normalizeShoppingStatus(a);
+        const stB = normalizeShoppingStatus(b);
+        const statusRank = (st) => (st === 'planned' ? 0 : (st === 'postponed' ? 1 : 2));
+        if (shoppingActiveFilter !== 'purchased' && statusRank(stA) !== statusRank(stB)) {
+            return statusRank(stA) - statusRank(stB);
+        }
+        if (shoppingActiveSort === 'date') {
+            return getShoppingDueStatus(a).daysDiff - getShoppingDueStatus(b).daysDiff;
+        }
+        if (shoppingActiveSort === 'price_desc') {
+            return getShoppingEffectivePrice(b) - getShoppingEffectivePrice(a);
+        }
+        if (shoppingActiveSort === 'price_asc') {
+            return getShoppingEffectivePrice(a) - getShoppingEffectivePrice(b);
+        }
+        const pa = getShoppingPriorityMeta(a.priority).rank;
+        const pb = getShoppingPriorityMeta(b.priority).rank;
+        if (pa !== pb) return pa - pb;
+        return getShoppingDueStatus(a).daysDiff - getShoppingDueStatus(b).daysDiff;
+    });
+
+    if (visibleCountEl) visibleCountEl.textContent = `${sortedItems.length} item ditampilkan`;
+
+    if (sortedItems.length === 0) {
+        list.innerHTML = emptyState('filter_list_off', 'Tidak ada item di filter ini');
+        return;
+    }
 
     list.innerHTML = sortedItems.map(s => {
         const due = getShoppingDueStatus(s);
-        const remTimeBadge = s.reminderEnabled && s.buyDate && !s.isPurchased
+        const st = normalizeShoppingStatus(s);
+        const prioMeta = getShoppingPriorityMeta(s.priority);
+        const statusMeta = getShoppingStatusMeta(st);
+        const effPrice = getShoppingEffectivePrice(s);
+        const cmp = getShoppingBestPriceSummary(s);
+        const isPurchased = st === 'purchased';
+        const remTimeBadge = s.reminderEnabled && s.buyDate && st === 'planned'
             ? `<span class="shopping-rem-time"><span class="material-symbols-outlined">alarm</span>${escapeHTML(s.reminderTime || '08:00')}</span>`
             : '';
 
+        const priceDiffNote = isPurchased && Number(s.actualPrice) > 0 && Number(s.actualPrice) !== Number(s.estimatedPrice)
+            ? `<span class="shopping-price-est-strike">${formatCurrency(s.estimatedPrice)}</span>`
+            : '';
+
+        let cmpBlockHtml = '';
+        if (cmp.count > 0) {
+            const optsHtml = cmp.optionsSorted.slice(0, 3).map((opt, idx) => {
+                const isBest = idx === 0 && cmp.count >= 2;
+                const nameTxt = [opt.store, opt.label].filter(Boolean).join(' · ') || `Opsi ${idx + 1}`;
+                return `
+                    <div class="shopping-cmp-row ${isBest ? 'is-best' : ''}">
+                        <span class="shopping-cmp-store">${isBest ? '✓ ' : ''}${escapeHTML(nameTxt)}</span>
+                        <strong class="shopping-cmp-price tabular-nums">${formatCurrency(opt.price)}</strong>
+                    </div>
+                `;
+            }).join('');
+            const canApplyBest = cmp.cheapest && Math.round(cmp.cheapest.price) !== Math.round(Number(s.estimatedPrice) || 0) && !isPurchased;
+            cmpBlockHtml = `
+                <div class="shopping-cmp-inline">
+                    <div class="shopping-cmp-inline-head">
+                        <span>Perbandingan Harga (${cmp.count} opsi)</span>
+                        ${cmp.savings > 0 ? `<span class="shopping-cmp-save-tag">Hemat ${formatCurrency(cmp.savings)}</span>` : ''}
+                    </div>
+                    ${optsHtml}
+                    <div class="shopping-cmp-actions">
+                        ${canApplyBest ? `<button type="button" class="shopping-inline-btn is-emerald" onclick="applyCheapestShoppingPrice('${escapeJsAttrArg(s.id)}')">Pakai Termurah</button>` : ''}
+                        <button type="button" class="shopping-inline-btn" onclick="sendShoppingItemToPriceCompare('${escapeJsAttrArg(s.id)}')">Bandingkan Ukuran</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        const prioStripeCls = isPurchased ? '' : `prio-${prioMeta.key}`;
+        const dueCls = due.kind === 'overdue' && st === 'planned' ? 'is-overdue' : (due.kind === 'today' && st === 'planned' ? 'is-today' : '');
+
         return `
-            <div class="shopping-item glass-card ${s.isPurchased ? 'purchased' : ''} ${due.kind === 'overdue' && !s.isPurchased ? 'is-overdue' : (due.kind === 'today' && !s.isPurchased ? 'is-today' : '')}">
-                <div style="display:flex; align-items:flex-start; gap:12px; flex:1; min-width:0;">
-                    <input type="checkbox" class="shopping-checkbox" style="margin-top:2px;" ${s.isPurchased ? 'checked' : ''} onchange="toggleShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Tandai ${escapeHTML(s.name)}">
-                    <div style="min-width:0; flex:1;">
-                        <h4 style="margin:0; font-size:0.96rem; font-weight:700; color:var(--text-primary); text-decoration:${s.isPurchased ? 'line-through' : 'none'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(s.name)}</h4>
-                        <div style="margin:3px 0 6px; font-size:0.84rem; font-weight:700; color:var(--success-color); font-variant-numeric:tabular-nums;">${formatCurrency(s.estimatedPrice)}${s.notes ? ` <span style="font-weight:500; color:var(--text-secondary);">· ${escapeHTML(s.notes)}</span>` : ''}</div>
+            <div class="shopping-item shopping-card-pro glass-card ${isPurchased ? 'purchased' : ''} ${prioStripeCls} ${dueCls}">
+                <div class="shopping-card-top">
+                    <input type="checkbox" class="shopping-checkbox" style="margin-top:2px;" ${isPurchased ? 'checked' : ''} onchange="toggleShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Tandai ${escapeHTML(s.name)}">
+                    <div class="shopping-card-main">
+                        <div class="shopping-card-title-row">
+                            <h4 class="shopping-card-title" style="text-decoration:${isPurchased ? 'line-through' : 'none'};">${escapeHTML(s.name)}</h4>
+                            <span class="shopping-prio-badge ${prioMeta.cls}">${escapeHTML(prioMeta.label)}</span>
+                        </div>
+                        <div class="shopping-card-price-row">
+                            <strong class="shopping-card-price tabular-nums">${formatCurrency(effPrice)}</strong>
+                            ${priceDiffNote}
+                            ${s.notes ? `<span class="shopping-card-note">· ${escapeHTML(s.notes)}</span>` : ''}
+                        </div>
                         <div class="shopping-due-meta">
                             <span class="shopping-due-pill ${due.pillClass}">
                                 <span class="material-symbols-outlined">event</span>
@@ -8226,15 +8655,22 @@ function renderShoppingList() {
                             ${remTimeBadge}
                         </div>
                     </div>
+                    <div class="shopping-card-tools">
+                        <button type="button" class="tx-edit-btn" onclick="editShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Edit item">
+                            <span class="material-symbols-outlined">edit</span>
+                        </button>
+                        <button type="button" class="tx-delete-btn" onclick="deleteShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Hapus item">
+                            <span class="material-symbols-outlined">delete</span>
+                        </button>
+                    </div>
                 </div>
-                <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
-                    <button class="tx-edit-btn" onclick="editShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Edit item">
-                        <span class="material-symbols-outlined">edit</span>
-                    </button>
-                    <button class="tx-delete-btn" onclick="deleteShoppingItem('${escapeJsAttrArg(s.id)}')" aria-label="Hapus item">
-                        <span class="material-symbols-outlined">delete</span>
-                    </button>
+                <div class="shopping-status-row">
+                    <span class="shopping-status-lbl">Status:</span>
+                    <button type="button" class="shopping-status-chip is-planned ${st === 'planned' ? 'active' : ''}" onclick="setShoppingItemStatus('${escapeJsAttrArg(s.id)}','planned')">Rencana</button>
+                    <button type="button" class="shopping-status-chip is-postponed ${st === 'postponed' ? 'active' : ''}" onclick="setShoppingItemStatus('${escapeJsAttrArg(s.id)}','postponed')">Ditunda</button>
+                    <button type="button" class="shopping-status-chip is-purchased ${st === 'purchased' ? 'active' : ''}" onclick="setShoppingItemStatus('${escapeJsAttrArg(s.id)}','purchased')">Dibeli</button>
                 </div>
+                ${cmpBlockHtml}
             </div>
         `;
     }).join('');
@@ -8270,6 +8706,137 @@ window.toggleShoppingReminderSwitch = function () {
     if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
 };
 
+let shoppingDraftPriceOptions = [];
+
+window.setShoppingFormPriority = function (prio) {
+    const val = normalizeShoppingPriority(prio);
+    const inp = document.getElementById('shopping-priority-input');
+    if (inp) inp.value = val;
+    document.querySelectorAll('#shopping-priority-group .shopping-seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-priority') === val);
+    });
+};
+
+window.setShoppingFormStatus = function (st) {
+    const val = (st === 'purchased' || st === 'postponed') ? st : 'planned';
+    const inp = document.getElementById('shopping-status-input');
+    if (inp) inp.value = val;
+    document.querySelectorAll('#shopping-status-group .shopping-seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-status') === val);
+    });
+};
+
+function renderShoppingPriceOptionRows() {
+    const container = document.getElementById('shopping-price-options-container');
+    const summaryEl = document.getElementById('shopping-price-cmp-summary');
+    if (!container) return;
+
+    if (shoppingDraftPriceOptions.length === 0) {
+        container.innerHTML = `<div class="shopping-price-opt-empty">Belum ada perbandingan harga. Tekan "+ Opsi" untuk mencatat harga dari toko lain.</div>`;
+        if (summaryEl) summaryEl.style.display = 'none';
+        return;
+    }
+
+    const validPrices = shoppingDraftPriceOptions.map(o => Number(o.price) || 0).filter(p => p > 0);
+    const minPrice = validPrices.length > 0 ? Math.min(...validPrices) : 0;
+    const maxPrice = validPrices.length > 0 ? Math.max(...validPrices) : 0;
+
+    container.innerHTML = shoppingDraftPriceOptions.map((opt, idx) => {
+        const pVal = Number(opt.price) || 0;
+        const isBest = validPrices.length >= 2 && pVal > 0 && pVal === minPrice;
+        return `
+            <div class="shopping-price-opt-row ${isBest ? 'is-best' : ''}">
+                <input type="text" class="shopping-opt-store" placeholder="Toko / Varian" value="${escapeHTML(opt.store || '')}" oninput="updateShoppingPriceOptionField(${idx}, 'store', this.value)">
+                <input type="tel" class="shopping-opt-price" inputmode="numeric" placeholder="Harga" value="${pVal > 0 ? formatNumberWithDots(pVal) : ''}" oninput="formatInputCurrency(this); updateShoppingPriceOptionField(${idx}, 'price', this.value);">
+                <button type="button" class="shopping-opt-use" onclick="useShoppingPriceOption(${idx})" title="Pakai sebagai estimasi">Pakai</button>
+                <button type="button" class="shopping-opt-del" onclick="removeShoppingPriceOptionRow(${idx})" aria-label="Hapus opsi harga">×</button>
+            </div>
+        `;
+    }).join('');
+
+    if (summaryEl) {
+        if (validPrices.length >= 2 && maxPrice > minPrice) {
+            summaryEl.style.display = 'block';
+            summaryEl.textContent = `Opsi termurah: ${formatCurrency(minPrice)} · Hemat ${formatCurrency(maxPrice - minPrice)} dibanding harga tertinggi.`;
+        } else {
+            summaryEl.style.display = 'none';
+        }
+    }
+}
+
+window.addShoppingPriceOptionRow = function (preset = null) {
+    shoppingDraftPriceOptions.push({
+        id: 'po_' + Date.now() + '_' + shoppingDraftPriceOptions.length,
+        store: preset && preset.store ? preset.store : '',
+        label: preset && preset.label ? preset.label : '',
+        price: preset && Number(preset.price) > 0 ? Number(preset.price) : 0
+    });
+    renderShoppingPriceOptionRows();
+};
+
+window.updateShoppingPriceOptionField = function (idx, field, value) {
+    if (!shoppingDraftPriceOptions[idx]) return;
+    if (field === 'price') {
+        shoppingDraftPriceOptions[idx].price = parseFormattedInput(value);
+        const summaryEl = document.getElementById('shopping-price-cmp-summary');
+        const valid = shoppingDraftPriceOptions.map(o => Number(o.price) || 0).filter(p => p > 0);
+        if (summaryEl) {
+            if (valid.length >= 2 && Math.max(...valid) > Math.min(...valid)) {
+                summaryEl.style.display = 'block';
+                summaryEl.textContent = `Opsi termurah: ${formatCurrency(Math.min(...valid))} · Hemat ${formatCurrency(Math.max(...valid) - Math.min(...valid))} dibanding harga tertinggi.`;
+            } else {
+                summaryEl.style.display = 'none';
+            }
+        }
+    } else {
+        shoppingDraftPriceOptions[idx][field] = String(value || '');
+    }
+};
+
+window.useShoppingPriceOption = function (idx) {
+    const opt = shoppingDraftPriceOptions[idx];
+    if (!opt || !(Number(opt.price) > 0)) return;
+    const priceEl = document.getElementById('shopping-price');
+    if (priceEl) priceEl.value = formatNumberWithDots(opt.price);
+    showToast(`Harga diupdate ke ${formatCurrency(opt.price)} (${opt.store || 'opsi terpilih'})`, 'info');
+};
+
+window.removeShoppingPriceOptionRow = function (idx) {
+    shoppingDraftPriceOptions.splice(idx, 1);
+    renderShoppingPriceOptionRows();
+};
+
+window.applyCheapestShoppingPrice = function (itemId) {
+    const item = (state.shoppingList || []).find(s => s.id === itemId);
+    if (!item) return;
+    const cmp = getShoppingBestPriceSummary(item);
+    if (!cmp.cheapest) return;
+    item.estimatedPrice = cmp.cheapest.price;
+    saveData(`Estimasi "${item.name}" diubah ke opsi termurah (${formatCurrency(cmp.cheapest.price)}).`, 'success');
+};
+
+window.setShoppingItemStatus = function (id, nextStatus) {
+    const item = (state.shoppingList || []).find(s => s.id === id);
+    if (!item) return;
+    const validStatus = (nextStatus === 'purchased' || nextStatus === 'postponed') ? nextStatus : 'planned';
+    item.status = validStatus;
+    item.isPurchased = validStatus === 'purchased';
+    if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
+    saveData();
+    syncShoppingReminders();
+};
+
+window.sendShoppingItemToPriceCompare = function (itemId) {
+    const item = (state.shoppingList || []).find(s => s.id === itemId);
+    if (!item) return;
+    if (typeof window.openPriceCompareWithShoppingItem === 'function') {
+        window.openPriceCompareWithShoppingItem(item);
+    }
+    if (typeof app !== 'undefined' && typeof app.switchTab === 'function') {
+        app.switchTab('price-compare');
+    }
+};
+
 window.openShoppingModal = function () {
     const form = document.getElementById('shopping-form');
     if (form) form.reset();
@@ -8279,6 +8846,13 @@ window.openShoppingModal = function () {
     if (titleEl) titleEl.textContent = 'Tambah Item Belanja';
     const submitEl = document.getElementById('shopping-submit-text');
     if (submitEl) submitEl.textContent = 'Simpan Item Belanja';
+
+    setShoppingFormPriority('medium');
+    setShoppingFormStatus('planned');
+    const actEl = document.getElementById('shopping-actual-price');
+    if (actEl) actEl.value = '';
+    shoppingDraftPriceOptions = [];
+    renderShoppingPriceOptionRows();
 
     const dateEl = document.getElementById('shopping-buy-date');
     if (dateEl) dateEl.value = getLocalIsoDateString(new Date());
@@ -8308,6 +8882,17 @@ window.editShoppingItem = function (id) {
 
     document.getElementById('shopping-name').value = item.name || '';
     document.getElementById('shopping-price').value = formatNumberWithDots(item.estimatedPrice || 0);
+    const actEl = document.getElementById('shopping-actual-price');
+    if (actEl) actEl.value = Number(item.actualPrice) > 0 ? formatNumberWithDots(item.actualPrice) : '';
+
+    setShoppingFormPriority(item.priority || 'medium');
+    setShoppingFormStatus(normalizeShoppingStatus(item));
+
+    shoppingDraftPriceOptions = Array.isArray(item.priceOptions)
+        ? item.priceOptions.map(o => ({ id: o.id || '', store: o.store || '', label: o.label || '', price: Number(o.price) || 0 }))
+        : [];
+    renderShoppingPriceOptionRows();
+
     const dateEl = document.getElementById('shopping-buy-date');
     if (dateEl) dateEl.value = item.buyDate || getLocalIsoDateString(new Date());
     const notesEl = document.getElementById('shopping-notes');
@@ -8329,7 +8914,9 @@ window.editShoppingItem = function (id) {
 window.toggleShoppingItem = function (id) {
     const item = state.shoppingList.find(s => s.id === id);
     if (item) {
-        item.isPurchased = !item.isPurchased;
+        const nextPurchased = !item.isPurchased;
+        item.isPurchased = nextPurchased;
+        item.status = nextPurchased ? 'purchased' : 'planned';
         if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
         saveData();
         syncShoppingReminders();
@@ -8354,13 +8941,13 @@ window.deleteShoppingItem = async function (id) {
 };
 
 window.checkoutShoppingList = function () {
-    const purchasedItems = state.shoppingList.filter(s => s.isPurchased);
+    const purchasedItems = state.shoppingList.filter(s => normalizeShoppingStatus(s) === 'purchased');
     if (purchasedItems.length === 0) {
         showToast('Pilih setidaknya satu barang yang sudah dibeli.', 'warning');
         return;
     }
 
-    const total = purchasedItems.reduce((sum, item) => sum + Number(item.estimatedPrice), 0);
+    const total = purchasedItems.reduce((sum, item) => sum + getShoppingEffectivePrice(item), 0);
     const itemNames = purchasedItems.map(s => s.name).join(', ');
     const defaultWalletId = state.wallets.find(w => w.isDefault)?.id || state.wallets[0]?.id || 'w_default';
 
@@ -9324,16 +9911,35 @@ function setupEventListeners() {
         const editId = document.getElementById('shopping-edit-id')?.value || '';
         const name = document.getElementById('shopping-name').value.trim() || 'Item Belanja';
         const estimatedPrice = parseFormattedInput(document.getElementById('shopping-price').value);
+        const actualRaw = parseFormattedInput(document.getElementById('shopping-actual-price')?.value || '0');
+        const actualPrice = actualRaw > 0 ? actualRaw : null;
+        const priority = normalizeShoppingPriority(document.getElementById('shopping-priority-input')?.value || 'medium');
+        const rawStatus = document.getElementById('shopping-status-input')?.value || 'planned';
+        const status = (rawStatus === 'purchased' || rawStatus === 'postponed') ? rawStatus : 'planned';
+        const isPurchased = status === 'purchased';
         const buyDate = document.getElementById('shopping-buy-date')?.value || getLocalIsoDateString(new Date());
         const reminderEnabled = !!(document.getElementById('shopping-reminder-enabled')?.checked);
         const reminderTime = document.getElementById('shopping-reminder-time')?.value || '08:00';
         const notes = document.getElementById('shopping-notes')?.value.trim() || '';
+        const priceOptions = shoppingDraftPriceOptions
+            .map(o => ({
+                id: o.id || ('po_' + Date.now() + '_' + Math.floor(Math.random() * 1000)),
+                store: String(o.store || '').trim(),
+                label: String(o.label || '').trim(),
+                price: Number(o.price) || 0
+            }))
+            .filter(o => o.price > 0 && (o.store || o.label));
 
         if (editId) {
             const item = state.shoppingList.find(s => s.id === editId);
             if (item) {
                 item.name = name;
                 item.estimatedPrice = estimatedPrice;
+                item.actualPrice = actualPrice;
+                item.priority = priority;
+                item.status = status;
+                item.isPurchased = isPurchased;
+                item.priceOptions = priceOptions;
                 item.buyDate = buyDate;
                 item.reminderEnabled = reminderEnabled;
                 item.reminderTime = reminderTime;
@@ -9346,16 +9952,21 @@ function setupEventListeners() {
                 id: 's' + Date.now(),
                 name,
                 estimatedPrice,
+                actualPrice,
+                priority,
+                status,
+                priceOptions,
                 buyDate,
                 reminderEnabled,
                 reminderTime,
                 notes,
-                isPurchased: false,
+                isPurchased,
                 lastNotifiedDate: null
             });
             saveData(`'${name}' ditambahkan ke daftar belanja!`, 'success');
         }
 
+        shoppingDraftPriceOptions = [];
         syncShoppingReminders();
         closeModal('shopping-modal');
         e.target.reset();
@@ -11868,6 +12479,7 @@ function generateBackupPayload() {
         lifeEvents: state.lifeEvents || [],
         recurringRules: state.recurringRules || [],
         expenseCycles: state.expenseCycles || [],
+        priceComparisons: state.priceComparisons || [],
         budgets: state.budgets || [],
         financialFreedom: state.financialFreedom || null,
         settings: state.settings || {},
@@ -12007,6 +12619,7 @@ function processRestoreRawJsonText(rawContent, fileName = 'JagaSaku_Backup.json'
             lifeEvents: Array.isArray(data.lifeEvents) ? data.lifeEvents : [],
             recurringRules: Array.isArray(data.recurringRules) ? data.recurringRules : [],
             expenseCycles: Array.isArray(data.expenseCycles) ? data.expenseCycles : [],
+            priceComparisons: Array.isArray(data.priceComparisons) ? data.priceComparisons : [],
             budgets: Array.isArray(data.budgets) ? data.budgets : [],
             financialFreedom: (data.financialFreedom && typeof data.financialFreedom === 'object') ? data.financialFreedom : null,
             settings: (data.settings && typeof data.settings === 'object') ? data.settings : null,
@@ -12153,6 +12766,7 @@ window.applyRestoreData = async function () {
         state.lifeEvents = Array.isArray(p.lifeEvents) ? p.lifeEvents : [];
         state.recurringRules = Array.isArray(p.recurringRules) ? p.recurringRules : [];
         state.expenseCycles = Array.isArray(p.expenseCycles) ? p.expenseCycles : [];
+        state.priceComparisons = Array.isArray(p.priceComparisons) ? p.priceComparisons : [];
         state.budgets = Array.isArray(p.budgets) ? p.budgets : [];
         if (p.financialFreedom) state.financialFreedom = p.financialFreedom;
         if (p.settings) state.settings = p.settings;
@@ -12182,6 +12796,7 @@ window.applyRestoreData = async function () {
         state.lifeEvents = mergeById(state.lifeEvents, p.lifeEvents);
         state.recurringRules = mergeById(state.recurringRules, p.recurringRules);
         state.expenseCycles = mergeById(state.expenseCycles, p.expenseCycles);
+        state.priceComparisons = mergeById(state.priceComparisons, p.priceComparisons);
         state.budgets = mergeById(state.budgets, p.budgets);
         scanHistory = mergeById(scanHistory, p.scanHistory);
         voiceHistory = mergeById(voiceHistory, p.voiceHistory);
@@ -12291,6 +12906,7 @@ window.resetAllDataToDefault = async function () {
     state.lifeEvents = [];
     state.recurringRules = [];
     state.expenseCycles = [];
+    state.priceComparisons = [];
     state.budgets = [];
     state.wallets = [
         { id: 'w_default', name: 'Dompet Utama', isDefault: true, color: '#6366F1', icon: 'wallet' }
@@ -12312,6 +12928,7 @@ window.resetAllDataToDefault = async function () {
         localStorage.setItem('cashflow_life_events', JSON.stringify([]));
         localStorage.setItem('cashflow_recurring', JSON.stringify([]));
         localStorage.setItem('cashflow_expense_cycles', JSON.stringify([]));
+        localStorage.setItem('cashflow_price_comparisons', JSON.stringify([]));
         localStorage.setItem('cashflow_budgets', JSON.stringify([]));
         localStorage.setItem('cashflow_profile', JSON.stringify(state.profile));
         localStorage.removeItem('cashflow_goals');
@@ -19591,7 +20208,7 @@ function buildTxReminderNotificationsPayload(config) {
 }
 window.buildTxReminderNotificationsPayload = buildTxReminderNotificationsPayload;
 
-async function syncTxReminderNotifications() {
+async function syncTxReminderNotifications(options = {}) {
     const config = getTxReminderConfig();
     const notifications = buildTxReminderNotificationsPayload(config);
 
@@ -19612,6 +20229,19 @@ async function syncTxReminderNotifications() {
                 const perm = await LocalNotifications.checkPermissions();
                 if (perm.display !== 'granted') {
                     await LocalNotifications.requestPermissions();
+                }
+                if (options && options.promptExactAlarm && typeof LocalNotifications.checkExactNotificationSetting === 'function') {
+                    try {
+                        const exactStatus = await LocalNotifications.checkExactNotificationSetting();
+                        if (exactStatus && exactStatus.exact_alarm && exactStatus.exact_alarm !== 'granted' && typeof LocalNotifications.changeExactNotificationSetting === 'function') {
+                            if (typeof showToast === 'function') {
+                                showToast('Aktifkan izin "Alarm & pengingat" agar jadwal pengingat berbunyi tepat waktu.', 'info');
+                            }
+                            await LocalNotifications.changeExactNotificationSetting();
+                        }
+                    } catch (exactErr) {
+                        console.warn('Exact alarm setting check info:', exactErr);
+                    }
                 }
                 await LocalNotifications.schedule({ notifications });
             }
@@ -19895,7 +20525,7 @@ function initTxReminderFormListener() {
         state.settings.txReminders = finalCfg;
         saveSettings();
 
-        await syncTxReminderNotifications();
+        await syncTxReminderNotifications({ promptExactAlarm: true });
         if (typeof renderSettingsView === 'function') renderSettingsView();
         closeModal('tx-reminder-modal');
 
@@ -22967,6 +23597,106 @@ let selectedOnboardingGoal = 'control_spending';
 let selectedOnboardingSavingsPct = 20;
 let selectedOnboardingWalletType = 'cash';
 let hasCustomOnboardingWalletName = false;
+let hasCustomOnboardingBudget = false;
+let isOnboardingMandatory = false;
+
+window.isOnboardingMandatoryActive = function () {
+    return !!isOnboardingMandatory;
+};
+
+window.toggleOnboardingPlaybookSheet = function (forceOpen) {
+    const ov = document.getElementById('onb-playbook-overlay');
+    if (!ov) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !ov.classList.contains('active');
+    ov.classList.toggle('active', willOpen);
+    ov.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+};
+
+function clearOnboardingValidation() {
+    const alertEl = document.getElementById('onb-validation-alert');
+    if (alertEl) {
+        alertEl.style.display = 'none';
+        alertEl.textContent = '';
+    }
+    ['onb-name', 'onb-monthly-income', 'onb-wallet-name', 'onb-initial-balance'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.classList.remove('onb-field-invalid');
+            if (el.parentElement && el.parentElement.classList && el.parentElement.classList.contains('input-with-prefix')) {
+                el.parentElement.classList.remove('onb-field-invalid');
+            }
+        }
+    });
+}
+window.clearOnboardingValidation = clearOnboardingValidation;
+
+function showOnboardingValidation(message, focusId = null) {
+    const alertEl = document.getElementById('onb-validation-alert');
+    if (alertEl) {
+        alertEl.textContent = `⚠️ ${message}`;
+        alertEl.style.display = 'block';
+    }
+    if (focusId) {
+        const el = document.getElementById(focusId);
+        if (el) {
+            const box = (el.parentElement && el.parentElement.classList && el.parentElement.classList.contains('input-with-prefix'))
+                ? el.parentElement
+                : el;
+            box.classList.add('onb-field-invalid');
+            if (typeof el.focus === 'function') {
+                try { el.focus(); } catch (e) { }
+            }
+        }
+    }
+    if (typeof NativeHaptics !== 'undefined' && typeof NativeHaptics.warning === 'function') {
+        NativeHaptics.warning();
+    }
+}
+
+function computeOnboardingFinancialBlueprint(monthlyIncome, savingsPct) {
+    const inc = Math.max(0, Number(monthlyIncome) || 0);
+    const savePct = Math.max(10, Math.min(40, Number(savingsPct) || 20));
+    const needsPct = 50;
+    const wantsPct = Math.max(10, 100 - needsPct - savePct);
+    const needsAmt = Math.round((inc * needsPct) / 100);
+    const wantsAmt = Math.round((inc * wantsPct) / 100);
+    const savingsAmt = Math.max(0, inc - needsAmt - wantsAmt);
+    const spendableAmt = needsAmt + wantsAmt;
+    const emergencyTarget6m = needsAmt * 6;
+    const dailySafeLimit = Math.round(spendableAmt / 30);
+    return {
+        monthlyIncome: inc,
+        needsPct,
+        wantsPct,
+        savingsPct: savePct,
+        needsAmt,
+        wantsAmt,
+        savingsAmt,
+        spendableAmt,
+        emergencyTarget6m,
+        dailySafeLimit
+    };
+}
+window.computeOnboardingFinancialBlueprint = computeOnboardingFinancialBlueprint;
+
+window.setOnboardingQuickIncome = function (amount) {
+    const val = Math.max(0, Number(amount) || 0);
+    const input = document.getElementById('onb-monthly-income');
+    if (input) {
+        input.value = val > 0 ? (typeof formatNumberWithDots === 'function' ? formatNumberWithDots(val) : String(val)) : '';
+    }
+    document.querySelectorAll('#onb-income-pills .onb-inc-pill').forEach(btn => {
+        const raw = btn.getAttribute('onclick') || '';
+        btn.classList.toggle('active', raw.includes(`(${val})`));
+    });
+    clearOnboardingValidation();
+    updateOnboardingLivePreviews();
+    if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
+};
+
+window.onOnboardingBudgetEdited = function () {
+    hasCustomOnboardingBudget = true;
+};
 
 function shouldShowOnboarding() {
     if (localStorage.getItem(ONBOARDING_KEY) === '1') return false;
@@ -23083,6 +23813,7 @@ window.toggleOnboardingBudgetSetup = function () {
 };
 
 window.setOnboardingBudgetPreset = function (amount) {
+    hasCustomOnboardingBudget = true;
     const val = Math.max(0, Number(amount) || 0);
     const input = document.getElementById('onb-budget-total-input');
     if (input) {
@@ -23103,15 +23834,20 @@ function updateOnboardingLivePreviews() {
         ? getWalletTypeMeta(selectedOnboardingWalletType).suggestedName
         : 'Tunai';
     const walletName = (document.getElementById('onb-wallet-name')?.value || '').trim() || fallbackWalletName;
+    const rawIncomeVal = document.getElementById('onb-monthly-income')?.value || '0';
+    const monthlyIncome = typeof parseFormattedInput === 'function'
+        ? parseFormattedInput(rawIncomeVal)
+        : (parseInt(String(rawIncomeVal).replace(/\D/g, ''), 10) || 0);
+    const rawBalVal = document.getElementById('onb-initial-balance')?.value || '';
     const balNum = typeof parseFormattedInput === 'function'
-        ? parseFormattedInput(document.getElementById('onb-initial-balance')?.value || '0')
-        : (parseInt(String(document.getElementById('onb-initial-balance')?.value || '0').replace(/\D/g, ''), 10) || 0);
+        ? parseFormattedInput(rawBalVal || '0')
+        : (parseInt(String(rawBalVal || '0').replace(/\D/g, ''), 10) || 0);
 
     const greetingEl = document.getElementById('onb-live-greeting-text');
     if (greetingEl) {
         greetingEl.textContent = rawName
             ? `Halo, ${rawName}! ✨ Keuanganmu (${currCode}) siap diatur rapi.`
-            : `Halo! Yuk atur JagaSaku (${currCode}) dalam 30 detik.`;
+            : `Halo! Yuk bangun peta keuanganmu (${currCode}) dalam 3 langkah.`;
     }
 
     const cardEl = document.getElementById('onb-live-card-preview');
@@ -23129,16 +23865,86 @@ function updateOnboardingLivePreviews() {
         ? SUPPORTED_CURRENCIES[currCode].symbol
         : 'Rp';
 
-    const cardBalEl = document.getElementById('onb-card-bal-preview');
-    if (cardBalEl) {
-        const formatted = (typeof formatNumberWithDots === 'function' && balNum > 0)
-            ? formatNumberWithDots(balNum)
+    const fmtMoney = (n) => {
+        const safe = Math.max(0, Math.round(Number(n) || 0));
+        const formatted = (typeof formatNumberWithDots === 'function' && safe > 0)
+            ? formatNumberWithDots(safe)
             : '0';
-        cardBalEl.textContent = `${sym} ${formatted}`;
-    }
+        return `${sym} ${formatted}`;
+    };
+
+    const cardBalEl = document.getElementById('onb-card-bal-preview');
+    if (cardBalEl) cardBalEl.textContent = fmtMoney(balNum);
+
+    const incomePrefixEl = document.getElementById('onb-income-prefix');
+    if (incomePrefixEl) incomePrefixEl.textContent = sym;
 
     const budgetPrefixEl = document.getElementById('onb-budget-prefix');
     if (budgetPrefixEl) budgetPrefixEl.textContent = sym;
+
+    // 1. Live 50/30/20 Financial Literacy Blueprint (Step 1)
+    const bp = computeOnboardingFinancialBlueprint(monthlyIncome, selectedOnboardingSavingsPct);
+    const ratioEl = document.getElementById('onb-blueprint-ratio');
+    if (ratioEl) ratioEl.textContent = `${bp.needsPct} / ${bp.wantsPct} / ${bp.savingsPct}`;
+    const barNeeds = document.getElementById('onb-bar-needs');
+    const barWants = document.getElementById('onb-bar-wants');
+    const barSavings = document.getElementById('onb-bar-savings');
+    if (barNeeds) barNeeds.style.width = `${bp.needsPct}%`;
+    if (barWants) barWants.style.width = `${bp.wantsPct}%`;
+    if (barSavings) barSavings.style.width = `${bp.savingsPct}%`;
+
+    const needsValEl = document.getElementById('onb-alloc-needs-val');
+    const wantsValEl = document.getElementById('onb-alloc-wants-val');
+    const saveValEl = document.getElementById('onb-alloc-savings-val');
+    if (needsValEl) needsValEl.textContent = fmtMoney(bp.needsAmt);
+    if (wantsValEl) wantsValEl.textContent = fmtMoney(bp.wantsAmt);
+    if (saveValEl) saveValEl.textContent = fmtMoney(bp.savingsAmt);
+
+    const emergHintEl = document.getElementById('onb-emergency-target-hint');
+    if (emergHintEl) {
+        if (monthlyIncome > 0) {
+            emergHintEl.textContent = `🛡️ Target Dana Darurat ideal (6× kebutuhan pokok): ${fmtMoney(bp.emergencyTarget6m)} · Sisihkan ${fmtMoney(bp.savingsAmt)}/bln di awal gajian.`;
+        } else {
+            emergHintEl.textContent = '🛡️ Isi penghasilan bulanan di atas untuk melihat target dana darurat & alokasi idealmu.';
+        }
+    }
+
+    // Auto-suggest Step 3 budget total from Step 1 spendable (Needs + Wants) unless user manually edited it
+    const budgetInputEl = document.getElementById('onb-budget-total-input');
+    if (budgetInputEl && !hasCustomOnboardingBudget && bp.spendableAmt > 0) {
+        const unit = currCode === 'IDR' ? 50000 : 10;
+        const suggested = Math.max(unit, Math.round(bp.spendableAmt / unit) * unit);
+        budgetInputEl.value = typeof formatNumberWithDots === 'function' ? formatNumberWithDots(suggested) : String(suggested);
+    }
+
+    // 2. Live Cash Runway Tip (Step 2)
+    const runwayEl = document.getElementById('onb-cash-runway-tip');
+    if (runwayEl) {
+        if (balNum > 0 && bp.needsAmt > 0) {
+            const dailyNeed = Math.max(1, bp.needsAmt / 30);
+            const daysCovered = Math.round(balNum / dailyNeed);
+            if (daysCovered >= 90) {
+                const months = (daysCovered / 30).toFixed(1).replace('.0', '');
+                runwayEl.textContent = `🌟 Keren! Saldo awalmu mampu menopang sekitar ${months} bulan kebutuhan pokok.`;
+            } else {
+                runwayEl.textContent = `💡 Saldo awalmu cukup menopang ±${daysCovered} hari kebutuhan pokok. Pertahankan kebiasaan menabung ${bp.savingsPct}%/bulan!`;
+            }
+        } else if (rawBalVal.trim() === '0') {
+            runwayEl.textContent = '🌱 Memulai dari Rp 0 bukan masalah — catat pemasukan pertamamu nanti agar arus kas langsung terbaca rapi.';
+        } else {
+            runwayEl.textContent = '💡 Mencatat saldo nyata hari ini membantumu mengetahui posisi kas dengan jujur sejak awal.';
+        }
+    }
+
+    // 3. Live Daily Safe Spending Limit (Step 3)
+    const bdgTotalNum = budgetInputEl
+        ? (typeof parseFormattedInput === 'function' ? parseFormattedInput(budgetInputEl.value || '0') : (parseInt(String(budgetInputEl.value || '0').replace(/\D/g, ''), 10) || 0))
+        : 0;
+    const dailyLimitEl = document.getElementById('onb-daily-safe-limit');
+    if (dailyLimitEl) {
+        const daily = Math.round(bdgTotalNum / 30);
+        dailyLimitEl.innerHTML = `🎯 Batas belanja aman harian: <strong>${escapeHTML(fmtMoney(daily))} / hari</strong>`;
+    }
 
     const onbPlaybookEl = document.getElementById('onb-goal-playbook');
     if (onbPlaybookEl && typeof renderPrimaryGoalPlaybookHTML === 'function') {
@@ -23150,8 +23956,8 @@ function updateOnboardingLivePreviews() {
         const namePart = rawName ? `${rawName} · ` : '';
         const bdgActive = !!document.getElementById('onb-budget-check')?.checked;
         const remActive = document.getElementById('onb-reminder-check')?.checked !== false;
-        const extras = [`Target tabung ${selectedOnboardingSavingsPct}%`];
-        if (bdgActive) extras.push('Anggaran aktif');
+        const extras = [`Tabung ${bp.savingsPct}% (${fmtMoney(bp.savingsAmt)}/bln)`];
+        if (bdgActive && bdgTotalNum > 0) extras.push(`Batas ${fmtMoney(Math.round(bdgTotalNum / 30))}/hari`);
         if (remActive) extras.push('Pengingat 20:00');
         sumTextEl.textContent = `✨ ${namePart}${walletName} (${currCode}) · ${selectedOnboardingCats.length} kategori · ${extras.join(' · ')}`;
     }
@@ -23162,16 +23968,59 @@ window.setOnboardingQuickBalance = function (amount) {
     const val = Math.max(0, Number(amount) || 0);
     const input = document.getElementById('onb-initial-balance');
     if (input) {
-        input.value = val > 0 ? (typeof formatNumberWithDots === 'function' ? formatNumberWithDots(val) : String(val)) : '';
+        input.value = val > 0 ? (typeof formatNumberWithDots === 'function' ? formatNumberWithDots(val) : String(val)) : '0';
     }
-    document.querySelectorAll('.onb-bal-pill').forEach(btn => {
+    document.querySelectorAll('#onb-step-2 .onb-bal-pill').forEach(btn => {
         const raw = btn.getAttribute('onclick') || '';
         const active = raw.includes(`(${val})`);
         btn.classList.toggle('active', active);
     });
+    clearOnboardingValidation();
     updateOnboardingLivePreviews();
     if (typeof NativeHaptics !== 'undefined') NativeHaptics.impactLight();
 };
+
+function validateOnboardingStep(stepNum) {
+    clearOnboardingValidation();
+    if (stepNum === 1) {
+        const nameVal = (document.getElementById('onb-name')?.value || '').trim();
+        if (nameVal.length < 2) {
+            showOnboardingValidation('Masukkan nama panggilanmu (minimal 2 karakter) agar JagaSaku bisa menyapamu secara personal.', 'onb-name');
+            return false;
+        }
+        const rawInc = (document.getElementById('onb-monthly-income')?.value || '').trim();
+        const incNum = typeof parseFormattedInput === 'function'
+            ? parseFormattedInput(rawInc || '0')
+            : (parseInt(rawInc.replace(/\D/g, ''), 10) || 0);
+        if (!rawInc || incNum <= 0) {
+            showOnboardingValidation('Isi estimasi penghasilan / uang saku bulananmu (atau pilih preset cepat) agar peta alokasi 50/30/20 bisa dihitung.', 'onb-monthly-income');
+            return false;
+        }
+        return true;
+    }
+    if (stepNum === 2) {
+        const wName = (document.getElementById('onb-wallet-name')?.value || '').trim();
+        if (!wName) {
+            showOnboardingValidation('Isi nama dompet utamamu terlebih dahulu.', 'onb-wallet-name');
+            return false;
+        }
+        const rawBal = (document.getElementById('onb-initial-balance')?.value || '').trim();
+        if (rawBal === '') {
+            showOnboardingValidation('Konfirmasi saldo awal dompetmu saat ini (ketuk tombol "0" jika memulai dari nol).', 'onb-initial-balance');
+            return false;
+        }
+        return true;
+    }
+    if (stepNum === 3) {
+        if (!Array.isArray(selectedOnboardingCats) || selectedOnboardingCats.length < 2) {
+            showOnboardingValidation('Pilih minimal 2 kategori pengeluaran favoritmu agar pencatatan harian lebih cepat.');
+            return false;
+        }
+        return true;
+    }
+    return true;
+}
+window.validateOnboardingStep = validateOnboardingStep;
 
 window.previewOnboardingLanguage = function (langCode) {
     if (langCode && typeof applyLanguage === 'function') {
@@ -23182,11 +24031,40 @@ window.previewOnboardingLanguage = function (langCode) {
 
 window.jumpOnboardingStep = function (stepNum) {
     const target = Math.max(1, Math.min(3, Number(stepNum) || 1));
+    if (target > currentOnboardingStep) {
+        for (let s = currentOnboardingStep; s < target; s++) {
+            if (!validateOnboardingStep(s)) {
+                currentOnboardingStep = s;
+                updateOnboardingStepUI();
+                return;
+            }
+        }
+    } else {
+        clearOnboardingValidation();
+    }
     currentOnboardingStep = target;
     updateOnboardingStepUI();
 };
 
+window.handleOnboardingBackPress = function () {
+    if (currentOnboardingStep > 1) {
+        window.prevOnboardingStep();
+        return;
+    }
+    if (isOnboardingMandatory) {
+        showOnboardingValidation('Selesaikan 3 langkah singkat ini terlebih dahulu agar peta keuanganmu siap digunakan.');
+        if (typeof showToast === 'function') {
+            showToast('Selesaikan 3 langkah onboarding untuk mulai menggunakan JagaSaku.', 'info');
+        }
+    } else {
+        closeModal('onboarding-modal');
+    }
+};
+
 function updateOnboardingStepUI() {
+    if (typeof window.toggleOnboardingPlaybookSheet === 'function') {
+        window.toggleOnboardingPlaybookSheet(false);
+    }
     const stepText = document.getElementById('onb-step-label');
     if (stepText) stepText.textContent = `${t('onb_step_word')} ${currentOnboardingStep} ${t('onb_of_word')} 3`;
 
@@ -23234,10 +24112,30 @@ function updateOnboardingStepUI() {
 
 window.openOnboardingModal = function (step = 1, force = false) {
     if (!force && !shouldShowOnboarding()) return false;
+    isOnboardingMandatory = !force && shouldShowOnboarding();
+    hasCustomOnboardingBudget = false;
     currentOnboardingStep = Math.max(1, Math.min(3, Number(step) || 1));
+    clearOnboardingValidation();
+
+    const skipBtn = document.getElementById('onb-btn-skip');
+    if (skipBtn) {
+        if (isOnboardingMandatory) {
+            skipBtn.style.display = 'none';
+        } else {
+            skipBtn.style.display = 'inline-flex';
+            skipBtn.textContent = (state.settings && state.settings.language === 'en') ? 'Close' : 'Tutup';
+        }
+    }
 
     const nameEl = document.getElementById('onb-name');
     if (nameEl) nameEl.value = (state.profile && state.profile.name && state.profile.name !== 'Alex') ? state.profile.name : '';
+
+    const incEl = document.getElementById('onb-monthly-income');
+    if (incEl) {
+        const existingInc = Number(state.profile && state.profile.monthlyIncome) || 0;
+        incEl.value = existingInc > 0 ? (typeof formatNumberWithDots === 'function' ? formatNumberWithDots(existingInc) : String(existingInc)) : '';
+    }
+    document.querySelectorAll('#onb-income-pills .onb-inc-pill').forEach(btn => btn.classList.remove('active'));
 
     const langEl = document.getElementById('onb-language');
     if (langEl) langEl.value = (state.settings && state.settings.language) ? state.settings.language : 'id';
@@ -23277,9 +24175,9 @@ window.openOnboardingModal = function (step = 1, force = false) {
     });
 
     const budgetCheck = document.getElementById('onb-budget-check');
-    if (budgetCheck) budgetCheck.checked = false;
+    if (budgetCheck) budgetCheck.checked = true;
     const budgetCfg = document.getElementById('onb-budget-config');
-    if (budgetCfg) budgetCfg.style.display = 'none';
+    if (budgetCfg) budgetCfg.style.display = 'block';
 
     const remCheck = document.getElementById('onb-reminder-check');
     if (remCheck) remCheck.checked = true;
@@ -23302,6 +24200,9 @@ window.maybeShowOnboarding = function () {
 };
 
 window.nextOnboardingStep = function () {
+    if (!validateOnboardingStep(currentOnboardingStep)) {
+        return;
+    }
     if (currentOnboardingStep < 3) {
         currentOnboardingStep++;
         updateOnboardingStepUI();
@@ -23311,6 +24212,7 @@ window.nextOnboardingStep = function () {
 };
 
 window.prevOnboardingStep = function () {
+    clearOnboardingValidation();
     if (currentOnboardingStep > 1) {
         currentOnboardingStep--;
         updateOnboardingStepUI();
@@ -23325,18 +24227,24 @@ function persistOnboardingFlag() {
 }
 
 window.skipOnboarding = function () {
-    persistOnboardingFlag();
+    if (isOnboardingMandatory) {
+        showOnboardingValidation('Onboarding wajib diisi agar JagaSaku dapat menyusun peta keuangan dan batas belanjamu.');
+        return false;
+    }
     closeModal('onboarding-modal');
-    if (typeof window.runPostOnboardingDeepLink === 'function' && window.runPostOnboardingDeepLink()) {
-        // Pending quick-action shortcut/widget executes smoothly post-onboarding
-    }
-    if (typeof window.runPostBootPermissionsFlow === 'function' && window.__appBootCompleted) {
-        setTimeout(() => window.runPostBootPermissionsFlow(), 350);
-    }
+    return true;
 };
 
 window.finishOnboarding = function () {
+    for (let s = 1; s <= 3; s++) {
+        if (!validateOnboardingStep(s)) {
+            currentOnboardingStep = s;
+            updateOnboardingStepUI();
+            return false;
+        }
+    }
     const nameInput = (document.getElementById('onb-name')?.value || '').trim();
+    const monthlyIncome = parseFormattedInput(document.getElementById('onb-monthly-income')?.value || '0');
     const langVal = document.getElementById('onb-language')?.value || state.settings?.language || 'id';
     const currVal = document.getElementById('onb-currency')?.value || state.settings?.currency || 'IDR';
     const walletNameInput = (document.getElementById('onb-wallet-name')?.value || '').trim();
@@ -23349,6 +24257,7 @@ window.finishOnboarding = function () {
 
     if (!state.profile || typeof state.profile !== 'object') state.profile = {};
     if (nameInput) state.profile.name = nameInput;
+    if (monthlyIncome > 0) state.profile.monthlyIncome = monthlyIncome;
     state.profile.primaryGoal = selectedOnboardingGoal || 'control_spending';
     state.profile.savingsTargetPct = Math.max(10, Math.min(50, Number(selectedOnboardingSavingsPct) || 20));
     delete state.profile.occupation;
@@ -23423,6 +24332,7 @@ window.finishOnboarding = function () {
         try { localStorage.setItem('cashflow_auto_backup_enabled', autoBackupChecked ? 'true' : 'false'); } catch (e) {}
     }
 
+    isOnboardingMandatory = false;
     persistOnboardingFlag();
     closeModal('onboarding-modal');
 
@@ -23433,7 +24343,8 @@ window.finishOnboarding = function () {
         updateCategoryChips(typeEl && typeEl.checked ? 'income' : 'expense');
     }
     if (typeof updateAutoBackupStatusUI === 'function') updateAutoBackupStatusUI();
-    saveData(t('onb_welcome_toast'), 'success');
+    saveData(t('onb_welcome_toast'), 'success', true);
+    if (typeof syncAndroidWidget === 'function') syncAndroidWidget(true);
     if (typeof fireConfetti === 'function') fireConfetti();
     if (typeof window.runPostOnboardingDeepLink === 'function' && window.runPostOnboardingDeepLink()) {
         // Pending quick-action shortcut/widget executes smoothly post-onboarding
@@ -23469,20 +24380,121 @@ function buildDashboardBudgetInsights(nowOverride = null) {
     const now = nowOverride instanceof Date ? new Date(nowOverride.getTime()) : new Date();
     const langRaw = String(state?.settings?.language || 'id').toLowerCase();
     const isEn = langRaw !== 'id';
-    const insights = [];
+    const candidates = [];
 
     const currYear = now.getFullYear();
     const currMonthIdx = now.getMonth();
     const currentYm = `${currYear}-${String(currMonthIdx + 1).padStart(2, '0')}`;
+    const todayMidnight = new Date(currYear, currMonthIdx, now.getDate());
+    todayMidnight.setHours(0, 0, 0, 0);
+    const msPerDay = 86400000;
+    const daysInMonth = new Date(currYear, currMonthIdx + 1, 0).getDate();
+    const remainingDays = Math.max(1, daysInMonth - now.getDate() + 1);
 
-    // 1. Sisa anggaran per kategori dibagi sisa hari bulan ini
+    const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    // Pre-scan pengeluaran minggu ini vs minggu lalu & aktivitas bulan berjalan
+    const txs = Array.isArray(state?.transactions) ? state.transactions : [];
+    let thisWeekSpend = 0;
+    let prevWeekSpend = 0;
+    let thisMonthExpenseCount = 0;
+
+    txs.forEach(tx => {
+        if (!tx || tx.type !== 'expense') return;
+        const isTrf = typeof isInternalTransferTx === 'function'
+            ? isInternalTransferTx(tx)
+            : Boolean(tx.isTransfer || tx.isInternalTransfer || (tx.source === 'transfer' && tx.transferPairId));
+        if (isTrf) return;
+        const amt = Number(tx.amount) || 0;
+        if (amt <= 0) return;
+
+        const d = typeof parseLocalDate === 'function' ? parseLocalDate(tx.date) : new Date(tx.date);
+        if (!d || isNaN(d.getTime())) return;
+        d.setHours(0, 0, 0, 0);
+        if (d.getFullYear() === currYear && d.getMonth() === currMonthIdx) {
+            thisMonthExpenseCount++;
+        }
+        const dayDiff = Math.round((todayMidnight.getTime() - d.getTime()) / msPerDay);
+        if (dayDiff >= 0 && dayDiff <= 6) {
+            thisWeekSpend += amt;
+        } else if (dayDiff >= 7 && dayDiff <= 13) {
+            prevWeekSpend += amt;
+        }
+    });
+
+    // 1. Tagihan belum lunas terdekat vs total saldo (Prioritas 1 bila <= 3 hari, fallback Prioritas 6 bila > 3 hari)
+    const unpaidBills = (Array.isArray(state?.bills) ? state.bills : [])
+        .filter(b => b && !b.paid && (Number(b.amount) || 0) > 0);
+    if (unpaidBills.length > 0) {
+        const evaluatedBills = unpaidBills.map(b => {
+            const dueDay = parseInt(b.dueDate, 10);
+            let daysLeft = 0;
+            let dueDateLabel = String(b.dueDate || '');
+            if (!isNaN(dueDay) && dueDay >= 1 && dueDay <= 31) {
+                const actualDue = Math.min(dueDay, daysInMonth);
+                const dueObj = new Date(currYear, currMonthIdx, actualDue);
+                dueObj.setHours(0, 0, 0, 0);
+                daysLeft = Math.round((dueObj.getTime() - todayMidnight.getTime()) / msPerDay);
+                const mName = isEn ? MONTHS_EN[currMonthIdx] : MONTHS_ID[currMonthIdx];
+                dueDateLabel = isEn ? `${mName} ${actualDue}` : `${actualDue} ${mName}`;
+            } else if (typeof getBillDueInfo === 'function') {
+                const info = getBillDueInfo(b);
+                daysLeft = Number(info?.daysLeft) || 0;
+            }
+            return { bill: b, daysLeft, dueDateLabel };
+        }).sort((a, b) => a.daysLeft - b.daysLeft);
+
+        const nearest = evaluatedBills[0];
+        if (nearest) {
+            const billName = String(nearest.bill.name || (isEn ? 'Bill' : 'Tagihan')).trim();
+            const billAmt = Number(nearest.bill.amount) || 0;
+            const daysLeft = nearest.daysLeft;
+            const totalBalance = typeof computeTotalBalanceAcrossWallets === 'function'
+                ? computeTotalBalanceAcrossWallets()
+                : 0;
+
+            let duePhrase = nearest.dueDateLabel;
+            if (daysLeft === 0) {
+                duePhrase = isEn ? `today (${nearest.dueDateLabel})` : `hari ini (${nearest.dueDateLabel})`;
+            } else if (daysLeft < 0) {
+                const absDays = Math.abs(daysLeft);
+                duePhrase = isEn ? `${nearest.dueDateLabel} (${absDays}d past due)` : `${nearest.dueDateLabel} (lewat ${absDays} hari)`;
+            }
+
+            const amtTxt = formatDashboardInsightMoney(billAmt);
+            let text = '';
+            let tone = 'info';
+            if (totalBalance >= billAmt) {
+                tone = 'positive';
+                text = isEn
+                    ? `Your ${billName} bill (${amtTxt}) is due ${duePhrase}. Your current balance covers it.`
+                    : `Tagihan ${billName} ${amtTxt} jatuh tempo ${duePhrase}. Saldomu sekarang cukup untuk membayarnya.`;
+            } else {
+                const shortfall = billAmt - Math.max(0, totalBalance);
+                const shortTxt = formatDashboardInsightMoney(shortfall);
+                tone = 'warning';
+                text = isEn
+                    ? `Your ${billName} bill (${amtTxt}) is due ${duePhrase}. Setting aside ${shortTxt} more will keep it ready.`
+                    : `Tagihan ${billName} ${amtTxt} jatuh tempo ${duePhrase}. Perlu tambah ${shortTxt} lagi agar siap dibayar.`;
+            }
+
+            candidates.push({
+                id: daysLeft <= 3 ? 'urgent-bill-balance' : 'upcoming-bill-balance',
+                priority: daysLeft <= 3 ? 1 : 6,
+                tone,
+                icon: 'event_upcoming',
+                targetTab: 'bills',
+                text
+            });
+        }
+    }
+
+    // 2. Anggaran per kategori bulan berjalan (Evaluasi terpisah: lewat batas, hampir habis, ritme aman)
     const budgets = Array.isArray(state?.budgets) ? state.budgets : [];
     const activeBudgets = budgets.filter(b => b && String(b.category || '').trim() && (Number(b.limitAmount) || 0) > 0);
     if (activeBudgets.length > 0 && typeof getMonthlySpentByCategory === 'function') {
         const spentMap = getMonthlySpentByCategory(currentYm);
-        const daysInMonth = new Date(currYear, currMonthIdx + 1, 0).getDate();
-        const remainingDays = Math.max(1, daysInMonth - now.getDate() + 1);
-
         const evaluated = activeBudgets.map(b => {
             const limit = Number(b.limitAmount) || 0;
             const cat = String(b.category).trim();
@@ -23499,71 +24511,73 @@ function buildDashboardBudgetInsights(nowOverride = null) {
             };
         });
 
-        const underCap = evaluated
-            .filter(item => item.remaining > 0)
-            .sort((a, b) => (b.ratio - a.ratio) || (a.perDay - b.perDay));
-
-        if (underCap.length > 0) {
-            const top = underCap[0];
-            const remTxt = formatDashboardInsightMoney(top.remaining);
-            const perDayTxt = formatDashboardInsightMoney(top.perDay);
+        // Prioritas 2: Anggaran lewat batas
+        const overList = evaluated
+            .filter(item => item.spent > item.limit)
+            .sort((a, b) => (b.spent - b.limit) - (a.spent - a.limit));
+        overList.forEach((item, idx) => {
+            const overAmt = Math.max(0, item.spent - item.limit);
+            const overTxt = formatDashboardInsightMoney(overAmt);
+            const limitTxt = formatDashboardInsightMoney(item.limit);
             const text = isEn
-                ? `Your ${top.category} budget has ${remTxt} left for the next ${remainingDays} days—aim for about ${perDayTxt}/day to stay comfortably on track.`
-                : `Sisa anggaran ${top.category} masih ${remTxt} untuk ${remainingDays} hari ke depan, jaga belanja sekitar ${perDayTxt}/hari.`;
-            insights.push({
-                id: 'budget-pacing',
-                tone: top.ratio >= 0.8 ? 'warning' : 'positive',
+                ? `Your ${item.category} budget is ${overTxt} over this month's ${limitTxt} limit.`
+                : `Anggaran ${item.category} bulan ini sudah lewat ${overTxt} dari batas ${limitTxt}.`;
+            candidates.push({
+                id: idx === 0 ? 'budget-over' : `budget-over-${idx}`,
+                priority: idx === 0 ? 2 : 7 + idx * 0.1,
+                tone: 'warning',
+                icon: 'tune',
+                targetTab: 'budgets',
+                text
+            });
+        });
+
+        // Prioritas 3: Anggaran hampir habis (terpakai >= 75% dan masih ada sisa)
+        const nearList = evaluated
+            .filter(item => item.remaining > 0 && item.ratio >= 0.75)
+            .sort((a, b) => (b.ratio - a.ratio) || (a.perDay - b.perDay));
+        nearList.forEach((item, idx) => {
+            const remTxt = formatDashboardInsightMoney(item.remaining);
+            const perDayTxt = formatDashboardInsightMoney(item.perDay);
+            const text = isEn
+                ? `Your ${item.category} budget has ${remTxt} left for ${remainingDays} more days, around ${perDayTxt} per day to last the month.`
+                : `Sisa anggaran ${item.category} tinggal ${remTxt} untuk ${remainingDays} hari lagi, sekitar ${perDayTxt} per hari supaya cukup sampai akhir bulan.`;
+            candidates.push({
+                id: idx === 0 ? 'budget-near-limit' : `budget-near-limit-${idx}`,
+                priority: idx === 0 ? 3 : 7.5 + idx * 0.1,
+                tone: 'warning',
                 icon: 'donut_large',
                 targetTab: 'budgets',
                 text
             });
-        } else {
-            const mostOver = [...evaluated].sort((a, b) => (b.spent - b.limit) - (a.spent - a.limit))[0];
-            if (mostOver) {
-                const overAmt = Math.max(0, mostOver.spent - mostOver.limit);
-                const overTxt = formatDashboardInsightMoney(overAmt);
-                const text = isEn
-                    ? `${mostOver.category} has passed this month's target by ${overTxt}; pausing optional items here can help balance the rest of the month.`
-                    : `Pos ${mostOver.category} sudah melewati batas bulan ini sebesar ${overTxt}; tunda belanja opsional di pos ini agar anggaran tetap seimbang.`;
-                insights.push({
-                    id: 'budget-rebalance',
-                    tone: 'warning',
-                    icon: 'tune',
-                    targetTab: 'budgets',
-                    text
-                });
-            }
+        });
+
+        // Prioritas 4a: Ritme aman (ada sisa < 75% terpakai dengan pengeluaran nyata pada kategori tsb)
+        const safeSpentList = evaluated
+            .filter(item => item.remaining > 0 && item.ratio < 0.75 && item.spent > 0)
+            .sort((a, b) => b.spent - a.spent);
+        const safePool = safeSpentList.length > 0
+            ? safeSpentList
+            : (thisMonthExpenseCount > 0 ? evaluated.filter(item => item.remaining > 0 && item.ratio < 0.75) : []);
+        if (safePool.length > 0) {
+            const top = safePool[0];
+            const remTxt = formatDashboardInsightMoney(top.remaining);
+            const perDayTxt = formatDashboardInsightMoney(top.perDay);
+            const text = isEn
+                ? `Your ${top.category} budget still has ${remTxt} for ${remainingDays} days (around ${perDayTxt}/day). Your pace looks steady.`
+                : `Anggaran ${top.category} masih sisa ${remTxt} untuk ${remainingDays} hari (sekitar ${perDayTxt}/hari). Ritmemu sejauh ini aman.`;
+            candidates.push({
+                id: 'budget-safe-rhythm',
+                priority: 4,
+                tone: 'positive',
+                icon: 'check_circle',
+                targetTab: 'budgets',
+                text
+            });
         }
     }
 
-    // 2. Perbandingan pengeluaran minggu ini (7 hari terakhir) vs minggu lalu (7 hari sebelumnya)
-    const txs = Array.isArray(state?.transactions) ? state.transactions : [];
-    const todayMidnight = new Date(currYear, currMonthIdx, now.getDate());
-    todayMidnight.setHours(0, 0, 0, 0);
-    const msPerDay = 86400000;
-    let thisWeekSpend = 0;
-    let prevWeekSpend = 0;
-
-    txs.forEach(tx => {
-        if (!tx || tx.type !== 'expense') return;
-        const isTrf = typeof isInternalTransferTx === 'function'
-            ? isInternalTransferTx(tx)
-            : Boolean(tx.isTransfer || tx.isInternalTransfer);
-        if (isTrf) return;
-        const amt = Number(tx.amount) || 0;
-        if (amt <= 0) return;
-
-        const d = typeof parseLocalDate === 'function' ? parseLocalDate(tx.date) : new Date(tx.date);
-        if (!d || isNaN(d.getTime())) return;
-        d.setHours(0, 0, 0, 0);
-        const dayDiff = Math.round((todayMidnight.getTime() - d.getTime()) / msPerDay);
-        if (dayDiff >= 0 && dayDiff <= 6) {
-            thisWeekSpend += amt;
-        } else if (dayDiff >= 7 && dayDiff <= 13) {
-            prevWeekSpend += amt;
-        }
-    });
-
+    // 3. Perbandingan pengeluaran minggu ini vs minggu lalu (Prioritas 4.5 bila turun/stabil, 5.5 bila naik)
     if (prevWeekSpend > 0 && thisWeekSpend > 0) {
         const diff = thisWeekSpend - prevWeekSpend;
         const pct = Math.round((Math.abs(diff) / prevWeekSpend) * 100);
@@ -23572,23 +24586,26 @@ function buildDashboardBudgetInsights(nowOverride = null) {
 
         let text = '';
         let tone = 'info';
+        let priority = 4.5;
         if (pct < 5) {
             text = isEn
                 ? `Your spending over the last 7 days (${thisTxt}) is steady with the prior week (${prevTxt}).`
-                : `Pengeluaran 7 hari terakhir (${thisTxt}) berjalan stabil dibanding minggu sebelumnya (${prevTxt}).`;
+                : `Pengeluaran 7 hari terakhir (${thisTxt}) sejalan dengan minggu sebelumnya (${prevTxt}).`;
         } else if (diff < 0) {
             tone = 'positive';
             text = isEn
-                ? `Your spending over the last 7 days is ${pct}% lighter (${thisTxt} vs ${prevTxt} the week before)—keep up the calm rhythm.`
-                : `Pengeluaran 7 hari terakhir lebih hemat ${pct}% (${thisTxt} dibanding ${prevTxt} minggu lalu)—pertahankan ritme baik ini.`;
+                ? `Your spending over the last 7 days eased ${pct}% to ${thisTxt} from ${prevTxt} the week before.`
+                : `Pengeluaran 7 hari terakhir turun ${pct}% menjadi ${thisTxt} dari ${prevTxt} minggu lalu.`;
         } else {
             tone = 'warning';
+            priority = 5.5;
             text = isEn
-                ? `Your spending over the last 7 days is ${pct}% higher (${thisTxt} vs ${prevTxt} the week before); a quick scan of recent categories can show where to ease off.`
-                : `Pengeluaran 7 hari terakhir naik ${pct}% (${thisTxt} dibanding ${prevTxt} minggu lalu); cek pos harian yang paling cepat bertambah untuk mengerem pelan.`;
+                ? `Your spending over the last 7 days is ${thisTxt}, up ${pct}% from ${prevTxt} the week before.`
+                : `Pengeluaran 7 hari terakhir tercatat ${thisTxt}, naik ${pct}% dari ${prevTxt} minggu lalu.`;
         }
-        insights.push({
+        candidates.push({
             id: 'weekly-comparison',
+            priority,
             tone,
             icon: diff <= 0 ? 'trending_down' : 'trending_up',
             targetTab: 'transactions',
@@ -23596,63 +24613,49 @@ function buildDashboardBudgetInsights(nowOverride = null) {
         });
     }
 
-    // 3. Tagihan terdekat belum lunas vs total saldo
-    const unpaidBills = (Array.isArray(state?.bills) ? state.bills : [])
-        .filter(b => b && !b.paid && (Number(b.amount) || 0) > 0);
-    if (unpaidBills.length > 0 && typeof getBillDueInfo === 'function') {
-        const sortedBills = unpaidBills
-            .map(b => ({ bill: b, due: getBillDueInfo(b) }))
-            .sort((a, b) => a.due.daysLeft - b.due.daysLeft);
+    // 4. Target Tabungan / Rencana Hidup bernominal (Prioritas 5)
+    const rawGoals = [
+        ...(Array.isArray(state?.lifeEvents) ? state.lifeEvents : []),
+        ...(Array.isArray(state?.goals) ? state.goals : [])
+    ];
+    const activeGoals = rawGoals
+        .filter(g => g && (Number(g.targetAmount) || 0) > 0 && (Number(g.savedAmount) || 0) > 0 && Number(g.savedAmount) < Number(g.targetAmount))
+        .map(g => {
+            const target = Number(g.targetAmount) || 0;
+            const saved = Number(g.savedAmount) || 0;
+            const remaining = Math.max(0, target - saved);
+            const pct = target > 0 ? Math.round((saved / target) * 100) : 0;
+            const title = String(g.title || g.name || (isEn ? 'Savings' : 'Tabungan')).trim();
+            return { title, target, saved, remaining, pct };
+        })
+        .sort((a, b) => (b.saved / b.target) - (a.saved / a.target));
 
-        const nearest = sortedBills[0];
-        const billName = String(nearest.bill.name || (isEn ? 'Bill' : 'Tagihan')).trim();
-        const billAmt = Number(nearest.bill.amount) || 0;
-        const daysLeft = nearest.due.daysLeft;
-        const totalBalance = typeof computeTotalBalanceAcrossWallets === 'function'
-            ? computeTotalBalanceAcrossWallets()
-            : 0;
-
-        let dueId = 'hari ini';
-        let dueEn = 'today';
-        if (daysLeft > 0) {
-            dueId = `dalam ${daysLeft} hari`;
-            dueEn = `in ${daysLeft} day${daysLeft === 1 ? '' : 's'}`;
-        } else if (daysLeft < 0) {
-            const absDays = Math.abs(daysLeft);
-            dueId = `lewat ${absDays} hari`;
-            dueEn = `${absDays} day${absDays === 1 ? '' : 's'} past due`;
-        }
-
-        const amtTxt = formatDashboardInsightMoney(billAmt);
-        let text = '';
-        let tone = 'info';
-
-        if (totalBalance >= billAmt) {
-            const remainingAfter = totalBalance - billAmt;
-            const afterTxt = formatDashboardInsightMoney(remainingAfter);
-            tone = 'positive';
-            text = isEn
-                ? `Your next bill, ${billName} (${amtTxt}), is due ${dueEn}; your current balance covers it with about ${afterTxt} left.`
-                : `Tagihan terdekat ${billName} (${amtTxt}) jatuh tempo ${dueId}; saldo saat ini mencukupi dengan sisa sekitar ${afterTxt}.`;
-        } else {
-            const shortfall = billAmt - Math.max(0, totalBalance);
-            const shortTxt = formatDashboardInsightMoney(shortfall);
-            tone = 'warning';
-            text = isEn
-                ? `Your next bill, ${billName} (${amtTxt}), is due ${dueEn}; setting aside around ${shortTxt} more will help pay it on time.`
-                : `Tagihan terdekat ${billName} (${amtTxt}) jatuh tempo ${dueId}; sisihkan sekitar ${shortTxt} lagi agar siap dibayar tepat waktu.`;
-        }
-
-        insights.push({
-            id: 'nearest-bill-balance',
-            tone,
-            icon: 'event_upcoming',
-            targetTab: 'bills',
+    if (activeGoals.length > 0) {
+        const topGoal = activeGoals[0];
+        const remTxt = formatDashboardInsightMoney(topGoal.remaining);
+        const targetTxt = formatDashboardInsightMoney(topGoal.target);
+        const savedTxt = formatDashboardInsightMoney(topGoal.saved);
+        const text = topGoal.pct >= 80
+            ? (isEn
+                ? `Your ${topGoal.title} goal needs ${remTxt} more of ${targetTxt}. Almost there.`
+                : `Target ${topGoal.title} tinggal ${remTxt} lagi dari ${targetTxt}. Sedikit lagi sampai.`)
+            : (isEn
+                ? `Your ${topGoal.title} goal has ${savedTxt} saved of ${targetTxt}, with ${remTxt} to go.`
+                : `Target ${topGoal.title} sudah terkumpul ${savedTxt} dari ${targetTxt}, kurang ${remTxt} lagi.`);
+        candidates.push({
+            id: 'savings-goal',
+            priority: 5,
+            tone: topGoal.pct >= 80 ? 'positive' : 'info',
+            icon: 'savings',
+            targetTab: Array.isArray(state?.lifeEvents) && state.lifeEvents.length > 0 ? 'life-events' : 'assets',
             text
         });
     }
 
-    return insights.slice(0, 3);
+    return candidates
+        .sort((a, b) => a.priority - b.priority)
+        .slice(0, 3)
+        .map(({ id, tone, icon, targetTab, text }) => ({ id, tone, icon, targetTab, text }));
 }
 window.buildDashboardBudgetInsights = buildDashboardBudgetInsights;
 
@@ -23858,7 +24861,7 @@ const SETTINGS_HELP_FAQS = [
     {
         qId: 'Cara mencadangkan, memindahkan ke HP baru, atau menghapus semua data.',
         qEn: 'How to back up, move to a new device, or permanently delete data.',
-        aId: 'Buka Pengaturan -> Backup & Restore JSON untuk mengunduh cadangan penuh seluruh data Anda (100% offline). Anda juga dapat mengekspor Spreadsheet (.xls) & CSV. Untuk menghapus seluruh data di perangkat secara permanen, gunakan menu Reset Data Pabrik di Pengaturan atau uninstall aplikasi.',
+        aId: 'Buka Pengaturan -> Backup & Restore JSON untuk mengunduh cadangan penuh seluruh data Anda secara lokal. Anda juga dapat mengekspor Spreadsheet (.xls) & CSV. Untuk menghapus seluruh data di perangkat secara permanen, gunakan menu Reset Data Pabrik di Pengaturan atau uninstall aplikasi.',
         aEn: 'Go to Settings -> Backup & Restore JSON to export a complete offline archive. You can also export .xls / .csv files, or permanently erase all device data via Factory Data Reset.'
     },
     {
@@ -23936,7 +24939,7 @@ const SETTINGS_OPEN_SOURCE_PACKAGES = [
     },
     {
         name: 'tesseract.js & tesseract.js-core (v5.1.1)',
-        detail: 'Mesin OCR struk belanja & pengenalan teks dokumen 100% offline via WebAssembly/Worker (beserta zlibjs, bmp-js, idb-keyval, wasm-feature-detect)',
+        detail: 'Mesin OCR struk belanja & pengenalan teks dokumen di perangkat via WebAssembly/Worker (beserta zlibjs, bmp-js, idb-keyval, wasm-feature-detect)',
         license: 'Apache-2.0 / MIT'
     },
     {
@@ -24735,7 +25738,7 @@ function renderHelpSectionHTML(isEn) {
             <div>
                 <div class="settings-hub-intro-title">${isEn ? 'JagaSaku Help Center & Official SLA' : 'Pusat Bantuan Mandiri & Target Layanan'}</div>
                 <div class="settings-hub-intro-desc">${isEn
-                    ? `100% offline FAQ library. Official replies via ${JAGASAKU_LEGAL_CONFIG.supportEmail} (${JAGASAKU_LEGAL_CONFIG.responseSlaEn}).`
+                    ? `Offline FAQ library. Official replies via ${JAGASAKU_LEGAL_CONFIG.supportEmail} (${JAGASAKU_LEGAL_CONFIG.responseSlaEn}).`
                     : `Panduan tanya-jawab offline lengkap. Pertanyaan via ${JAGASAKU_LEGAL_CONFIG.supportEmail} ditargetkan dibalas ${JAGASAKU_LEGAL_CONFIG.responseSlaId}.`}</div>
             </div>
         </div>
@@ -26569,3 +27572,489 @@ const JagaSakuPickers = (() => {
     };
 })();
 window.JagaSakuPickers = JagaSakuPickers;
+// ============================================================
+// SMART PRICE COMPARISON (Komparasi Harga per Ukuran / Kuantitas)
+// ============================================================
+
+const PRICE_COMPARE_UNITS = {
+    ml:      { key: 'ml',      label: 'mL',      family: 'volume', factor: 1 },
+    l:       { key: 'l',       label: 'Liter',   family: 'volume', factor: 1000 },
+    g:       { key: 'g',       label: 'gram',    family: 'weight', factor: 1 },
+    ons:     { key: 'ons',     label: 'ons',     family: 'weight', factor: 100 },
+    kg:      { key: 'kg',      label: 'kg',      family: 'weight', factor: 1000 },
+    pcs:     { key: 'pcs',     label: 'pcs',     family: 'count',  factor: 1 },
+    buah:    { key: 'buah',    label: 'buah',    family: 'count',  factor: 1 },
+    bungkus: { key: 'bungkus', label: 'bungkus', family: 'count',  factor: 1 },
+    pak:     { key: 'pak',     label: 'pak',     family: 'count',  factor: 1 },
+    sachet:  { key: 'sachet',  label: 'sachet',  family: 'count',  factor: 1 },
+    lusin:   { key: 'lusin',   label: 'lusin',   family: 'count',  factor: 12 },
+    cm:      { key: 'cm',      label: 'cm',      family: 'length', factor: 1 },
+    m:       { key: 'm',       label: 'meter',   family: 'length', factor: 100 }
+};
+
+const PRICE_COMPARE_FAMILIES = {
+    volume: { label: 'Volume', displayUnit: 'L',   displayFactor: 1000, subUnit: '100 mL', subFactor: 100 },
+    weight: { label: 'Berat',  displayUnit: 'kg',  displayFactor: 1000, subUnit: '100 g',  subFactor: 100 },
+    count:  { label: 'Satuan', displayUnit: 'pcs', displayFactor: 1,    subUnit: null,     subFactor: null },
+    length: { label: 'Panjang',displayUnit: 'm',   displayFactor: 100,  subUnit: '10 cm',  subFactor: 10 }
+};
+
+window.PRICE_COMPARE_UNITS = PRICE_COMPARE_UNITS;
+
+let pcDraftProductName = 'Minyak Goreng';
+let pcDraftOptions = [
+    { id: 'pc_a', label: 'Kemasan 1 L', packCount: 1, qty: 1, unit: 'l', price: 18000 },
+    { id: 'pc_b', label: 'Kemasan 2 L', packCount: 1, qty: 2, unit: 'l', price: 34000 }
+];
+let pcInitialized = false;
+
+function formatUnitMetricNumber(val, unitLabel) {
+    const n = Number(val) || 0;
+    const rounded = Math.round(n);
+    const fmt = (typeof formatCurrency === 'function')
+        ? formatCurrency(rounded)
+        : `Rp ${rounded.toLocaleString('id-ID')}`;
+    return `${fmt}/${unitLabel}`;
+}
+
+function formatTotalQtyLabel(opt) {
+    const pack = Math.max(1, Number(opt.packCount) || 1);
+    const qty = Number(opt.qty) || 0;
+    const unitMeta = PRICE_COMPARE_UNITS[opt.unit] || PRICE_COMPARE_UNITS.pcs;
+    const qtyStr = Number.isInteger(qty) ? String(qty) : String(Math.round(qty * 100) / 100);
+    return pack > 1 ? `${pack} × ${qtyStr} ${unitMeta.label}` : `${qtyStr} ${unitMeta.label}`;
+}
+
+function evaluatePriceComparison(optionsList) {
+    const items = Array.isArray(optionsList) ? optionsList : [];
+    const filled = items
+        .map((raw, idx) => {
+            const unitKey = PRICE_COMPARE_UNITS[raw && raw.unit] ? raw.unit : 'pcs';
+            const unitMeta = PRICE_COMPARE_UNITS[unitKey];
+            const packCount = Math.max(1, Number(raw && raw.packCount) || 1);
+            const qty = Number(raw && raw.qty) || 0;
+            const price = Number(raw && raw.price) || 0;
+            const totalBaseQty = packCount * qty * unitMeta.factor;
+            return {
+                index: idx,
+                id: (raw && raw.id) || `pc_${idx}`,
+                label: String((raw && raw.label) || `Opsi ${String.fromCharCode(65 + idx)}`).trim() || `Opsi ${String.fromCharCode(65 + idx)}`,
+                packCount,
+                qty,
+                unit: unitKey,
+                unitMeta,
+                price,
+                totalBaseQty
+            };
+        })
+        .filter(x => x.price > 0 && x.qty > 0 && x.totalBaseQty > 0);
+
+    if (filled.length < 2) {
+        return { ok: false, error: 'need_two', validCount: filled.length, results: [] };
+    }
+
+    const families = [...new Set(filled.map(x => x.unitMeta.family))];
+    if (families.length > 1) {
+        return { ok: false, error: 'incompatible_units', families, validCount: filled.length, results: [] };
+    }
+
+    const familyKey = families[0];
+    const familyMeta = PRICE_COMPARE_FAMILIES[familyKey] || PRICE_COMPARE_FAMILIES.count;
+
+    const computed = filled.map(x => {
+        const unitPriceBase = x.price / x.totalBaseQty;
+        const unitPriceDisplay = unitPriceBase * familyMeta.displayFactor;
+        const unitPriceSub = familyMeta.subFactor ? unitPriceBase * familyMeta.subFactor : null;
+        return {
+            ...x,
+            family: familyKey,
+            displayUnit: familyMeta.displayUnit,
+            subUnit: familyMeta.subUnit,
+            unitPriceBase,
+            unitPriceDisplay,
+            unitPriceSub
+        };
+    });
+
+    const ranked = [...computed].sort((a, b) => a.unitPriceBase - b.unitPriceBase);
+    const best = ranked[0];
+    const worst = ranked[ranked.length - 1];
+    const runnerUp = ranked.length >= 2 ? ranked[1] : null;
+    const isTie = Math.abs(worst.unitPriceBase - best.unitPriceBase) < 1e-6;
+
+    const savingsPerDisplayUnit = Math.max(0, worst.unitPriceDisplay - best.unitPriceDisplay);
+    const savingsPct = worst.unitPriceDisplay > 0 ? (savingsPerDisplayUnit / worst.unitPriceDisplay) * 100 : 0;
+    const savingsVsWorstTotal = Math.max(0, Math.round((worst.unitPriceBase - best.unitPriceBase) * best.totalBaseQty));
+    const savingsVsRunnerUpPct = (runnerUp && runnerUp.unitPriceDisplay > 0)
+        ? Math.max(0, ((runnerUp.unitPriceDisplay - best.unitPriceDisplay) / runnerUp.unitPriceDisplay) * 100)
+        : 0;
+
+    return {
+        ok: true,
+        family: familyKey,
+        familyLabel: familyMeta.label,
+        displayUnit: familyMeta.displayUnit,
+        subUnit: familyMeta.subUnit,
+        isTie,
+        winner: best,
+        worst,
+        runnerUp,
+        savingsPerDisplayUnit,
+        savingsPct,
+        savingsVsWorstTotal,
+        savingsVsRunnerUpPct,
+        results: ranked
+    };
+}
+window.evaluatePriceComparison = evaluatePriceComparison;
+
+function buildUnitSelectOptionsHtml(selectedKey) {
+    const groups = [
+        { label: 'Volume', keys: ['l', 'ml'] },
+        { label: 'Berat', keys: ['kg', 'g', 'ons'] },
+        { label: 'Jumlah', keys: ['pcs', 'bungkus', 'pak', 'sachet', 'buah', 'lusin'] },
+        { label: 'Panjang', keys: ['m', 'cm'] }
+    ];
+    return groups.map(g => {
+        const opts = g.keys.map(k => {
+            const u = PRICE_COMPARE_UNITS[k];
+            return `<option value="${u.key}" ${u.key === selectedKey ? 'selected' : ''}>${u.label}</option>`;
+        }).join('');
+        return `<optgroup label="${g.label}">${opts}</optgroup>`;
+    }).join('');
+}
+
+function renderPriceCompareOptionsForm() {
+    const container = document.getElementById('pc-options-container');
+    if (!container) return;
+    const esc = typeof escapeHTML === 'function' ? escapeHTML : (s => String(s || ''));
+    const canRemove = pcDraftOptions.length > 2;
+
+    container.innerHTML = pcDraftOptions.map((opt, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        const priceFmt = Number(opt.price) > 0 && typeof formatNumberWithDots === 'function'
+            ? formatNumberWithDots(opt.price)
+            : (opt.price ? String(opt.price) : '');
+        return `
+            <div class="pc-option-card glass-card" data-pc-idx="${idx}">
+                <div class="pc-option-head">
+                    <span class="pc-option-badge">Opsi ${letter}</span>
+                    <input type="text" class="pc-label-input" value="${esc(opt.label || '')}" placeholder="Nama toko / kemasan" oninput="updatePriceCompareField(${idx}, 'label', this.value)">
+                    ${canRemove ? `<button type="button" class="pc-opt-del-btn" onclick="removePriceCompareOption(${idx})" aria-label="Hapus opsi ${letter}">×</button>` : ''}
+                </div>
+                <div class="pc-option-grid">
+                    <div class="pc-field">
+                        <label>Pak</label>
+                        <input type="number" min="1" step="1" inputmode="numeric" value="${opt.packCount || 1}" oninput="updatePriceCompareField(${idx}, 'packCount', this.value)">
+                    </div>
+                    <div class="pc-field">
+                        <label>Ukuran</label>
+                        <input type="number" min="0" step="any" inputmode="decimal" value="${opt.qty || ''}" placeholder="1" oninput="updatePriceCompareField(${idx}, 'qty', this.value)">
+                    </div>
+                    <div class="pc-field">
+                        <label>Satuan</label>
+                        <select onchange="updatePriceCompareField(${idx}, 'unit', this.value)">${buildUnitSelectOptionsHtml(opt.unit || 'l')}</select>
+                    </div>
+                </div>
+                <div class="pc-price-field">
+                    <label>Total Harga (<span class="currency-symbol-label">Rp</span>)</label>
+                    <input type="tel" class="currency-input" inputmode="numeric" placeholder="0" value="${priceFmt}" oninput="formatInputCurrency(this); updatePriceCompareField(${idx}, 'price', this.value);">
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    const addBtn = document.getElementById('pc-add-opt-btn');
+    if (addBtn) addBtn.style.display = pcDraftOptions.length >= 4 ? 'none' : 'inline-flex';
+}
+
+function renderPriceCompareResult() {
+    const box = document.getElementById('pc-result-card');
+    if (!box) return;
+    const esc = typeof escapeHTML === 'function' ? escapeHTML : (s => String(s || ''));
+    const evalRes = evaluatePriceComparison(pcDraftOptions);
+
+    if (!evalRes.ok) {
+        if (evalRes.error === 'incompatible_units') {
+            box.innerHTML = `
+                <div class="pc-result-warn">
+                    <span class="material-symbols-outlined">warning</span>
+                    <div>
+                        <strong>Satuan berbeda kategori</strong>
+                        <p>Pastikan semua opsi memakai satuan sejenis (contoh: mL dengan Liter, atau gram dengan kg).</p>
+                    </div>
+                </div>
+            `;
+        } else {
+            box.innerHTML = `
+                <div class="pc-result-empty">
+                    <span class="material-symbols-outlined">balance</span>
+                    <span>Isi minimal 2 opsi dengan harga dan ukuran valid untuk melihat pilihan paling ekonomis.</span>
+                </div>
+            `;
+        }
+        return;
+    }
+
+    const w = evalRes.winner;
+    const worst = evalRes.worst;
+    const maxUnit = worst.unitPriceDisplay || 1;
+    const winLine = evalRes.isTie
+        ? 'Harga per satuan sama persis di semua opsi.'
+        : `Hemat ${formatCurrency(Math.round(evalRes.savingsPerDisplayUnit))}/${evalRes.displayUnit} (${evalRes.savingsPct.toFixed(1)}%) · setara ${formatCurrency(evalRes.savingsVsWorstTotal)} pada ukuran ${formatTotalQtyLabel(w)}.`;
+
+    const barsHtml = evalRes.results.map((item, idx) => {
+        const isBest = idx === 0 && !evalRes.isTie;
+        const pctWidth = Math.max(18, Math.round((item.unitPriceDisplay / maxUnit) * 100));
+        const subText = (item.unitPriceSub !== null && item.subUnit)
+            ? ` · ${formatUnitMetricNumber(item.unitPriceSub, item.subUnit)}`
+            : '';
+        return `
+            <div class="pc-rank-row ${isBest ? 'is-best' : ''}">
+                <div class="pc-rank-top">
+                    <span class="pc-rank-name">${isBest ? '🏆 ' : ''}${esc(item.label)} <small>(${esc(formatTotalQtyLabel(item))})</small></span>
+                    <strong class="pc-rank-unit tabular-nums">${esc(formatUnitMetricNumber(item.unitPriceDisplay, item.displayUnit))}</strong>
+                </div>
+                <div class="pc-rank-bar-bg">
+                    <div class="pc-rank-bar-fill ${isBest ? 'is-best' : ''}" style="width:${pctWidth}%;"></div>
+                </div>
+                <div class="pc-rank-meta">
+                    <span>Total ${formatCurrency(item.price)}${esc(subText)}</span>
+                    ${isBest ? '<span class="pc-best-pill">Lebih Ekonomis</span>' : (idx > 0 && !evalRes.isTie ? `<span class="pc-more-txt">+${(((item.unitPriceDisplay - w.unitPriceDisplay) / w.unitPriceDisplay) * 100).toFixed(1)}% lebih mahal</span>` : '')}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    box.innerHTML = `
+        <div class="pc-winner-banner">
+            <div class="pc-winner-tag">${evalRes.isTie ? 'Harga Setara' : 'Pilihan Lebih Ekonomis'}</div>
+            <div class="pc-winner-title">${esc(w.label)} (${esc(formatTotalQtyLabel(w))})</div>
+            <div class="pc-winner-price tabular-nums">${esc(formatUnitMetricNumber(w.unitPriceDisplay, evalRes.displayUnit))}</div>
+            <div class="pc-winner-save">${esc(winLine)}</div>
+        </div>
+        <div class="pc-rank-list">${barsHtml}</div>
+    `;
+}
+
+function renderPriceCompareHistory() {
+    const listEl = document.getElementById('pc-history-list');
+    const clearBtn = document.getElementById('pc-history-clear-btn');
+    if (!listEl) return;
+    const hist = Array.isArray(state.priceComparisons) ? state.priceComparisons : [];
+    if (clearBtn) clearBtn.style.display = hist.length > 0 ? 'inline-flex' : 'none';
+    if (hist.length === 0) {
+        listEl.innerHTML = `<div class="pc-history-empty">Belum ada riwayat perbandingan tersimpan.</div>`;
+        return;
+    }
+    const esc = typeof escapeHTML === 'function' ? escapeHTML : (s => String(s || ''));
+    const escArg = typeof escapeJsAttrArg === 'function' ? escapeJsAttrArg : (s => String(s || ''));
+    listEl.innerHTML = hist.slice(0, 12).map(h => {
+        const evalRes = evaluatePriceComparison(h.options || []);
+        const summary = evalRes.ok
+            ? `${evalRes.winner.label}: ${formatUnitMetricNumber(evalRes.winner.unitPriceDisplay, evalRes.displayUnit)} (hemat ${evalRes.savingsPct.toFixed(1)}%)`
+            : `${(h.options || []).length} opsi`;
+        return `
+            <div class="pc-history-row glass-card">
+                <div class="pc-history-main" onclick="loadSavedPriceComparison('${escArg(h.id)}')" role="button" tabindex="0">
+                    <strong>${esc(h.productName || 'Perbandingan Harga')}</strong>
+                    <span>${esc(summary)}</span>
+                </div>
+                <button type="button" class="pc-opt-del-btn" onclick="deleteSavedPriceComparison('${escArg(h.id)}')" aria-label="Hapus riwayat">×</button>
+            </div>
+        `;
+    }).join('');
+}
+
+window.renderPriceCompareView = function () {
+    if (!pcInitialized) {
+        pcInitialized = true;
+    }
+    const nameEl = document.getElementById('pc-product-name');
+    if (nameEl && nameEl.value !== pcDraftProductName) {
+        nameEl.value = pcDraftProductName;
+    }
+    renderPriceCompareOptionsForm();
+    renderPriceCompareResult();
+    renderPriceCompareHistory();
+};
+
+window.updatePriceCompareProductName = function (val) {
+    pcDraftProductName = String(val || '');
+};
+
+window.updatePriceCompareField = function (idx, field, val) {
+    if (!pcDraftOptions[idx]) return;
+    if (field === 'price') {
+        pcDraftOptions[idx].price = typeof parseFormattedInput === 'function' ? parseFormattedInput(val) : (parseFloat(val) || 0);
+    } else if (field === 'qty') {
+        pcDraftOptions[idx].qty = parseFloat(val) || 0;
+    } else if (field === 'packCount') {
+        pcDraftOptions[idx].packCount = Math.max(1, parseInt(val, 10) || 1);
+    } else if (field === 'unit') {
+        pcDraftOptions[idx].unit = PRICE_COMPARE_UNITS[val] ? val : 'pcs';
+    } else {
+        pcDraftOptions[idx][field] = String(val || '');
+    }
+    renderPriceCompareResult();
+};
+
+window.addPriceCompareOption = function () {
+    if (pcDraftOptions.length >= 4) return;
+    const baseUnit = pcDraftOptions[0] ? pcDraftOptions[0].unit : 'l';
+    const nextLetter = String.fromCharCode(65 + pcDraftOptions.length);
+    pcDraftOptions.push({
+        id: 'pc_' + Date.now() + '_' + pcDraftOptions.length,
+        label: `Opsi ${nextLetter}`,
+        packCount: 1,
+        qty: 1,
+        unit: baseUnit,
+        price: 0
+    });
+    renderPriceCompareOptionsForm();
+    renderPriceCompareResult();
+};
+
+window.removePriceCompareOption = function (idx) {
+    if (pcDraftOptions.length <= 2) return;
+    pcDraftOptions.splice(idx, 1);
+    renderPriceCompareOptionsForm();
+    renderPriceCompareResult();
+};
+
+window.loadPriceComparePreset = function (presetKey = 'oil') {
+    if (presetKey === 'rice') {
+        pcDraftProductName = 'Beras Premium';
+        pcDraftOptions = [
+            { id: 'pc_r1', label: 'Karung 5 kg', packCount: 1, qty: 5, unit: 'kg', price: 78000 },
+            { id: 'pc_r2', label: 'Karung 10 kg', packCount: 1, qty: 10, unit: 'kg', price: 149000 }
+        ];
+    } else if (presetKey === 'milk') {
+        pcDraftProductName = 'Susu UHT';
+        pcDraftOptions = [
+            { id: 'pc_m1', label: 'Kotak 250 mL × 4', packCount: 4, qty: 250, unit: 'ml', price: 24000 },
+            { id: 'pc_m2', label: 'Kotak 1 L', packCount: 1, qty: 1, unit: 'l', price: 21500 }
+        ];
+    } else {
+        pcDraftProductName = 'Minyak Goreng';
+        pcDraftOptions = [
+            { id: 'pc_a', label: 'Kemasan 1 L', packCount: 1, qty: 1, unit: 'l', price: 18000 },
+            { id: 'pc_b', label: 'Kemasan 2 L', packCount: 1, qty: 2, unit: 'l', price: 34000 }
+        ];
+    }
+    renderPriceCompareView();
+};
+
+window.savePriceComparisonHistory = function () {
+    const evalRes = evaluatePriceComparison(pcDraftOptions);
+    if (!evalRes.ok) {
+        showToast('Lengkapi minimal 2 opsi dengan satuan sejenis sebelum menyimpan.', 'warning');
+        return null;
+    }
+    if (!Array.isArray(state.priceComparisons)) state.priceComparisons = [];
+    const rec = {
+        id: 'pc_hist_' + Date.now(),
+        productName: pcDraftProductName.trim() || 'Perbandingan Harga',
+        options: pcDraftOptions.map(o => ({ ...o })),
+        winnerLabel: evalRes.winner.label,
+        winnerUnitPrice: Math.round(evalRes.winner.unitPriceDisplay),
+        displayUnit: evalRes.displayUnit,
+        savingsPct: Math.round(evalRes.savingsPct * 10) / 10,
+        createdAt: new Date().toISOString()
+    };
+    state.priceComparisons.unshift(rec);
+    if (state.priceComparisons.length > 30) state.priceComparisons = state.priceComparisons.slice(0, 30);
+    saveData(`Perbandingan "${rec.productName}" disimpan!`, 'success');
+    renderPriceCompareHistory();
+    return rec;
+};
+
+window.loadSavedPriceComparison = function (id) {
+    const found = (state.priceComparisons || []).find(x => x.id === id);
+    if (!found) return;
+    pcDraftProductName = found.productName || '';
+    pcDraftOptions = Array.isArray(found.options) && found.options.length >= 2
+        ? found.options.map(o => ({ ...o }))
+        : pcDraftOptions;
+    renderPriceCompareView();
+};
+
+window.deleteSavedPriceComparison = function (id) {
+    state.priceComparisons = (state.priceComparisons || []).filter(x => x.id !== id);
+    saveData('Riwayat perbandingan dihapus.', 'info');
+    renderPriceCompareHistory();
+};
+
+window.clearAllPriceComparisons = async function () {
+    const ok = await showAppConfirm({
+        title: 'Hapus Riwayat Komparasi',
+        message: 'Hapus semua riwayat perbandingan harga tersimpan?',
+        confirmText: 'Hapus Semua',
+        tone: 'danger',
+        icon: 'delete'
+    });
+    if (!ok) return;
+    state.priceComparisons = [];
+    saveData('Semua riwayat komparasi dibersihkan.', 'info');
+    renderPriceCompareHistory();
+};
+
+window.sendPriceComparisonToShoppingList = function () {
+    const evalRes = evaluatePriceComparison(pcDraftOptions);
+    if (!evalRes.ok) {
+        showToast('Isi minimal 2 opsi valid terlebih dahulu.', 'warning');
+        return null;
+    }
+    const name = pcDraftProductName.trim() || 'Item Belanja';
+    const priceOptions = evalRes.results.map((item, idx) => ({
+        id: 'po_pc_' + Date.now() + '_' + idx,
+        store: item.label,
+        label: formatTotalQtyLabel(item),
+        price: item.price
+    }));
+    const newItem = {
+        id: 's' + Date.now(),
+        name,
+        estimatedPrice: evalRes.winner.price,
+        actualPrice: null,
+        priority: 'medium',
+        status: 'planned',
+        isPurchased: false,
+        buyDate: (typeof getLocalIsoDateString === 'function') ? getLocalIsoDateString(new Date()) : new Date().toISOString().split('T')[0],
+        reminderEnabled: true,
+        reminderTime: '08:00',
+        notes: `Pilihan hemat: ${evalRes.winner.label} (${formatUnitMetricNumber(evalRes.winner.unitPriceDisplay, evalRes.displayUnit)})`,
+        priceOptions,
+        lastNotifiedDate: null
+    };
+    if (!Array.isArray(state.shoppingList)) state.shoppingList = [];
+    state.shoppingList.unshift(newItem);
+    saveData(`"${name}" ditambahkan ke Daftar Belanja dengan ${priceOptions.length} opsi harga!`, 'success');
+    if (typeof syncShoppingReminders === 'function') syncShoppingReminders();
+    if (typeof app !== 'undefined' && typeof app.switchTab === 'function') {
+        app.switchTab('shopping');
+    }
+    return newItem;
+};
+
+window.openPriceCompareWithShoppingItem = function (item) {
+    if (!item) return;
+    pcDraftProductName = item.name || 'Produk';
+    const opts = Array.isArray(item.priceOptions) ? item.priceOptions.filter(o => Number(o.price) > 0) : [];
+    if (opts.length >= 2) {
+        pcDraftOptions = opts.slice(0, 4).map((o, idx) => ({
+            id: o.id || `pc_sh_${idx}`,
+            label: o.store || o.label || `Opsi ${String.fromCharCode(65 + idx)}`,
+            packCount: 1,
+            qty: 1,
+            unit: 'pcs',
+            price: Number(o.price) || 0
+        }));
+    } else {
+        pcDraftOptions = [
+            { id: 'pc_sh_a', label: (opts[0] && opts[0].store) || 'Opsi A', packCount: 1, qty: 1, unit: 'pcs', price: Number(item.estimatedPrice) || 0 },
+            { id: 'pc_sh_b', label: 'Opsi B', packCount: 1, qty: 2, unit: 'pcs', price: 0 }
+        ];
+    }
+    renderPriceCompareView();
+};
